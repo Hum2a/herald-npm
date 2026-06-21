@@ -2,6 +2,30 @@
   "name": "@herald/core",
   "version": "0.0.1",
   "description": "Framework-agnostic core for Herald update boards",
+  "license": "MIT",
+  "author": "Hum2a",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hum2a/herald-npm.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://heraldjs.dev",
+  "bugs": "https://github.com/Hum2a/herald-npm/issues",
+  "keywords": [
+    "herald",
+    "whats-new",
+    "changelog",
+    "release-notes",
+    "updates",
+    "notifications"
+  ],
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
