@@ -1,28 +1,33 @@
-name: Docs
-on:
-  push:
-    branches: [master]
-    paths:
-      - 'apps/web/**'
-      - 'packages/*/README.md'
-      - 'docs/**'
-
-jobs:
-  deploy:
-    name: Deploy Docs
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npm run build -w @herald/core -w @herald/react
-      - run: npm run build --workspace=apps/web
-      - uses: cloudflare/pages-action@v1
-        with:
-          apiToken: ${{ secrets.CF_API_TOKEN }}
-          accountId: ${{ secrets.CF_ACCOUNT_ID }}
-          projectName: herald-docs
-          directory: apps/web/dist
+name: Docs
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'apps/web/**'
+      - 'packages/core/**'
+      - 'packages/react/**'
+      - 'packages/*/README.md'
+      - 'docs/**'
+      - '.github/workflows/docs.yml'
+
+jobs:
+  deploy:
+    name: Deploy Docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w @herald/core -w @herald/react
+      - run: npm run build --workspace=apps/web
+      - uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CF_API_TOKEN }}
+          accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          projectName: herald-docs
+          directory: apps/web/dist
+          branch: master
+
