@@ -1,4 +1,5 @@
 import type { HeraldConfig, HeraldEntry } from '@herald/core'
+import type { ReactNode } from 'react'
 
 export interface UseHeraldReturn {
   entries: HeraldEntry[]
@@ -13,13 +14,32 @@ export interface UseHeraldReturn {
 
 export interface HeraldProviderProps {
   config: HeraldConfig
-  children: React.ReactNode
+  children: ReactNode
 }
 
 export type HeraldWidgetVariant = 'modal' | 'drawer' | 'popover' | 'banner' | 'inline'
 
+export interface HeraldRootProps {
+  variant?: HeraldWidgetVariant
+  children: ReactNode
+}
+
+export interface HeraldTriggerProps {
+  children?: ReactNode
+}
+
+export interface HeraldPanelProps {
+  children?: ReactNode
+}
+
+export interface HeraldItemProps {
+  entry: HeraldEntry
+  unread?: boolean
+  onSelect?: (id: string) => void
+}
+
 export interface HeraldWidgetProps {
   variant?: HeraldWidgetVariant
-  trigger?: React.ReactNode
+  trigger?: ReactNode
   showOnce?: boolean
 }

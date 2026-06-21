@@ -3,6 +3,14 @@ import type { HeraldEntry } from '@herald/core'
 import type { UseHeraldReturn } from './types.js'
 import { HeraldContext } from './HeraldProvider.js'
 
+/**
+ * Read Herald entries and seen state from the nearest `<HeraldProvider>`.
+ *
+ * @example
+ * ```tsx
+ * const { entries, unreadCount, markSeen } = useHerald()
+ * ```
+ */
 export function useHerald(): UseHeraldReturn {
   const instance = useContext(HeraldContext)
   const [entries, setEntries] = useState<HeraldEntry[]>([])

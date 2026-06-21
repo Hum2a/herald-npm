@@ -35,4 +35,23 @@ describe('HeraldWidget', () => {
     await screen.findByText('1')
     expect(document.querySelector('[data-herald-badge]')).toBeTruthy()
   })
+
+  it('works with zero props', async () => {
+    render(
+      <HeraldProvider config={{ source: jsonAdapter({ entries: mockEntries }), seen: memorySeen() }}>
+        <HeraldWidget />
+      </HeraldProvider>,
+    )
+    expect(screen.getByRole('button', { name: /what's new/i })).toBeTruthy()
+    expect(document.querySelector('[data-variant="popover"]')).toBeTruthy()
+  })
+
+  it('sets data-variant from the variant prop', () => {
+    render(
+      <HeraldProvider config={{ source: jsonAdapter({ entries: mockEntries }), seen: memorySeen() }}>
+        <HeraldWidget variant="modal" />
+      </HeraldProvider>,
+    )
+    expect(document.querySelector('[data-variant="modal"]')).toBeTruthy()
+  })
 })
