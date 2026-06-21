@@ -1,0 +1,48 @@
+{
+  "name": "herald",
+  "private": true,
+  "packageManager": "npm@11.7.0",
+  "workspaces": [
+    "packages/*",
+    "packages/adapters/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:coverage": "npm run test:coverage --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev": "turbo dev",
+    "script:generate-changelog": "tsx scripts/generate-changelog.ts",
+    "script:draft-update-messages": "tsx scripts/draft-update-messages.ts",
+    "script:sync-agent-rules": "tsx scripts/sync-agent-rules.ts",
+    "report:loc": "tsx scripts/report-loc.ts",
+    "report:coverage": "tsx scripts/report-coverage.ts",
+    "report:bundle-size": "tsx scripts/report-bundle-size.ts",
+    "report:all": "npm run report:loc && npm run report:coverage && npm run report:bundle-size",
+    "release": "changeset",
+    "release:version": "changeset version",
+    "release:publish": "changeset publish",
+    "sync:agent-rules": "tsx scripts/sync-agent-rules.ts",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.1",
+    "@commitlint/cli": "^19.3.0",
+    "@commitlint/config-conventional": "^19.2.2",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.2",
+    "tsx": "^4.7.2",
+    "turbo": "^2.0.4",
+    "typescript": "^5.4.5"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": ["eslint --fix", "prettier --write"],
+    "docs/AGENT_RULES/*.md": ["npm run sync:agent-rules"]
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=10.0.0"
+  }
+}

@@ -1,0 +1,160 @@
+# Herald
+
+Herald is a framework-agnostic npm package for building "What's New" and update board UIs in any JavaScript application.
+
+## Packages
+
+- @herald/core — zero-dependency core logic
+- @herald/react — React hooks and components
+- @herald/vue — Vue composables and components
+- @herald/svelte — Svelte stores and components
+
+## Core concepts
+
+### herald(config)
+
+The main entry point. Returns a HeraldInstance.
+
+```ts
+import { herald, githubReleases, localStorageSeen } from '@herald/core'
+
+const h = herald({
+  source: githubReleases({ repo: 'your-org/your-repo' }),
+  seen: localStorageSeen(),
+})
+
+const unread = await h.getUnread()
+await h.markSeen('entry-id')
+await h.markAllSeen()
+```
+
+### HeraldEntry
+
+Every content source maps to this shape:
+```ts
+interface HeraldEntry {
+  id: string        // stable unique ID
+  title: string
+  body: string      // markdown supported
+  version?: string  // semver e.g. "2.1.0"
+  tags?: string[]
+  date: Date
+  url?: string
+  image?: string
+}
+```
+
+### HeraldAdapter
+
+Implement this to connect any content source:
+```ts
+interface HeraldAdapter {
+  name?: string
+  fetch(): Promise<HeraldEntry[]>
+}
+```
+
+### SeenAdapter
+
+Implement this to persist seen/unseen state anywhere:
+```ts
+interface SeenAdapter {
+  get(id: string): Promise<boolean> | boolean
+  set(id: string): Promise<void> | void
+  getAll?(): Promise<string[]> | string[]
+  clear?(): Promise<void> | void
+}
+```
+
+Herald does not provide a backend for seen state. Use localStorageSeen() for client-only apps,
+or implement SeenAdapter against your own database.
+
+## Built-in adapters
+
+- jsonAdapter({ entries }) — inline array of HeraldEntry
+- jsonAdapter({ url }) — fetch JSON from a URL
+- githubReleases({ repo, token?, limit? }) — GitHub Releases API
+- rssAdapter({ url }) — any RSS feed
+
+## Built-in seen presets
+
+- localStorageSeen({ key? }) — persists in localStorage, SSR-safe
+- memorySeen() — in-memory, resets on reload, use in tests
+
+## React usage
+
+```tsx
+import { HeraldProvider, HeraldWidget } from '@herald/react'
+import { githubReleases } from '@herald/core'
+
+function App() {
+  return (
+    <HeraldProvider config={{ source: githubReleases({ repo: 'user/repo' }) }}>
+      <HeraldWidget variant="popover" />
+    </HeraldProvider>
+  )
+}
+```
+
+### useHerald hook
+
+```ts
+const { entries, unread, unreadCount, isLoading, error, markSeen, markAllSeen } = useHerald()
+```
+
+## Seen state — storage recipes
+
+### localStorage (default)
+```ts
+import { localStorageSeen } from '@herald/core'
+herald({ seen: localStorageSeen() })
+```
+
+### Next.js + Prisma
+```ts
+herald({
+  seen: {
+    get: async (id) => !!(await prisma.seenEntry.findUnique({
+      where: { userId_entryId: { userId: session.user.id, entryId: id } }
+    })),
+    set: async (id) => prisma.seenEntry.create({
+      data: { userId: session.user.id, entryId: id }
+    })
+  }
+})
+```
+
+### Supabase
+```ts
+herald({
+  seen: {
+    get: async (id) => {
+      const { data } = await supabase
+        .from('herald_seen')
+        .select('id')
+        .eq('user_id', userId)
+        .eq('entry_id', id)
+        .single()
+      return !!data
+    },
+    set: async (id) => supabase.from('herald_seen').insert({ user_id: userId, entry_id: id })
+  }
+})
+```
+
+### SvelteKit + Drizzle
+```ts
+herald({
+  seen: {
+    get: async (id) => !!(await db.query.seenEntries.findFirst({
+      where: and(eq(seenEntries.userId, userId), eq(seenEntries.entryId, id))
+    })),
+    set: async (id) => db.insert(seenEntries).values({ userId, entryId: id }).onConflictDoNothing()
+  }
+})
+```
+
+## Error handling
+
+- HeraldAdapterError — thrown by adapters on fetch failures
+- HeraldConfigError — thrown by herald() on invalid configuration

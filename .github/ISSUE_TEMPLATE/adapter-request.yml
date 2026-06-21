@@ -1,0 +1,22 @@
+name: Adapter Request
+description: Request a new content source adapter
+labels: [adapter-request]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Content source
+      placeholder: "Notion, Contentful, Linear, etc."
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: Why do you need this adapter? What does your setup look like?
+    validations:
+      required: true
+  - type: input
+    id: api-docs
+    attributes:
+      label: API documentation URL
