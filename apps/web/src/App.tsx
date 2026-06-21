@@ -1,26 +1,49 @@
-import { HeraldProvider, HeraldWidget } from '@herald/react'
-import { jsonAdapter } from '@herald/core'
-
-const source = jsonAdapter({
-  entries: [
-    {
-      id: 'herald-launch',
-      title: 'Herald is live 🎉',
-      body: 'The docs site is running and dogfooding Herald for its own changelog.',
-      date: new Date('2024-06-01'),
-      tags: ['launch'],
-    },
-  ],
-})
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { SiteLayout } from './components/SiteLayout.js'
+import LandingPage from './pages/Landing.js'
+import GettingStartedPage from './pages/docs/getting-started.js'
+import AdaptersIndexPage from './pages/docs/adapters/index.js'
+import JsonAdapterPage from './pages/docs/adapters/json.js'
+import GitHubReleasesAdapterPage from './pages/docs/adapters/github-releases.js'
+import RssAdapterPage from './pages/docs/adapters/rss.js'
+import AtomAdapterPage from './pages/docs/adapters/atom.js'
+import SeenStateIndexPage from './pages/docs/seen-state/index.js'
+import LocalStoragePage from './pages/docs/seen-state/local-storage.js'
+import NextjsPrismaPage from './pages/docs/seen-state/nextjs-prisma.js'
+import SveltekitDrizzlePage from './pages/docs/seen-state/sveltekit-drizzle.js'
+import SupabasePage from './pages/docs/seen-state/supabase.js'
+import NuxtNitroPage from './pages/docs/seen-state/nuxt-nitro.js'
+import ComponentsPage from './pages/docs/components.js'
+import ApiReferencePage from './pages/docs/api-reference.js'
+import LlmsPage from './pages/docs/llms.js'
+import ExamplesPage from './pages/examples/index.js'
+import ChangelogPage from './pages/changelog.js'
 
 export default function App() {
   return (
-    <HeraldProvider config={{ source }}>
-      <main>
-        <h1>Herald</h1>
-        <p>Framework-agnostic What's New boards.</p>
-        <HeraldWidget variant="popover" />
-      </main>
-    </HeraldProvider>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<SiteLayout />}>
+          <Route index element={<LandingPage />} />
+          <Route path="docs/getting-started" element={<GettingStartedPage />} />
+          <Route path="docs/adapters" element={<AdaptersIndexPage />} />
+          <Route path="docs/adapters/json" element={<JsonAdapterPage />} />
+          <Route path="docs/adapters/github-releases" element={<GitHubReleasesAdapterPage />} />
+          <Route path="docs/adapters/rss" element={<RssAdapterPage />} />
+          <Route path="docs/adapters/atom" element={<AtomAdapterPage />} />
+          <Route path="docs/seen-state" element={<SeenStateIndexPage />} />
+          <Route path="docs/seen-state/local-storage" element={<LocalStoragePage />} />
+          <Route path="docs/seen-state/nextjs-prisma" element={<NextjsPrismaPage />} />
+          <Route path="docs/seen-state/sveltekit-drizzle" element={<SveltekitDrizzlePage />} />
+          <Route path="docs/seen-state/supabase" element={<SupabasePage />} />
+          <Route path="docs/seen-state/nuxt-nitro" element={<NuxtNitroPage />} />
+          <Route path="docs/components" element={<ComponentsPage />} />
+          <Route path="docs/api-reference" element={<ApiReferencePage />} />
+          <Route path="docs/llms" element={<LlmsPage />} />
+          <Route path="examples" element={<ExamplesPage />} />
+          <Route path="changelog" element={<ChangelogPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }

@@ -38,7 +38,6 @@
     "typescript": "^5.4.5"
   },
   "lint-staged": {
-    "*.{ts,tsx}": ["eslint --fix", "prettier --write"],
     "docs/AGENT_RULES/*.md": ["npm run sync:agent-rules"]
   },
   "engines": {

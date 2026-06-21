@@ -1,47 +1,33 @@
-/**
- * Docs page for the Atom adapter.
- * Wired into routing when the docs site (Prompt Kit 05) adds React Router.
- */
+import { DocPage } from '../../../components/DocPage.js'
+import { CodeBlock } from '../../../components/CodeBlock.js'
+
 export default function AtomAdapterPage() {
-  const example = `import { herald, atomAdapter } from '@herald/core'
+  return (
+    <DocPage title="atomAdapter" description="Fetch updates from any Atom syndication feed. No auth for public feeds.">
+      <h2>Options</h2>
+      <CodeBlock>{`atomAdapter({ url: string })`}</CodeBlock>
+
+      <h2>Usage</h2>
+      <CodeBlock>{`import { herald, atomAdapter } from '@herald/core'
 
 const h = herald({
   source: atomAdapter({ url: 'https://example.com/feed.atom' }),
 })
 
-const unread = await h.getUnread()`
+const unread = await h.getUnread()`}</CodeBlock>
 
-  const reactExample = `import { HeraldProvider, HeraldWidget } from '@herald/react'
+      <h2>React</h2>
+      <CodeBlock>{`import { HeraldProvider, HeraldWidget } from '@herald/react'
 import { atomAdapter } from '@herald/core'
 
 <HeraldProvider config={{
   source: atomAdapter({ url: 'https://example.com/feed.atom' }),
 }}>
   <HeraldWidget />
-</HeraldProvider>`
+</HeraldProvider>`}</CodeBlock>
 
-  return (
-    <article>
-      <h1>Atom adapter</h1>
-      <p>
-        Fetch updates from any Atom syndication feed. No auth required for public feeds.
-      </p>
-
-      <h2>Options</h2>
-      <pre><code>{`atomAdapter({ url: string })`}</code></pre>
-
-      <h2>Basic usage</h2>
-      <pre><code>{example}</code></pre>
-
-      <h2>React</h2>
-      <pre><code>{reactExample}</code></pre>
-
-      <h2>Live preview</h2>
-      <p>
-        Point at any public Atom feed URL. Herald maps each <code>&lt;entry&gt;</code> to a{' '}
-        <code>HeraldEntry</code> using <code>id</code>, <code>title</code>, <code>content</code> or{' '}
-        <code>summary</code>, and <code>published</code> or <code>updated</code>.
-      </p>
-    </article>
+      <h2>Mapping</h2>
+      <p>Each <span className="inline-code">&lt;entry&gt;</span> maps via <span className="inline-code">id</span>, <span className="inline-code">title</span>, <span className="inline-code">content</span> or <span className="inline-code">summary</span>, and <span className="inline-code">published</span> or <span className="inline-code">updated</span>.</p>
+    </DocPage>
   )
 }
