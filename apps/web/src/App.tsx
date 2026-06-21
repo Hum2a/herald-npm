@@ -12,11 +12,12 @@ import LocalStoragePage from './pages/docs/seen-state/local-storage.js'
 import NextjsPrismaPage from './pages/docs/seen-state/nextjs-prisma.js'
 import SveltekitDrizzlePage from './pages/docs/seen-state/sveltekit-drizzle.js'
 import SupabasePage from './pages/docs/seen-state/supabase.js'
-import NuxtNitroPage from './pages/docs/seen-state/nuxt-nitro.js'
+import IndexedDBPage from './pages/docs/seen-state/indexed-db.js'
 import ComponentsPage from './pages/docs/components.js'
 import ApiReferencePage from './pages/docs/api-reference.js'
 import LlmsPage from './pages/docs/llms.js'
 import ExamplesPage from './pages/examples/index.js'
+import NuxtNitroPage from './pages/docs/seen-state/nuxt-nitro.js'
 import ChangelogPage from './pages/changelog.js'
 
 export default function App() {
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="docs/adapters/atom" element={<AtomAdapterPage />} />
           <Route path="docs/seen-state" element={<SeenStateIndexPage />} />
           <Route path="docs/seen-state/local-storage" element={<LocalStoragePage />} />
+          <Route path="docs/seen-state/indexed-db" element={<IndexedDBPage />} />
           <Route path="docs/seen-state/nextjs-prisma" element={<NextjsPrismaPage />} />
           <Route path="docs/seen-state/sveltekit-drizzle" element={<SveltekitDrizzlePage />} />
           <Route path="docs/seen-state/supabase" element={<SupabasePage />} />

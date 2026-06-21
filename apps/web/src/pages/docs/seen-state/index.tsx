@@ -12,6 +12,10 @@ export default function SeenStateIndexPage() {
           <h3>localStorage</h3>
           <p>Built-in preset. Client-only apps.</p>
         </Link>
+        <Link to="/docs/seen-state/indexed-db" className="card">
+          <h3>IndexedDB</h3>
+          <p>Built-in preset for larger seen-ID lists.</p>
+        </Link>
         <Link to="/docs/seen-state/nextjs-prisma" className="card">
           <h3>Next.js + Prisma</h3>
           <p>Postgres via Prisma ORM.</p>

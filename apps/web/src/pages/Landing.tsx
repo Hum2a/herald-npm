@@ -25,7 +25,7 @@ export default function LandingPage() {
         </Link>
         <Link to="/docs/seen-state" className="card">
           <h3>Seen state</h3>
-          <p>localStorage, Prisma, Drizzle, Supabase, Unstorage recipes.</p>
+          <p>localStorage, IndexedDB, Prisma, Drizzle, Supabase, Unstorage recipes.</p>
         </Link>
         <Link to="/docs/components" className="card">
           <h3>React components</h3>

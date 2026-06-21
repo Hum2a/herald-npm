@@ -33,6 +33,7 @@ export const DOC_SECTIONS: NavSection[] = [
     items: [
       { label: 'Overview', path: '/docs/seen-state' },
       { label: 'localStorage', path: '/docs/seen-state/local-storage' },
+      { label: 'IndexedDB', path: '/docs/seen-state/indexed-db' },
       { label: 'Next.js + Prisma', path: '/docs/seen-state/nextjs-prisma' },
       { label: 'SvelteKit + Drizzle', path: '/docs/seen-state/sveltekit-drizzle' },
       { label: 'Supabase', path: '/docs/seen-state/supabase' },
