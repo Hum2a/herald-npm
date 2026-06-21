@@ -75,6 +75,7 @@ or implement SeenAdapter against your own database.
 - jsonAdapter({ url }) — fetch JSON from a URL
 - githubReleases({ repo, token?, limit? }) — GitHub Releases API
 - rssAdapter({ url }) — any RSS feed
+- atomAdapter({ url }) — any Atom syndication feed
 
 ## Built-in seen presets
 

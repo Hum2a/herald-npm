@@ -53,3 +53,4 @@ try {
 | `jsonAdapter` | `@herald/core` | Static JSON array or URL |
 | `githubReleases` | `@herald/core` | GitHub Releases API |
 | `rssAdapter` | `@herald/core` | Any RSS feed |
+| `atomAdapter` | `@herald/core` | Any Atom syndication feed |
