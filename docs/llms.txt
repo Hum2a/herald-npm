@@ -81,6 +81,7 @@ or implement SeenAdapter against your own database.
 
 - localStorageSeen({ key? }) — persists in localStorage, SSR-safe
 - memorySeen() — in-memory, resets on reload, use in tests
+- indexedDBSeen({ dbName?, storeName? }) — persists in IndexedDB, SSR-safe
 
 ## React usage
 

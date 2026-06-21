@@ -24,6 +24,21 @@ herald({ seen: localStorageSeen() })
 
 ---
 
+## IndexedDB (built-in)
+
+Use when seen ID lists may grow beyond localStorage limits. Async API, SSR-safe.
+
+```ts
+import { herald, indexedDBSeen } from '@herald/core'
+
+herald({ seen: indexedDBSeen() })
+
+// Custom database / store names:
+herald({ seen: indexedDBSeen({ dbName: 'my_app', storeName: 'herald_seen' }) })
+```
+
+---
+
 ## Next.js + Prisma
 
 Add a `SeenEntry` model to your schema:

@@ -1,6 +1,7 @@
 export { herald } from './herald.js'
 export { localStorageSeen } from './presets/localStorage.js'
 export { memorySeen } from './presets/memory.js'
+export { indexedDBSeen } from './presets/indexedDB.js'
 export { jsonAdapter } from './adapters/json.js'
 export { githubReleases } from './adapters/github-releases.js'
 export { rssAdapter } from './adapters/rss.js'
