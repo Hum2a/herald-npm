@@ -5,5 +5,3 @@ coverage/
 *.tsbuildinfo
 .env
 .env.local
-reports/*.md
-!reports/.gitkeep

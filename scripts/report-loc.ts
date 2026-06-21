@@ -1,5 +1,5 @@
-import { execSync } from 'child_process'
-import { writeFileSync, mkdirSync } from 'fs'
+import { readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from 'fs'
+import { join } from 'path'
 
 const TARGETS = [
   { label: '@herald/core', path: 'packages/core/src' },
@@ -10,12 +10,28 @@ const TARGETS = [
   { label: 'scripts', path: 'scripts' },
 ]
 
+const EXTENSIONS = new Set(['.ts', '.tsx'])
+
 function countLoc(dir: string): number {
+  let total = 0
+
+  function walk(current: string) {
+    for (const entry of readdirSync(current, { withFileTypes: true })) {
+      const fullPath = join(current, entry.name)
+      if (entry.isDirectory()) {
+        walk(fullPath)
+        continue
+      }
+      if (!EXTENSIONS.has(entry.name.slice(entry.name.lastIndexOf('.')))) continue
+      const lines = readFileSync(fullPath, 'utf-8').split('\n').length
+      total += lines
+    }
+  }
+
   try {
-    const result = execSync(
-      `find ${dir} -name "*.ts" -o -name "*.tsx" 2>/dev/null | xargs wc -l 2>/dev/null | tail -1`
-    ).toString().trim()
-    return parseInt(result.split(/\s+/)[0] ?? '0') || 0
+    if (!statSync(dir).isDirectory()) return 0
+    walk(dir)
+    return total
   } catch {
     return 0
   }

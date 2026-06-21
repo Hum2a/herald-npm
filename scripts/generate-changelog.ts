@@ -23,7 +23,7 @@ const TYPE_LABELS: Record<string, string> = {
 
 function getLastTag(): string | null {
   try {
-    return execSync('git describe --tags --abbrev=0').toString().trim()
+    return execSync('git describe --tags --abbrev=0', { stdio: ['pipe', 'pipe', 'ignore'] }).toString().trim()
   } catch {
     return null
   }
@@ -38,7 +38,8 @@ function getCommits(): Commit[] {
   const lastTag = getLastTag()
   const range = lastTag ? `${lastTag}..HEAD` : 'HEAD'
   const log = execSync(
-    `git log ${range} --pretty=format:"%H|%s|%an|%ad" --date=short`
+    `git log ${range} --pretty=format:"%H|%s|%an|%ad" --date=short`,
+    { stdio: ['pipe', 'pipe', 'ignore'] },
   ).toString().trim()
 
   if (!log) return []
@@ -81,8 +82,15 @@ function formatBlock(version: string, commits: Commit[], date: string): string {
 
 function run() {
   const version = getVersion()
-  const commits = getCommits()
+  const changelogPath = 'CHANGELOG.md'
+  const existing = existsSync(changelogPath) ? readFileSync(changelogPath, 'utf-8') : '# Changelog\n\n'
 
+  if (existing.includes(`## [${version}]`)) {
+    console.log(`Changelog already has a block for v${version} — skipping.`)
+    return
+  }
+
+  const commits = getCommits()
   if (commits.length === 0) {
     console.log('No new commits to changelog.')
     return
@@ -90,10 +98,7 @@ function run() {
 
   const date = new Date().toISOString().split('T')[0]!
   const block = formatBlock(version, commits, date)
-
-  const changelogPath = 'CHANGELOG.md'
-  const existing = existsSync(changelogPath) ? readFileSync(changelogPath, 'utf-8') : '# Changelog\n\n'
-  const header = existing.startsWith('# Changelog') ? existing : '# Changelog\n\n' + existing
+  const header = existing.startsWith('# Changelog') ? existing : `# Changelog\n\n${existing}`
   const updated = header.replace('# Changelog\n\n', `# Changelog\n\n${block}\n`)
 
   writeFileSync(changelogPath, updated)

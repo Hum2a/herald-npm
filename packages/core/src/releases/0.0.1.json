@@ -1,0 +1,32 @@
+[
+  {
+    "id": "0.0.1-chore-3",
+    "title": "3",
+    "body": "3",
+    "version": "0.0.1",
+    "tags": [
+      "maintenance"
+    ],
+    "date": "2026-06-21T22:10:18.614Z"
+  },
+  {
+    "id": "0.0.1-chore-phase-2",
+    "title": "phase 2",
+    "body": "phase 2",
+    "version": "0.0.1",
+    "tags": [
+      "maintenance"
+    ],
+    "date": "2026-06-21T22:10:18.614Z"
+  },
+  {
+    "id": "0.0.1-chore-init",
+    "title": "init",
+    "body": "init",
+    "version": "0.0.1",
+    "tags": [
+      "maintenance"
+    ],
+    "date": "2026-06-21T22:10:18.614Z"
+  }
+]
