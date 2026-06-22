@@ -1,0 +1,22 @@
+[
+  {
+    "id": "0.0.4-refactor-rename-package-scope-from-herald-to-tehcystuff",
+    "title": "rename package scope from @herald to @tehcystuff",
+    "body": "rename package scope from @herald to @tehcystuff",
+    "version": "0.0.4",
+    "tags": [
+      "refactor"
+    ],
+    "date": "2026-06-22T10:40:31.461Z"
+  },
+  {
+    "id": "0.0.4-chore-sync",
+    "title": "sync",
+    "body": "sync",
+    "version": "0.0.4",
+    "tags": [
+      "maintenance"
+    ],
+    "date": "2026-06-22T10:40:31.461Z"
+  }
+]
