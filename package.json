@@ -74,7 +74,7 @@
     "npm": ">=10.0.0"
   },
   "dependencies": {
-    "@techystuff/herald-core": "^0.0.6",
-    "@techystuff/herald-react": "^0.0.6"
+    "@techystuff/herald-core": "^0.0.7",
+    "@techystuff/herald-react": "^0.0.7"
   }
 }

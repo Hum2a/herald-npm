@@ -1,0 +1,42 @@
+[
+  {
+    "id": "0.0.7-docs-enhance-documentation-and-add-new-styling-guide",
+    "title": "enhance documentation and add new styling guide",
+    "body": "enhance documentation and add new styling guide (docs)",
+    "version": "0.0.7",
+    "tags": [
+      "feature"
+    ],
+    "date": "2026-06-22T11:10:17.697Z"
+  },
+  {
+    "id": "0.0.7-playground-add-playground-app-for-testing-herald-packages",
+    "title": "add playground app for testing herald packages",
+    "body": "add playground app for testing herald packages (playground)",
+    "version": "0.0.7",
+    "tags": [
+      "feature"
+    ],
+    "date": "2026-06-22T11:10:17.697Z"
+  },
+  {
+    "id": "0.0.7-chore-update-dev-scripts-in-package-json-for-web-and-r",
+    "title": "update dev scripts in package.json for web and root directories",
+    "body": "update dev scripts in package.json for web and root directories",
+    "version": "0.0.7",
+    "tags": [
+      "maintenance"
+    ],
+    "date": "2026-06-22T11:10:17.697Z"
+  },
+  {
+    "id": "0.0.7-chore-update-dependencies-to-version-0-0-6-for-core-an",
+    "title": "update dependencies to version 0.0.6 for core and react packages",
+    "body": "update dependencies to version 0.0.6 for core and react packages",
+    "version": "0.0.7",
+    "tags": [
+      "maintenance"
+    ],
+    "date": "2026-06-22T11:10:17.697Z"
+  }
+]

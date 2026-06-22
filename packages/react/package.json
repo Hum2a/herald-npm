@@ -1,6 +1,6 @@
 {
   "name": "@techystuff/herald-react",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "React bindings for Herald",
   "license": "MIT",
   "author": "Hum2a",
@@ -49,7 +49,7 @@
     "react-dom": ">=18.0.0"
   },
   "dependencies": {
-    "@techystuff/herald-core": "^0.0.6"
+    "@techystuff/herald-core": "^0.0.7"
   },
   "devDependencies": {
     "@testing-library/react": "^15.0.6",
