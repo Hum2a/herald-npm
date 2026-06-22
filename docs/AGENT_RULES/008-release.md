@@ -8,7 +8,7 @@ Two supported workflows:
 
 Use `npm run release:patch|minor|major` for local releases. See [RELEASE.md](../RELEASE.md).
 
-Script: `scripts/release-tag.ts` — bumps `@techystuff/core` and `@techystuff/react`, syncs doc pins, updates changelog and release JSON, creates git tags.
+Script: `scripts/release-tag.ts` — bumps `@techystuff/herald-core` and `@techystuff/herald-react`, syncs doc pins, updates changelog and release JSON, creates git tags.
 
 ### Changesets (CI)
 

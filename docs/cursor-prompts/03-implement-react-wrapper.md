@@ -2,7 +2,7 @@
 
 ## Context
 
-You are implementing or extending the `@techystuff/react` package.
+You are implementing or extending the `@techystuff/herald-react` package.
 
 ## Before you start
 

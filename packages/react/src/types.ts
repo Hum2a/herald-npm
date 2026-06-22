@@ -1,4 +1,4 @@
-import type { HeraldConfig, HeraldEntry } from '@techystuff/core'
+import type { HeraldConfig, HeraldEntry } from '@techystuff/herald-core'
 import type { ReactNode } from 'react'
 
 export interface UseHeraldReturn {

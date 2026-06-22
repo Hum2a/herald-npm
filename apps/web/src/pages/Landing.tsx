@@ -10,7 +10,7 @@ export default function LandingPage() {
         Zero-dependency core. Thin React, Vue, and Svelte wrappers.
       </p>
 
-      <CodeBlock>{`npm install @techystuff/core @techystuff/react`}</CodeBlock>
+      <CodeBlock>{`npm install @techystuff/herald-core @techystuff/herald-react`}</CodeBlock>
 
       <div className="hero-actions">
         <Link to="/docs/getting-started" className="btn btn-primary">Get started</Link>

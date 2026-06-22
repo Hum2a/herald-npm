@@ -1,6 +1,6 @@
 ---
-"@techystuff/core": minor
-"@techystuff/react": minor
+"@techystuff/herald-core": minor
+"@techystuff/herald-react": minor
 ---
 
 Initial public release of Herald.

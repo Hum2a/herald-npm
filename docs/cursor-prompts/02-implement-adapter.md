@@ -2,7 +2,7 @@
 
 ## Context
 
-You are adding a new content source adapter to `@techystuff/core`.
+You are adding a new content source adapter to `@techystuff/herald-core`.
 
 ## Before you start
 

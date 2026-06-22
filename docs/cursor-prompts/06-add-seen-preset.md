@@ -2,7 +2,7 @@
 
 ## Context
 
-You are adding a new built-in seen state preset to `@techystuff/core`.
+You are adding a new built-in seen state preset to `@techystuff/herald-core`.
 Built-in presets cover storage mechanisms that require no external dependencies.
 
 ## Before you start

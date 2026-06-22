@@ -1,15 +1,15 @@
 # npm publish setup
 
-Guide for publishing `@techystuff/core` and `@techystuff/react` to the public npm registry.
+Guide for publishing `@techystuff/herald-core` and `@techystuff/herald-react` to the public npm registry.
 
 ## Packages
 
 | Package | Description |
 |---|---|
-| [`@techystuff/core`](https://www.npmjs.com/package/@techystuff/core) | Framework-agnostic core |
-| [`@techystuff/react`](https://www.npmjs.com/package/@techystuff/react) | React hooks and components |
+| [`@techystuff/herald-core`](https://www.npmjs.com/package/@techystuff/herald-core) | Framework-agnostic core |
+| [`@techystuff/herald-react`](https://www.npmjs.com/package/@techystuff/herald-react) | React hooks and components |
 
-`@techystuff/vue` and `@techystuff/svelte` are stubs and excluded from publishing until implemented.
+`@techystuff/herald-vue` and `@techystuff/herald-svelte` are stubs and excluded from publishing until implemented.
 
 ## One-time setup
 
@@ -59,7 +59,7 @@ npm run publish:packages
 
 This will:
 
-1. Verify `@techystuff/core` and `@techystuff/react` share the same version
+1. Verify `@techystuff/herald-core` and `@techystuff/herald-react` share the same version
 2. Confirm you are logged in to npm
 3. Run tests for core + react
 4. Build both packages
@@ -94,15 +94,15 @@ Core and react are **linked** in `.changeset/config.json` — they always bump t
 ## Verify after publish
 
 ```bash
-npm view @techystuff/core version
-npm view @techystuff/react version
-npm view @techystuff/react dependencies
+npm view @techystuff/herald-core version
+npm view @techystuff/herald-react version
+npm view @techystuff/herald-react dependencies
 ```
 
 Install in a fresh project:
 
 ```bash
-npm install @techystuff/core @techystuff/react
+npm install @techystuff/herald-core @techystuff/herald-react
 ```
 
 ## Troubleshooting
@@ -110,15 +110,15 @@ npm install @techystuff/core @techystuff/react
 | Error | Fix |
 |---|---|
 | `401 Unauthorized` | Run `npm login` or check token expiry |
-| `404 Not Found` on `PUT @techystuff/core` | Re-run `npm logout` then `npm login`; or use an [Automation token](https://www.npmjs.com/settings/tokens). Confirm `npm org ls techystuff` shows `owner`. Verify email on npm profile. |
+| `404 Not Found` on `PUT @techystuff/herald-core` | Re-run `npm logout` then `npm login`; or use an [Automation token](https://www.npmjs.com/settings/tokens). Confirm `npm org ls techystuff` shows `owner`. Verify email on npm profile. |
 | `EOTP` / 2FA prompt | Use an Automation token, or pass `--otp=123456` to npm publish |
-| `dist/ missing` | Run `npm run build -w @techystuff/core -w @techystuff/react` |
+| `dist/ missing` | Run `npm run build -w @techystuff/herald-core -w @techystuff/herald-react` |
 
 ## What gets published
 
 Only the `dist/` folder is included (`files: ["dist"]` in each package.json).
 
-- `@techystuff/react` depends on `@techystuff/core` via `^version` (updated by `sync-version-pins.mjs` on release)
+- `@techystuff/herald-react` depends on `@techystuff/herald-core` via `^version` (updated by `sync-version-pins.mjs` on release)
 
 ## Provenance (optional)
 

@@ -5,16 +5,16 @@ and update boards in any JavaScript application.
 
 ## Packages
 
-- `@techystuff/core` — zero-dependency logic layer, all business logic lives here
-- `@techystuff/react` — React hooks and components (thin wrapper over core)
-- `@techystuff/vue` — Vue composables and components
-- `@techystuff/svelte` — Svelte stores and components
-- `@techystuff/adapters/*` — optional heavy adapters (Contentful, Sanity, Notion)
+- `@techystuff/herald-core` — zero-dependency logic layer, all business logic lives here
+- `@techystuff/herald-react` — React hooks and components (thin wrapper over core)
+- `@techystuff/herald-vue` — Vue composables and components
+- `@techystuff/herald-svelte` — Svelte stores and components
+- `@techystuff/herald-adapters/*` — optional heavy adapters (Contentful, Sanity, Notion)
 - `apps/web` — documentation and marketing site, dogfoods Herald itself
 
 ## Key principles
 
-1. `@techystuff/core` has zero runtime dependencies — check before adding anything
+1. `@techystuff/herald-core` has zero runtime dependencies — check before adding anything
 2. Every content source implements the `HeraldAdapter` interface
 3. Seen/unseen state storage is always the consumer's responsibility
 4. All public API surface is fully typed with explicit return types

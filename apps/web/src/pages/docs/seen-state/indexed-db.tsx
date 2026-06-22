@@ -7,7 +7,7 @@ export default function IndexedDBPage() {
       title="IndexedDB"
       description="Built-in preset for larger seen-ID lists. Async API, SSR-safe."
     >
-      <CodeBlock>{`import { herald, indexedDBSeen } from '@techystuff/core'
+      <CodeBlock>{`import { herald, indexedDBSeen } from '@techystuff/herald-core'
 
 herald({
   seen: indexedDBSeen(),

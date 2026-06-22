@@ -18,7 +18,7 @@ interface SeenAdapter {
 No setup required. Use for any client-side app without a backend.
 
 ```ts
-import { herald, localStorageSeen } from '@techystuff/core'
+import { herald, localStorageSeen } from '@techystuff/herald-core'
 herald({ seen: localStorageSeen() })
 ```
 
@@ -29,7 +29,7 @@ herald({ seen: localStorageSeen() })
 Use when seen ID lists may grow beyond localStorage limits. Async API, SSR-safe.
 
 ```ts
-import { herald, indexedDBSeen } from '@techystuff/core'
+import { herald, indexedDBSeen } from '@techystuff/herald-core'
 
 herald({ seen: indexedDBSeen() })
 

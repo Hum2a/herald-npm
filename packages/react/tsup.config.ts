@@ -7,7 +7,7 @@ export default defineConfig({
   sourcemap: true,
   clean: true,
   treeshake: true,
-  external: ['react', 'react-dom', '@techystuff/core'],
+  external: ['react', 'react-dom', '@techystuff/herald-core'],
   esbuildOptions(options) {
     options.jsx = 'automatic'
   },

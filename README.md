@@ -7,19 +7,19 @@ Framework-agnostic "What's New" and update boards for any JavaScript application
 ## Install
 
 ```bash
-npm install @techystuff/core
+npm install @techystuff/herald-core
 ```
 
 React bindings:
 
 ```bash
-npm install @techystuff/core @techystuff/react
+npm install @techystuff/herald-core @techystuff/herald-react
 ```
 
 ## Quick start
 
 ```ts
-import { herald, githubReleases, localStorageSeen } from '@techystuff/core'
+import { herald, githubReleases, localStorageSeen } from '@techystuff/herald-core'
 
 const h = herald({
   source: githubReleases({ repo: 'your-org/your-repo' }),
@@ -32,7 +32,7 @@ const unread = await h.getUnread()
 React widget:
 
 ```tsx
-import { HeraldProvider, HeraldWidget } from '@techystuff/react'
+import { HeraldProvider, HeraldWidget } from '@techystuff/herald-react'
 
 <HeraldProvider herald={h}>
   <HeraldWidget />
@@ -43,10 +43,10 @@ import { HeraldProvider, HeraldWidget } from '@techystuff/react'
 
 | Package | Status | Description |
 |---|---|---|
-| [`@techystuff/core`](./packages/core) | Ready | Zero-dependency core logic |
-| [`@techystuff/react`](./packages/react) | Ready | React hooks and components |
-| [`@techystuff/vue`](./packages/vue) | Coming soon | Vue composables and components |
-| [`@techystuff/svelte`](./packages/svelte) | Coming soon | Svelte stores and components |
+| [`@techystuff/herald-core`](./packages/core) | Ready | Zero-dependency core logic |
+| [`@techystuff/herald-react`](./packages/react) | Ready | React hooks and components |
+| [`@techystuff/herald-vue`](./packages/vue) | Coming soon | Vue composables and components |
+| [`@techystuff/herald-svelte`](./packages/svelte) | Coming soon | Svelte stores and components |
 
 ## Documentation
 
@@ -73,7 +73,7 @@ See [RELEASE.md](./docs/RELEASE.md) for version tagging.
 npm run deploy        # build + deploy docs site to production
 npm run deploy:only   # deploy without rebuilding
 npm run publish:packages:dry  # verify npm publish
-npm run publish:packages      # publish @techystuff/core + @techystuff/react
+npm run publish:packages      # publish @techystuff/herald-core + @techystuff/herald-react
 ```
 
 ## License

@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
-    "build:web": "npm run build -w @techystuff/core -w @techystuff/react && npm run build -w web",
+    "build:web": "npm run build -w @techystuff/herald-core -w @techystuff/herald-react && npm run build -w web",
     "test": "npm run test --workspaces --if-present",
     "test:coverage": "npm run test:coverage --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",

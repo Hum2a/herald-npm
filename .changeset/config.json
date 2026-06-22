@@ -3,9 +3,9 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [],
-  "linked": [["@techystuff/core", "@techystuff/react"]],
+  "linked": [["@techystuff/herald-core", "@techystuff/herald-react"]],
   "access": "public",
   "baseBranch": "master",
   "updateInternalDependencies": "patch",
-  "ignore": ["web", "herald", "@techystuff/vue", "@techystuff/svelte"]
+  "ignore": ["web", "herald", "@techystuff/herald-vue", "@techystuff/herald-svelte"]
 }

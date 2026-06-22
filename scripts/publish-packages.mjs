@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build, verify, and publish @techystuff/core and @techystuff/react to npm.
+ * Build, verify, and publish @techystuff/herald-core and @techystuff/herald-react to npm.
  *
  * Usage:
  *   node scripts/publish-packages.mjs              # publish
@@ -18,8 +18,8 @@ const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const ORG = 'techystuff'
 
 const PACKAGES = [
-  { name: '@techystuff/core', dir: 'packages/core' },
-  { name: '@techystuff/react', dir: 'packages/react' },
+  { name: '@techystuff/herald-core', dir: 'packages/core' },
+  { name: '@techystuff/herald-react', dir: 'packages/react' },
 ]
 
 const dryRun = process.argv.includes('--dry-run')
@@ -158,11 +158,11 @@ console.log(`\nPublishing Herald packages at v${version}${dryRun ? ' (dry run)' 
 
 if (!skipTests) {
   console.log('Running tests...')
-  run('npm run test -w @techystuff/core -w @techystuff/react')
+  run('npm run test -w @techystuff/herald-core -w @techystuff/herald-react')
 }
 
 console.log('Building packages...')
-run('npm run build -w @techystuff/core -w @techystuff/react')
+run('npm run build -w @techystuff/herald-core -w @techystuff/herald-react')
 assertDistBuilt()
 
 for (const pkg of PACKAGES) {
@@ -171,6 +171,6 @@ for (const pkg of PACKAGES) {
 
 console.log(dryRun
   ? '\n✅ Dry run complete — no packages were published'
-  : `\n✅ Published @techystuff/core@${version} and @techystuff/react@${version}`)
-console.log(`   https://www.npmjs.com/package/@techystuff/core`)
-console.log(`   https://www.npmjs.com/package/@techystuff/react`)
+  : `\n✅ Published @techystuff/herald-core@${version} and @techystuff/herald-react@${version}`)
+console.log(`   https://www.npmjs.com/package/@techystuff/herald-core`)
+console.log(`   https://www.npmjs.com/package/@techystuff/herald-react`)

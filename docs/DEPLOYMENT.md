@@ -84,7 +84,7 @@ SPA routing uses `apps/web/public/_redirects`:
 
 ## npm packages
 
-Publishing `@techystuff/core` and `@techystuff/react`. Full setup: **[NPM-PUBLISH.md](./NPM-PUBLISH.md)**.
+Publishing `@techystuff/herald-core` and `@techystuff/herald-react`. Full setup: **[NPM-PUBLISH.md](./NPM-PUBLISH.md)**.
 
 ### Quick publish (local)
 
@@ -118,5 +118,5 @@ Optional: `ANTHROPIC_API_KEY` for AI-drafted release entry messages.
 - [ ] `https://heraldjs.dev` loads after DNS is configured
 - [ ] `/docs/getting-started` and `/changelog` routes work on the custom domain
 - [ ] GitHub Actions **Docs** workflow succeeds after secrets are added
-- [ ] `npm view @techystuff/core` returns package metadata after publish
-- [ ] `npm view @techystuff/react` returns package metadata after publish
+- [ ] `npm view @techystuff/herald-core` returns package metadata after publish
+- [ ] `npm view @techystuff/herald-react` returns package metadata after publish

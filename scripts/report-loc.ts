@@ -2,10 +2,10 @@ import { readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from 'f
 import { join } from 'path'
 
 const TARGETS = [
-  { label: '@techystuff/core', path: 'packages/core/src' },
-  { label: '@techystuff/react', path: 'packages/react/src' },
-  { label: '@techystuff/vue', path: 'packages/vue/src' },
-  { label: '@techystuff/svelte', path: 'packages/svelte/src' },
+  { label: '@techystuff/herald-core', path: 'packages/core/src' },
+  { label: '@techystuff/herald-react', path: 'packages/react/src' },
+  { label: '@techystuff/herald-vue', path: 'packages/vue/src' },
+  { label: '@techystuff/herald-svelte', path: 'packages/svelte/src' },
   { label: 'apps/web', path: 'apps/web/src' },
   { label: 'scripts', path: 'scripts' },
 ]

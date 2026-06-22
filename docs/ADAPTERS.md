@@ -12,7 +12,7 @@ interface HeraldAdapter {
 ## Minimal example
 
 ```ts
-import type { HeraldAdapter, HeraldEntry } from '@techystuff/core'
+import type { HeraldAdapter, HeraldEntry } from '@techystuff/herald-core'
 
 export function myAdapter(): HeraldAdapter {
   return {
@@ -36,7 +36,7 @@ Throw `HeraldAdapterError` on fetch failures. This allows Herald to surface
 useful error messages to the consumer.
 
 ```ts
-import { HeraldAdapterError } from '@techystuff/core'
+import { HeraldAdapterError } from '@techystuff/herald-core'
 
 try {
   const res = await fetch(url)
@@ -50,7 +50,7 @@ try {
 
 | Adapter | Import | Source |
 |---|---|---|
-| `jsonAdapter` | `@techystuff/core` | Static JSON array or URL |
-| `githubReleases` | `@techystuff/core` | GitHub Releases API |
-| `rssAdapter` | `@techystuff/core` | Any RSS feed |
-| `atomAdapter` | `@techystuff/core` | Any Atom syndication feed |
+| `jsonAdapter` | `@techystuff/herald-core` | Static JSON array or URL |
+| `githubReleases` | `@techystuff/herald-core` | GitHub Releases API |
+| `rssAdapter` | `@techystuff/herald-core` | Any RSS feed |
+| `atomAdapter` | `@techystuff/herald-core` | Any Atom syndication feed |

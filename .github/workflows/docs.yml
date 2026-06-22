@@ -21,7 +21,7 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npm run build -w @techystuff/core -w @techystuff/react
+      - run: npm run build -w @techystuff/herald-core -w @techystuff/herald-react
       - run: npm run build --workspace=apps/web
       - uses: cloudflare/pages-action@v1
         with:

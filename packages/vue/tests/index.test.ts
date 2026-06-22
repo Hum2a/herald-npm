@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import type { HeraldEntry } from '../src/index.js'
 
-describe('@techystuff/vue', () => {
+describe('@techystuff/herald-vue', () => {
   it('re-exports core types', () => {
     const entry: HeraldEntry = {
       id: '1',

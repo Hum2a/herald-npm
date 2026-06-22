@@ -7,7 +7,7 @@ const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const CORE_PKG = join(REPO_ROOT, 'packages/core/package.json')
 const REACT_PKG = join(REPO_ROOT, 'packages/react/package.json')
 const CHANGELOG = join(REPO_ROOT, 'CHANGELOG.md')
-const PUBLISH_PACKAGES = ['@techystuff/core', '@techystuff/react'] as const
+const PUBLISH_PACKAGES = ['@techystuff/herald-core', '@techystuff/herald-react'] as const
 
 interface Options {
   increment: 'major' | 'minor' | 'patch' | 'set' | null
@@ -41,7 +41,7 @@ function showHelp(): void {
   console.log(`Usage: npm run release:tag -- [OPTIONS]
 Manage release tags with semantic versioning for Herald packages.
 
-Updates @techystuff/core and @techystuff/react versions, syncs doc pins,
+Updates @techystuff/herald-core and @techystuff/herald-react versions, syncs doc pins,
 updates CHANGELOG.md (stable releases), creates git tags, and optionally
 publishes to npm.
 
@@ -53,7 +53,7 @@ Options:
   --set-tag TAG     Set specific tag (vX.Y.Z or vX.Y.Z-name)
   --current         Show current release tag and package version
   --force           Force tag on a commit that already has a tag
-  --publish         Build and publish @techystuff/core + @techystuff/react to npm
+  --publish         Build and publish @techystuff/herald-core + @techystuff/herald-react to npm
   --dry-run         Preview without writing, committing, tagging, or publishing
   --no-push         Commit and tag locally but do not push to origin
   --help            Show this help message
@@ -284,7 +284,7 @@ function showCurrent(): void {
 
   if (!latestTag) {
     console.log('No release tags found')
-    console.log(`package.json version (@techystuff/core): ${pkgVersion}`)
+    console.log(`package.json version (@techystuff/herald-core): ${pkgVersion}`)
     return
   }
 
@@ -292,7 +292,7 @@ function showCurrent(): void {
   console.log(`Latest release tag: ${latestTag}`)
   console.log(`Tag points to commit: ${tagCommit || '(unknown)'}`)
   console.log(`Current commit:       ${currentCommit}`)
-  console.log(`@techystuff/core version: ${pkgVersion}`)
+  console.log(`@techystuff/herald-core version: ${pkgVersion}`)
   console.log(tagCommit === currentCommit ? 'Status: Current commit is tagged' : 'Status: Current commit is not tagged')
 }
 
