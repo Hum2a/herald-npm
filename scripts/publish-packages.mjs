@@ -7,6 +7,7 @@
  *   node scripts/publish-packages.mjs --dry-run    # npm publish --dry-run
  *   node scripts/publish-packages.mjs --skip-tests # skip test step
  *   node scripts/publish-packages.mjs --allow-prerelease
+ *   node scripts/publish-packages.mjs --otp=123456   # npm 2FA
  */
 
 import { execSync } from 'node:child_process'
@@ -27,6 +28,9 @@ const dryRun = process.argv.includes('--dry-run')
 const allowPrerelease = process.argv.includes('--allow-prerelease')
 const skipTests = process.argv.includes('--skip-tests')
 const skipAuthCheck = process.argv.includes('--skip-auth-check') || dryRun
+const otpArg = process.argv.find(a => a.startsWith('--otp='))
+const otp = otpArg?.slice('--otp='.length) || process.env.NPM_OTP || ''
+const otpFlag = otp && !dryRun ? `--otp=${otp}` : ''
 
 function run(cmd, cwd = REPO_ROOT) {
   execSync(cmd, { cwd, stdio: 'inherit' })
@@ -128,7 +132,7 @@ function publishPackage({ name, dir }, version) {
   const publishFlag = dryRun ? '--dry-run' : ''
   console.log(`\n→ npm publish ${name}@${version}${dryRun ? ' (dry run)' : ''}`)
   try {
-    run(`npm publish --access public ${publishFlag}`.trim(), pkgDir)
+    run(`npm publish --access public ${publishFlag} ${otpFlag}`.trim(), pkgDir)
   } catch (err) {
     explainPublishFailure(name, err)
     throw err

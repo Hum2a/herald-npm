@@ -58,7 +58,7 @@ For a verified **Provenance** badge linking CI to npm:
    - Environment: (leave empty for default)
 3. CI sets `NPM_CONFIG_PROVENANCE=true` (already configured in `.github/workflows/release.yml`)
 
-Local publishes from your machine will not show provenance — only CI publishes do.
+Local publishes from your machine will not show provenance — only CI publishes do. Provenance is enabled via `NPM_CONFIG_PROVENANCE=true` in `.github/workflows/release.yml`, not in `package.json` (local `npm publish` fails if `publishConfig.provenance` is set).
 
 ### 2. Log in locally
 
@@ -160,7 +160,8 @@ See [PLAYGROUND.md](./PLAYGROUND.md).
 |---|---|
 | `401 Unauthorized` | Run `npm login` or check token expiry |
 | `404 Not Found` on `PUT @techystuff/herald-core` | Re-run `npm logout` then `npm login`; or use an [Automation token](https://www.npmjs.com/settings/tokens). Confirm `npm org ls techystuff` shows `owner`. Verify email on npm profile. |
-| `EOTP` / 2FA prompt | Use an Automation token, or pass `--otp=123456` to npm publish |
+| `EOTP` / 2FA prompt | Use an [Automation token](https://www.npmjs.com/settings/tokens), or `npm run publish:packages -- --otp=123456` |
+| `Automatic provenance generation not supported` | Remove `provenance` from `publishConfig` in package.json — provenance is CI-only (see GitHub ↔ npm linking above) |
 | `dist/ missing` | Run `npm run build -w @techystuff/herald-core -w @techystuff/herald-react` |
 
 ## What gets published
