@@ -4,7 +4,7 @@ import { CodeBlock } from '../../../components/CodeBlock.js'
 export default function LocalStoragePage() {
   return (
     <DocPage title="localStorage" description="Built-in preset. SSR-safe. No setup required.">
-      <CodeBlock>{`import { herald, localStorageSeen } from '@herald/core'
+      <CodeBlock>{`import { herald, localStorageSeen } from '@tehcystuff/core'
 
 herald({
   seen: localStorageSeen(),

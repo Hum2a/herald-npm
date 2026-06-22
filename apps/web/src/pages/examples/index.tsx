@@ -1,6 +1,6 @@
 import { DocPage } from '../../components/DocPage.js'
-import { HeraldProvider, HeraldWidget } from '@herald/react'
-import { jsonAdapter, localStorageSeen } from '@herald/core'
+import { HeraldProvider, HeraldWidget } from '@tehcystuff/react'
+import { jsonAdapter, localStorageSeen } from '@tehcystuff/core'
 
 const variants = ['popover', 'modal', 'drawer', 'inline', 'banner'] as const
 

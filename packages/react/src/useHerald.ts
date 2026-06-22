@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useContext } from 'react'
-import type { HeraldEntry } from '@herald/core'
+import type { HeraldEntry } from '@tehcystuff/core'
 import type { UseHeraldReturn } from './types.js'
 import { HeraldContext } from './HeraldProvider.js'
 

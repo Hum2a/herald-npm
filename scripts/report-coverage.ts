@@ -17,8 +17,8 @@ interface CoverageSummary {
 }
 
 const PACKAGES = [
-  { name: '@herald/core', path: 'packages/core/coverage/coverage-summary.json' },
-  { name: '@herald/react', path: 'packages/react/coverage/coverage-summary.json' },
+  { name: '@tehcystuff/core', path: 'packages/core/coverage/coverage-summary.json' },
+  { name: '@tehcystuff/react', path: 'packages/react/coverage/coverage-summary.json' },
 ]
 
 function readCoverage(pkg: { name: string; path: string }) {

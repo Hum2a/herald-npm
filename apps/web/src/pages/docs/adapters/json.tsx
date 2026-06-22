@@ -1,7 +1,7 @@
 import { DocPage } from '../../../components/DocPage.js'
 import { CodeBlock } from '../../../components/CodeBlock.js'
-import { HeraldProvider, HeraldWidget } from '@herald/react'
-import { jsonAdapter, localStorageSeen } from '@herald/core'
+import { HeraldProvider, HeraldWidget } from '@tehcystuff/react'
+import { jsonAdapter, localStorageSeen } from '@tehcystuff/core'
 
 const demoEntries = [
   {
@@ -22,7 +22,7 @@ export default function JsonAdapterPage() {
 jsonAdapter({ url: string })`}</CodeBlock>
 
       <h2>Inline entries</h2>
-      <CodeBlock>{`import { herald, jsonAdapter } from '@herald/core'
+      <CodeBlock>{`import { herald, jsonAdapter } from '@tehcystuff/core'
 
 const h = herald({
   source: jsonAdapter({

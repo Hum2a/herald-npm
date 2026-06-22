@@ -2,7 +2,7 @@
 
 ## Context
 
-You are implementing or extending the `@herald/react` package.
+You are implementing or extending the `@tehcystuff/react` package.
 
 ## Before you start
 

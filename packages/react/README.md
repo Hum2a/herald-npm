@@ -1,20 +1,20 @@
-# @herald/react
+# @tehcystuff/react
 
 React hooks and components for Herald update boards.
 
 ## Install
 
 ```bash
-npm install @herald/react @herald/core
+npm install @tehcystuff/react @tehcystuff/core
 ```
 
-`@herald/core` is a peer dependency — install both packages.
+`@tehcystuff/core` is a peer dependency — install both packages.
 
 ## Quick start
 
 ```tsx
-import { HeraldProvider, HeraldWidget } from '@herald/react'
-import { herald, githubReleases, localStorageSeen } from '@herald/core'
+import { HeraldProvider, HeraldWidget } from '@tehcystuff/react'
+import { herald, githubReleases, localStorageSeen } from '@tehcystuff/core'
 
 const instance = herald({
   source: githubReleases({ repo: 'your-org/your-repo' }),

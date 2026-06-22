@@ -8,7 +8,7 @@ export default function AtomAdapterPage() {
       <CodeBlock>{`atomAdapter({ url: string })`}</CodeBlock>
 
       <h2>Usage</h2>
-      <CodeBlock>{`import { herald, atomAdapter } from '@herald/core'
+      <CodeBlock>{`import { herald, atomAdapter } from '@tehcystuff/core'
 
 const h = herald({
   source: atomAdapter({ url: 'https://example.com/feed.atom' }),
@@ -17,8 +17,8 @@ const h = herald({
 const unread = await h.getUnread()`}</CodeBlock>
 
       <h2>React</h2>
-      <CodeBlock>{`import { HeraldProvider, HeraldWidget } from '@herald/react'
-import { atomAdapter } from '@herald/core'
+      <CodeBlock>{`import { HeraldProvider, HeraldWidget } from '@tehcystuff/react'
+import { atomAdapter } from '@tehcystuff/core'
 
 <HeraldProvider config={{
   source: atomAdapter({ url: 'https://example.com/feed.atom' }),

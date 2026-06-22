@@ -1,3 +1,3 @@
-// @herald/vue — Vue 3 composables and components
+// @tehcystuff/vue — Vue 3 composables and components
 // TODO: implement useHerald composable, HeraldProvider, HeraldWidget
-export type { HeraldEntry, HeraldAdapter, SeenAdapter } from '@herald/core'
+export type { HeraldEntry, HeraldAdapter, SeenAdapter } from '@tehcystuff/core'

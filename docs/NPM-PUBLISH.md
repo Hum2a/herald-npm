@@ -1,26 +1,26 @@
 # npm publish setup
 
-Guide for publishing `@herald/core` and `@herald/react` to the public npm registry.
+Guide for publishing `@tehcystuff/core` and `@tehcystuff/react` to the public npm registry.
 
 ## Packages
 
 | Package | Description |
 |---|---|
-| [`@herald/core`](https://www.npmjs.com/package/@herald/core) | Framework-agnostic core |
-| [`@herald/react`](https://www.npmjs.com/package/@herald/react) | React hooks and components |
+| [`@tehcystuff/core`](https://www.npmjs.com/package/@tehcystuff/core) | Framework-agnostic core |
+| [`@tehcystuff/react`](https://www.npmjs.com/package/@tehcystuff/react) | React hooks and components |
 
-`@herald/vue` and `@herald/svelte` are stubs and excluded from publishing until implemented.
+`@tehcystuff/vue` and `@tehcystuff/svelte` are stubs and excluded from publishing until implemented.
 
 ## One-time setup
 
-### 1. Create the `@herald` scope on npm
+### 1. Create the `@tehcystuff` scope on npm
 
 1. Sign in at [npmjs.com](https://www.npmjs.com)
-2. Create an **organization** named `herald` (produces the `@herald` scope)
+2. Create an **organization** named `tehcystuff` (produces the `@tehcystuff` scope)
    - Free tier is fine for open-source packages
 3. Add your npm user as an owner of the org
 
-If the `@herald` scope is already taken, choose an alternative scope and update package names in `packages/*/package.json`.
+If the `@tehcystuff` scope is already taken, choose an alternative scope and update package names in `packages/*/package.json`.
 
 ### 2. Log in locally
 
@@ -29,14 +29,14 @@ npm login
 npm whoami
 ```
 
-Use a user account that has **publish** access to the `@herald` org.
+Use a user account that has **publish** access to the `@tehcystuff` org.
 
 ### 3. GitHub Actions secret (CI publish)
 
 For automated publishes via `.github/workflows/release.yml`:
 
 1. Go to [npm Access Tokens](https://www.npmjs.com/settings/~your-user/tokens)
-2. Create an **Automation** token (or Granular token with publish on `@herald/*`)
+2. Create an **Automation** token (or Granular token with publish on `@tehcystuff/*`)
 3. Add it to GitHub → **Settings → Secrets → Actions** as `NPM_TOKEN`
 
 Optional: `ANTHROPIC_API_KEY` for AI-drafted release entry messages in CI.
@@ -59,7 +59,7 @@ npm run publish:packages
 
 This will:
 
-1. Verify `@herald/core` and `@herald/react` share the same version
+1. Verify `@tehcystuff/core` and `@tehcystuff/react` share the same version
 2. Confirm you are logged in to npm
 3. Run tests for core + react
 4. Build both packages
@@ -94,15 +94,15 @@ Core and react are **linked** in `.changeset/config.json` — they always bump t
 ## Verify after publish
 
 ```bash
-npm view @herald/core version
-npm view @herald/react version
-npm view @herald/react dependencies
+npm view @tehcystuff/core version
+npm view @tehcystuff/react version
+npm view @tehcystuff/react dependencies
 ```
 
 Install in a fresh project:
 
 ```bash
-npm install @herald/core @herald/react
+npm install @tehcystuff/core @tehcystuff/react
 ```
 
 ## Troubleshooting
@@ -110,15 +110,15 @@ npm install @herald/core @herald/react
 | Error | Fix |
 |---|---|
 | `401 Unauthorized` | Run `npm login` or check token expiry |
-| `404 Not Found` on `PUT @herald/core` | Re-run `npm logout` then `npm login`; or use an [Automation token](https://www.npmjs.com/settings/tokens). Confirm `npm org ls herald` shows `owner`. Verify email on npm profile. |
+| `404 Not Found` on `PUT @tehcystuff/core` | Re-run `npm logout` then `npm login`; or use an [Automation token](https://www.npmjs.com/settings/tokens). Confirm `npm org ls tehcystuff` shows `owner`. Verify email on npm profile. |
 | `EOTP` / 2FA prompt | Use an Automation token, or pass `--otp=123456` to npm publish |
-| `dist/ missing` | Run `npm run build -w @herald/core -w @herald/react` |
+| `dist/ missing` | Run `npm run build -w @tehcystuff/core -w @tehcystuff/react` |
 
 ## What gets published
 
 Only the `dist/` folder is included (`files: ["dist"]` in each package.json).
 
-- `@herald/react` depends on `@herald/core` via `^version` (updated by `sync-version-pins.mjs` on release)
+- `@tehcystuff/react` depends on `@tehcystuff/core` via `^version` (updated by `sync-version-pins.mjs` on release)
 
 ## Provenance (optional)
 

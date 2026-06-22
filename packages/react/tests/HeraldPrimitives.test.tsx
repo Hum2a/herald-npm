@@ -8,8 +8,8 @@ import {
   HeraldPanel,
   HeraldItem,
 } from '../src/index.js'
-import { jsonAdapter, memorySeen } from '@herald/core'
-import type { HeraldEntry } from '@herald/core'
+import { jsonAdapter, memorySeen } from '@tehcystuff/core'
+import type { HeraldEntry } from '@tehcystuff/core'
 
 const mockEntries: HeraldEntry[] = [
   { id: 'entry-1', title: 'Feature A', body: 'Details', date: new Date('2024-03-01') },

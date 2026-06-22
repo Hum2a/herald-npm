@@ -1,4 +1,4 @@
-# @herald/core Rules
+# @tehcystuff/core Rules
 
 ## Hard constraints
 

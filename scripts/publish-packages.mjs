@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build, verify, and publish @herald/core and @herald/react to npm.
+ * Build, verify, and publish @tehcystuff/core and @tehcystuff/react to npm.
  *
  * Usage:
  *   node scripts/publish-packages.mjs              # publish
@@ -15,11 +15,11 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const ORG = 'herald'
+const ORG = 'tehcystuff'
 
 const PACKAGES = [
-  { name: '@herald/core', dir: 'packages/core' },
-  { name: '@herald/react', dir: 'packages/react' },
+  { name: '@tehcystuff/core', dir: 'packages/core' },
+  { name: '@tehcystuff/react', dir: 'packages/react' },
 ]
 
 const dryRun = process.argv.includes('--dry-run')
@@ -74,12 +74,21 @@ function assertOrgAccess() {
   try {
     const orgs = execSync(`npm org ls ${ORG}`, { encoding: 'utf-8', cwd: REPO_ROOT }).trim()
     if (!orgs) {
-      throw new Error(`No access to @${ORG} org`)
+      console.warn(`Warning: no members listed for @${ORG} — continuing anyway`)
+      return
     }
     console.log(`npm org @${ORG}: ${orgs.replace(/\s+/g, ' ')}`)
-  } catch {
+  } catch (err) {
+    const msg = String(err?.stderr ?? err?.message ?? err)
+    if (msg.includes('403') || msg.includes('401')) {
+      console.warn(
+        `Warning: could not verify @${ORG} org access (automation tokens often cannot run npm org ls). ` +
+        `Continuing — publish will fail if credentials lack scope access.`,
+      )
+      return
+    }
     throw new Error(
-      `Cannot publish to @${ORG} — create the org at https://www.npmjs.com/org/create ` +
+      `Cannot verify @${ORG} org — create it at https://www.npmjs.com/org/create ` +
       `and ensure your npm user is an owner, then run npm login again.`,
     )
   }
@@ -126,8 +135,8 @@ Common fixes:
      https://www.npmjs.com/settings/~your-user/tokens
      npm config set //registry.npmjs.org/:_authToken YOUR_TOKEN
 
-3. Confirm you own the @herald org:
-     npm org ls herald
+3. Confirm you own the @tehcystuff org:
+     npm org ls tehcystuff
    (should show "owner" or "developer")
 
 4. Verify your npm account email:
@@ -149,11 +158,11 @@ console.log(`\nPublishing Herald packages at v${version}${dryRun ? ' (dry run)' 
 
 if (!skipTests) {
   console.log('Running tests...')
-  run('npm run test -w @herald/core -w @herald/react')
+  run('npm run test -w @tehcystuff/core -w @tehcystuff/react')
 }
 
 console.log('Building packages...')
-run('npm run build -w @herald/core -w @herald/react')
+run('npm run build -w @tehcystuff/core -w @tehcystuff/react')
 assertDistBuilt()
 
 for (const pkg of PACKAGES) {
@@ -162,6 +171,6 @@ for (const pkg of PACKAGES) {
 
 console.log(dryRun
   ? '\n✅ Dry run complete — no packages were published'
-  : `\n✅ Published @herald/core@${version} and @herald/react@${version}`)
-console.log(`   https://www.npmjs.com/package/@herald/core`)
-console.log(`   https://www.npmjs.com/package/@herald/react`)
+  : `\n✅ Published @tehcystuff/core@${version} and @tehcystuff/react@${version}`)
+console.log(`   https://www.npmjs.com/package/@tehcystuff/core`)
+console.log(`   https://www.npmjs.com/package/@tehcystuff/react`)

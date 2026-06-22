@@ -2,10 +2,10 @@ import { statSync, existsSync, writeFileSync, mkdirSync } from 'fs'
 import { execSync } from 'child_process'
 
 const PACKAGES = [
-  { name: '@herald/core', distPath: 'packages/core/dist/index.mjs', thresholdBytes: 10_240 },
-  { name: '@herald/react', distPath: 'packages/react/dist/index.mjs', thresholdBytes: 8_192 },
-  { name: '@herald/vue', distPath: 'packages/vue/dist/index.mjs', thresholdBytes: 8_192 },
-  { name: '@herald/svelte', distPath: 'packages/svelte/dist/index.mjs', thresholdBytes: 8_192 },
+  { name: '@tehcystuff/core', distPath: 'packages/core/dist/index.mjs', thresholdBytes: 10_240 },
+  { name: '@tehcystuff/react', distPath: 'packages/react/dist/index.mjs', thresholdBytes: 8_192 },
+  { name: '@tehcystuff/vue', distPath: 'packages/vue/dist/index.mjs', thresholdBytes: 8_192 },
+  { name: '@tehcystuff/svelte', distPath: 'packages/svelte/dist/index.mjs', thresholdBytes: 8_192 },
 ]
 
 function formatBytes(b: number): string {
