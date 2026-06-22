@@ -1,0 +1,22 @@
+[
+  {
+    "id": "0.0.3-publish-enhance-npm-publish-script-with-improved-error-h",
+    "title": "enhance npm publish script with improved error handling and organization access checks",
+    "body": "enhance npm publish script with improved error handling and organization access checks (publish)",
+    "version": "0.0.3",
+    "tags": [
+      "refactor"
+    ],
+    "date": "2026-06-22T10:32:24.732Z"
+  },
+  {
+    "id": "0.0.3-chore-setup-npm-package-release",
+    "title": "setup npm package release",
+    "body": "setup npm package release",
+    "version": "0.0.3",
+    "tags": [
+      "maintenance"
+    ],
+    "date": "2026-06-22T10:32:24.732Z"
+  }
+]
