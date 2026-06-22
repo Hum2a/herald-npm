@@ -9,9 +9,9 @@ export default function ChangelogPage() {
       description="This page dogfoods Herald — release notes load from packages/core/src/releases/*.json via jsonAdapter."
     >
       <div className="demo-box">
-        <div className="demo-label">HeraldWidget + jsonAdapter({`{ url: '/releases/0.0.6.json' }`})</div>
+        <div className="demo-label">HeraldWidget + jsonAdapter({`{ url: '/releases/0.0.7.json' }`})</div>
         <HeraldProvider config={{
-          source: jsonAdapter({ url: '/releases/0.0.6.json' }),
+          source: jsonAdapter({ url: '/releases/0.0.7.json' }),
           seen: localStorageSeen({ key: 'herald_docs_changelog' }),
         }}>
           <HeraldWidget variant="inline" />
