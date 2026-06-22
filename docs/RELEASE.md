@@ -25,7 +25,7 @@ npm run release:major    # 0.0.1 → 1.0.0
 
 Each command will:
 
-1. Bump `@tehcystuff/core` and `@tehcystuff/react` in `package.json`
+1. Bump `@techystuff/core` and `@techystuff/react` in `package.json`
 2. Sync version pins in docs and the changelog demo page
 3. Update `CHANGELOG.md` via `generate-changelog.ts`
 4. Generate `packages/core/src/releases/{version}.json`

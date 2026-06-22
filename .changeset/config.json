@@ -3,9 +3,9 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [],
-  "linked": [["@tehcystuff/core", "@tehcystuff/react"]],
+  "linked": [["@techystuff/core", "@techystuff/react"]],
   "access": "public",
   "baseBranch": "master",
   "updateInternalDependencies": "patch",
-  "ignore": ["web", "herald", "@tehcystuff/vue", "@tehcystuff/svelte"]
+  "ignore": ["web", "herald", "@techystuff/vue", "@techystuff/svelte"]
 }

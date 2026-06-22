@@ -2,7 +2,7 @@
 
 ## Context
 
-You are implementing or extending the `@tehcystuff/react` package.
+You are implementing or extending the `@techystuff/react` package.
 
 ## Before you start
 

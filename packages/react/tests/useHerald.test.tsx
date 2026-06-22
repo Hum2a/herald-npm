@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest'
 import { renderHook, waitFor, act } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { HeraldProvider, useHerald } from '../src/index.js'
-import { jsonAdapter, memorySeen } from '@tehcystuff/core'
-import type { HeraldEntry } from '@tehcystuff/core'
+import { jsonAdapter, memorySeen } from '@techystuff/core'
+import type { HeraldEntry } from '@techystuff/core'
 
 const mockEntries: HeraldEntry[] = [
   { id: 'entry-1', title: 'Feature A', body: 'Details', date: new Date('2024-03-01') },

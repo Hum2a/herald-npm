@@ -1,7 +1,7 @@
 import { DocPage } from '../../components/DocPage.js'
 import { CodeBlock } from '../../components/CodeBlock.js'
-import { HeraldProvider, HeraldWidget } from '@tehcystuff/react'
-import { herald, jsonAdapter, localStorageSeen } from '@tehcystuff/core'
+import { HeraldProvider, HeraldWidget } from '@techystuff/react'
+import { herald, jsonAdapter, localStorageSeen } from '@techystuff/core'
 
 const demoSource = jsonAdapter({
   entries: [
@@ -22,11 +22,11 @@ export default function GettingStartedPage() {
       description="Install Herald and show your first update in under five minutes."
     >
       <h2>1. Install</h2>
-      <CodeBlock>{`npm install @tehcystuff/core @tehcystuff/react`}</CodeBlock>
+      <CodeBlock>{`npm install @techystuff/core @techystuff/react`}</CodeBlock>
 
       <h2>2. Add a content source</h2>
       <p>Pick an adapter. Inline JSON is the fastest way to start:</p>
-      <CodeBlock>{`import { herald, jsonAdapter, localStorageSeen } from '@tehcystuff/core'
+      <CodeBlock>{`import { herald, jsonAdapter, localStorageSeen } from '@techystuff/core'
 
 const h = herald({
   source: jsonAdapter({
@@ -47,8 +47,8 @@ const unread = await h.getUnread()
 console.log(unread.length)`}</CodeBlock>
 
       <h2>3. Drop in the React widget</h2>
-      <CodeBlock>{`import { HeraldProvider, HeraldWidget } from '@tehcystuff/react'
-import { jsonAdapter, localStorageSeen } from '@tehcystuff/core'
+      <CodeBlock>{`import { HeraldProvider, HeraldWidget } from '@techystuff/react'
+import { jsonAdapter, localStorageSeen } from '@techystuff/core'
 
 export function App() {
   return (

@@ -8,7 +8,7 @@ Two supported workflows:
 
 Use `npm run release:patch|minor|major` for local releases. See [RELEASE.md](../RELEASE.md).
 
-Script: `scripts/release-tag.ts` — bumps `@tehcystuff/core` and `@tehcystuff/react`, syncs doc pins, updates changelog and release JSON, creates git tags.
+Script: `scripts/release-tag.ts` — bumps `@techystuff/core` and `@techystuff/react`, syncs doc pins, updates changelog and release JSON, creates git tags.
 
 ### Changesets (CI)
 
@@ -32,7 +32,7 @@ Commits should follow conventional commits format for changelog generation.
 
 ## npm publishing
 
-- All packages publish under the `@tehcystuff` scope
+- All packages publish under the `@techystuff` scope
 - Packages are published with `--access public`
 - Setup guide: [NPM-PUBLISH.md](../NPM-PUBLISH.md)
 - Local publish: `npm run publish:packages` or `npm run publish:packages:dry`

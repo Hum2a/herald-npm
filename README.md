@@ -7,19 +7,19 @@ Framework-agnostic "What's New" and update boards for any JavaScript application
 ## Install
 
 ```bash
-npm install @tehcystuff/core
+npm install @techystuff/core
 ```
 
 React bindings:
 
 ```bash
-npm install @tehcystuff/core @tehcystuff/react
+npm install @techystuff/core @techystuff/react
 ```
 
 ## Quick start
 
 ```ts
-import { herald, githubReleases, localStorageSeen } from '@tehcystuff/core'
+import { herald, githubReleases, localStorageSeen } from '@techystuff/core'
 
 const h = herald({
   source: githubReleases({ repo: 'your-org/your-repo' }),
@@ -32,7 +32,7 @@ const unread = await h.getUnread()
 React widget:
 
 ```tsx
-import { HeraldProvider, HeraldWidget } from '@tehcystuff/react'
+import { HeraldProvider, HeraldWidget } from '@techystuff/react'
 
 <HeraldProvider herald={h}>
   <HeraldWidget />
@@ -43,10 +43,10 @@ import { HeraldProvider, HeraldWidget } from '@tehcystuff/react'
 
 | Package | Status | Description |
 |---|---|---|
-| [`@tehcystuff/core`](./packages/core) | Ready | Zero-dependency core logic |
-| [`@tehcystuff/react`](./packages/react) | Ready | React hooks and components |
-| [`@tehcystuff/vue`](./packages/vue) | Coming soon | Vue composables and components |
-| [`@tehcystuff/svelte`](./packages/svelte) | Coming soon | Svelte stores and components |
+| [`@techystuff/core`](./packages/core) | Ready | Zero-dependency core logic |
+| [`@techystuff/react`](./packages/react) | Ready | React hooks and components |
+| [`@techystuff/vue`](./packages/vue) | Coming soon | Vue composables and components |
+| [`@techystuff/svelte`](./packages/svelte) | Coming soon | Svelte stores and components |
 
 ## Documentation
 
@@ -73,7 +73,7 @@ See [RELEASE.md](./docs/RELEASE.md) for version tagging.
 npm run deploy        # build + deploy docs site to production
 npm run deploy:only   # deploy without rebuilding
 npm run publish:packages:dry  # verify npm publish
-npm run publish:packages      # publish @tehcystuff/core + @tehcystuff/react
+npm run publish:packages      # publish @techystuff/core + @techystuff/react
 ```
 
 ## License

@@ -6,7 +6,7 @@ body:
     id: package
     attributes:
       label: Package
-      placeholder: "@tehcystuff/core, @tehcystuff/react, etc."
+      placeholder: "@techystuff/core, @techystuff/react, etc."
     validations:
       required: true
   - type: textarea

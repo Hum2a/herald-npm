@@ -2,7 +2,7 @@
 
 ## Context
 
-You are adding a new content source adapter to `@tehcystuff/core`.
+You are adding a new content source adapter to `@techystuff/core`.
 
 ## Before you start
 

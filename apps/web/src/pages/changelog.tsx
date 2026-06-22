@@ -1,6 +1,6 @@
 import { DocPage } from '../components/DocPage.js'
-import { HeraldProvider, HeraldWidget } from '@tehcystuff/react'
-import { jsonAdapter, localStorageSeen } from '@tehcystuff/core'
+import { HeraldProvider, HeraldWidget } from '@techystuff/react'
+import { jsonAdapter, localStorageSeen } from '@techystuff/core'
 
 export default function ChangelogPage() {
   return (

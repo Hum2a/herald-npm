@@ -1,4 +1,4 @@
-# @tehcystuff/core Rules
+# @techystuff/core Rules
 
 ## Hard constraints
 

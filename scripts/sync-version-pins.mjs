@@ -37,11 +37,11 @@ function syncReactCoreDependency(newVer, oldVer) {
   if (!existsSync(path)) return false
   const pkg = JSON.parse(readFileSync(path, 'utf-8'))
   const next = `^${newVer}`
-  const current = pkg.dependencies?.['@tehcystuff/core']
+  const current = pkg.dependencies?.['@techystuff/core']
   if (current === next) return false
-  pkg.dependencies['@tehcystuff/core'] = next
+  pkg.dependencies['@techystuff/core'] = next
   writeFileSync(path, JSON.stringify(pkg, null, 2) + '\n')
-  console.log(`  updated ${path} (@tehcystuff/core → ${next})`)
+  console.log(`  updated ${path} (@techystuff/core → ${next})`)
   return true
 }
 

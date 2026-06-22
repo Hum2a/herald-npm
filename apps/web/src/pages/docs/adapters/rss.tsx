@@ -8,7 +8,7 @@ export default function RssAdapterPage() {
       <CodeBlock>{`rssAdapter({ url: string })`}</CodeBlock>
 
       <h2>Usage</h2>
-      <CodeBlock>{`import { herald, rssAdapter } from '@tehcystuff/core'
+      <CodeBlock>{`import { herald, rssAdapter } from '@techystuff/core'
 
 const h = herald({
   source: rssAdapter({ url: 'https://example.com/feed.xml' }),

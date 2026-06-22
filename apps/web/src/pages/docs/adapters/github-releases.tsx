@@ -12,7 +12,7 @@ export default function GitHubReleasesAdapterPage() {
 })`}</CodeBlock>
 
       <h2>Usage</h2>
-      <CodeBlock>{`import { herald, githubReleases, localStorageSeen } from '@tehcystuff/core'
+      <CodeBlock>{`import { herald, githubReleases, localStorageSeen } from '@techystuff/core'
 
 const h = herald({
   source: githubReleases({ repo: 'your-org/your-repo' }),
@@ -22,8 +22,8 @@ const h = herald({
 const unread = await h.getUnread()`}</CodeBlock>
 
       <h2>React</h2>
-      <CodeBlock>{`import { HeraldProvider, HeraldWidget } from '@tehcystuff/react'
-import { githubReleases } from '@tehcystuff/core'
+      <CodeBlock>{`import { HeraldProvider, HeraldWidget } from '@techystuff/react'
+import { githubReleases } from '@techystuff/core'
 
 <HeraldProvider config={{
   source: githubReleases({ repo: 'your-org/your-repo' }),

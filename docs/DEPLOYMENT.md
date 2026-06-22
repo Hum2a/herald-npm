@@ -84,7 +84,7 @@ SPA routing uses `apps/web/public/_redirects`:
 
 ## npm packages
 
-Publishing `@tehcystuff/core` and `@tehcystuff/react`. Full setup: **[NPM-PUBLISH.md](./NPM-PUBLISH.md)**.
+Publishing `@techystuff/core` and `@techystuff/react`. Full setup: **[NPM-PUBLISH.md](./NPM-PUBLISH.md)**.
 
 ### Quick publish (local)
 
@@ -100,13 +100,13 @@ Workflow: `.github/workflows/release.yml` — runs on push to `master` when chan
 
 | Secret | Purpose |
 |---|---|
-| `NPM_TOKEN` | Automation token with publish access to `@tehcystuff/*` |
+| `NPM_TOKEN` | Automation token with publish access to `@techystuff/*` |
 
 Optional: `ANTHROPIC_API_KEY` for AI-drafted release entry messages.
 
 ### First publish checklist
 
-1. Create `@tehcystuff` org on [npmjs.com](https://www.npmjs.com)
+1. Create `@techystuff` org on [npmjs.com](https://www.npmjs.com)
 2. `npm login` locally
 3. `npm run publish:packages:dry`
 4. `npm run publish:packages`
@@ -118,5 +118,5 @@ Optional: `ANTHROPIC_API_KEY` for AI-drafted release entry messages.
 - [ ] `https://heraldjs.dev` loads after DNS is configured
 - [ ] `/docs/getting-started` and `/changelog` routes work on the custom domain
 - [ ] GitHub Actions **Docs** workflow succeeds after secrets are added
-- [ ] `npm view @tehcystuff/core` returns package metadata after publish
-- [ ] `npm view @tehcystuff/react` returns package metadata after publish
+- [ ] `npm view @techystuff/core` returns package metadata after publish
+- [ ] `npm view @techystuff/react` returns package metadata after publish

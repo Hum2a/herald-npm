@@ -1,6 +1,6 @@
 import { createContext, useMemo } from 'react'
-import { herald } from '@tehcystuff/core'
-import type { HeraldInstance } from '@tehcystuff/core'
+import { herald } from '@techystuff/core'
+import type { HeraldInstance } from '@techystuff/core'
 import type { HeraldProviderProps } from './types.js'
 
 export const HeraldContext = createContext<HeraldInstance | null>(null)

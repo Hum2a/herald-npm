@@ -4,7 +4,7 @@
 
 ### ♻️ Refactors
 
-- rename package scope from @herald to @tehcystuff (ff0e187)
+- rename package scope from @herald to @techystuff (ff0e187)
 
 ### 🔧 Maintenance
 

@@ -2,7 +2,7 @@
 
 ## Core discipline
 
-- Wrappers are thin — all logic lives in `@tehcystuff/core`, never duplicated
+- Wrappers are thin — all logic lives in `@techystuff/core`, never duplicated
 - Hooks and composables proxy core state; they do not manage their own state machines
 - No framework-specific APIs in business logic — lifecycle hooks only for setup/teardown
 - All components must be fully typed with exported prop interfaces

@@ -42,7 +42,7 @@ jobs:
 
       - name: Regenerate reports
         run: |
-          npm run test:coverage -w @tehcystuff/core -w @tehcystuff/react
+          npm run test:coverage -w @techystuff/core -w @techystuff/react
           npm run report:all
 
       - name: Commit release artifacts and reports

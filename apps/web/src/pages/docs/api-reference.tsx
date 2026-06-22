@@ -3,7 +3,7 @@ import { CodeBlock } from '../../components/CodeBlock.js'
 
 export default function ApiReferencePage() {
   return (
-    <DocPage title="API reference" description="Full TypeScript interfaces exported from @tehcystuff/core and @tehcystuff/react.">
+    <DocPage title="API reference" description="Full TypeScript interfaces exported from @techystuff/core and @techystuff/react.">
       <h2>HeraldEntry</h2>
       <CodeBlock>{`interface HeraldEntry {
   id: string

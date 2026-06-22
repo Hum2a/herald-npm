@@ -2,9 +2,9 @@
 
 ## Dependency direction
 
-- NEVER import from a framework package (`@tehcystuff/react`, etc.) into `@tehcystuff/core`
+- NEVER import from a framework package (`@techystuff/react`, etc.) into `@techystuff/core`
 - NEVER use `document`, `window`, `localStorage`, or any browser API directly in core
-- Framework wrappers may only import from `@tehcystuff/core` — never from each other
+- Framework wrappers may only import from `@techystuff/core` — never from each other
 - All cross-package imports must use the package's public `index.ts`, never deep imports
 
 ## Core constraints

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build, verify, and publish @tehcystuff/core and @tehcystuff/react to npm.
+ * Build, verify, and publish @techystuff/core and @techystuff/react to npm.
  *
  * Usage:
  *   node scripts/publish-packages.mjs              # publish
@@ -15,11 +15,11 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const ORG = 'tehcystuff'
+const ORG = 'techystuff'
 
 const PACKAGES = [
-  { name: '@tehcystuff/core', dir: 'packages/core' },
-  { name: '@tehcystuff/react', dir: 'packages/react' },
+  { name: '@techystuff/core', dir: 'packages/core' },
+  { name: '@techystuff/react', dir: 'packages/react' },
 ]
 
 const dryRun = process.argv.includes('--dry-run')
@@ -135,8 +135,8 @@ Common fixes:
      https://www.npmjs.com/settings/~your-user/tokens
      npm config set //registry.npmjs.org/:_authToken YOUR_TOKEN
 
-3. Confirm you own the @tehcystuff org:
-     npm org ls tehcystuff
+3. Confirm you own the @techystuff org:
+     npm org ls techystuff
    (should show "owner" or "developer")
 
 4. Verify your npm account email:
@@ -158,11 +158,11 @@ console.log(`\nPublishing Herald packages at v${version}${dryRun ? ' (dry run)' 
 
 if (!skipTests) {
   console.log('Running tests...')
-  run('npm run test -w @tehcystuff/core -w @tehcystuff/react')
+  run('npm run test -w @techystuff/core -w @techystuff/react')
 }
 
 console.log('Building packages...')
-run('npm run build -w @tehcystuff/core -w @tehcystuff/react')
+run('npm run build -w @techystuff/core -w @techystuff/react')
 assertDistBuilt()
 
 for (const pkg of PACKAGES) {
@@ -171,6 +171,6 @@ for (const pkg of PACKAGES) {
 
 console.log(dryRun
   ? '\n✅ Dry run complete — no packages were published'
-  : `\n✅ Published @tehcystuff/core@${version} and @tehcystuff/react@${version}`)
-console.log(`   https://www.npmjs.com/package/@tehcystuff/core`)
-console.log(`   https://www.npmjs.com/package/@tehcystuff/react`)
+  : `\n✅ Published @techystuff/core@${version} and @techystuff/react@${version}`)
+console.log(`   https://www.npmjs.com/package/@techystuff/core`)
+console.log(`   https://www.npmjs.com/package/@techystuff/react`)

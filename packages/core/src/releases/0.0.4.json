@@ -1,8 +1,8 @@
 [
   {
-    "id": "0.0.4-refactor-rename-package-scope-from-herald-to-tehcystuff",
-    "title": "rename package scope from @herald to @tehcystuff",
-    "body": "rename package scope from @herald to @tehcystuff",
+    "id": "0.0.4-refactor-rename-package-scope-from-herald-to-techystuff",
+    "title": "rename package scope from @herald to @techystuff",
+    "body": "rename package scope from @herald to @techystuff",
     "version": "0.0.4",
     "tags": [
       "refactor"

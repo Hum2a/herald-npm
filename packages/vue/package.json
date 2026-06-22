@@ -1,5 +1,5 @@
 {
-  "name": "@tehcystuff/vue",
+  "name": "@techystuff/vue",
   "version": "0.0.1",
   "description": "Vue bindings for Herald",
   "main": "./dist/index.js",
@@ -7,6 +7,6 @@
   "types": "./dist/index.d.ts",
   "scripts": { "build": "tsup", "test": "vitest run", "typecheck": "tsc --noEmit" },
   "peerDependencies": { "vue": ">=3.0.0" },
-  "dependencies": { "@tehcystuff/core": "*" },
+  "dependencies": { "@techystuff/core": "*" },
   "devDependencies": { "tsup": "^8.1.0", "typescript": "^5.4.5", "vitest": "^1.6.0", "vue": "^3.4.27" }
 }

@@ -7,5 +7,5 @@ export default defineConfig({
   sourcemap: true,
   clean: true,
   treeshake: true,
-  external: ['svelte', '@tehcystuff/core'],
+  external: ['svelte', '@techystuff/core'],
 })

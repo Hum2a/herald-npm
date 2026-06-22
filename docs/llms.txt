@@ -4,10 +4,10 @@ Herald is a framework-agnostic npm package for building "What's New" and update 
 
 ## Packages
 
-- @tehcystuff/core — zero-dependency core logic
-- @tehcystuff/react — React hooks and components
-- @tehcystuff/vue — Vue composables and components
-- @tehcystuff/svelte — Svelte stores and components
+- @techystuff/core — zero-dependency core logic
+- @techystuff/react — React hooks and components
+- @techystuff/vue — Vue composables and components
+- @techystuff/svelte — Svelte stores and components
 
 ## Core concepts
 
@@ -16,7 +16,7 @@ Herald is a framework-agnostic npm package for building "What's New" and update 
 The main entry point. Returns a HeraldInstance.
 
 ```ts
-import { herald, githubReleases, localStorageSeen } from '@tehcystuff/core'
+import { herald, githubReleases, localStorageSeen } from '@techystuff/core'
 
 const h = herald({
   source: githubReleases({ repo: 'your-org/your-repo' }),
@@ -86,8 +86,8 @@ or implement SeenAdapter against your own database.
 ## React usage
 
 ```tsx
-import { HeraldProvider, HeraldWidget } from '@tehcystuff/react'
-import { githubReleases } from '@tehcystuff/core'
+import { HeraldProvider, HeraldWidget } from '@techystuff/react'
+import { githubReleases } from '@techystuff/core'
 
 function App() {
   return (
@@ -108,7 +108,7 @@ const { entries, unread, unreadCount, isLoading, error, markSeen, markAllSeen } 
 
 ### localStorage (default)
 ```ts
-import { localStorageSeen } from '@tehcystuff/core'
+import { localStorageSeen } from '@techystuff/core'
 herald({ seen: localStorageSeen() })
 ```
 
