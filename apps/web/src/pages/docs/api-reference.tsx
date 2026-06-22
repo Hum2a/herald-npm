@@ -3,7 +3,7 @@ import { CodeBlock } from '../../components/CodeBlock.js'
 
 export default function ApiReferencePage() {
   return (
-    <DocPage title="API reference" description="Full TypeScript interfaces exported from @techystuff/herald-core and @techystuff/herald-react.">
+    <DocPage title="API reference" description="TypeScript interfaces exported from @techystuff/herald-core and @techystuff/herald-react.">
       <h2>HeraldEntry</h2>
       <CodeBlock>{`interface HeraldEntry {
   id: string
@@ -20,7 +20,7 @@ export default function ApiReferencePage() {
       <CodeBlock>{`interface HeraldAdapter {
   name?: string
   fetch(): Promise<HeraldEntry[]>
-  poll?: {
+  poll?: {                    // reserved — not implemented yet
     intervalMs: number
     onUpdate: (entries: HeraldEntry[]) => void
   }
@@ -37,7 +37,7 @@ export default function ApiReferencePage() {
       <h2>HeraldConfig</h2>
       <CodeBlock>{`interface HeraldConfig {
   source: HeraldAdapter
-  seen?: SeenAdapter
+  seen?: SeenAdapter       // defaults to localStorageSeen()
   filter?: (entry: HeraldEntry) => boolean
   sort?: (a: HeraldEntry, b: HeraldEntry) => number
 }`}</CodeBlock>
@@ -55,6 +55,36 @@ export default function ApiReferencePage() {
       <h2>Errors</h2>
       <CodeBlock>{`class HeraldAdapterError extends Error
 class HeraldConfigError extends Error`}</CodeBlock>
+
+      <h2>React — HeraldProvider</h2>
+      <CodeBlock>{`interface HeraldProviderProps {
+  config: HeraldConfig
+  children: React.ReactNode
+}`}</CodeBlock>
+
+      <h2>React — useHerald()</h2>
+      <CodeBlock>{`interface UseHeraldReturn {
+  entries: HeraldEntry[]
+  unread: HeraldEntry[]
+  unreadCount: number
+  isLoading: boolean
+  error: Error | null
+  markSeen: (id: string) => void
+  markAllSeen: () => void
+  refetch: () => void
+}`}</CodeBlock>
+
+      <h2>React — components</h2>
+      <CodeBlock>{`interface HeraldWidgetProps {
+  variant?: 'modal' | 'drawer' | 'popover' | 'banner' | 'inline'
+  trigger?: React.ReactNode
+}
+
+interface HeraldItemProps {
+  entry: HeraldEntry
+  unread?: boolean
+  onSelect?: (id: string) => void
+}`}</CodeBlock>
     </DocPage>
   )
 }

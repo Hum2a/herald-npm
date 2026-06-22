@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url'
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const ORG = 'techystuff'
+const GITHUB_REPO = 'Hum2a/herald-npm'
 
 const PACKAGES = [
   { name: '@techystuff/herald-core', dir: 'packages/core' },
@@ -94,6 +95,24 @@ function assertOrgAccess() {
   }
 }
 
+function assertRepositoryLinked() {
+  for (const { dir, name } of PACKAGES) {
+    const pkg = readPkg(dir)
+    const url = pkg.repository?.url ?? ''
+    if (!url.includes(`github.com/${GITHUB_REPO}`)) {
+      throw new Error(
+        `${name} repository.url must point to github.com/${GITHUB_REPO} — npm uses this to link the package to GitHub`,
+      )
+    }
+    if (!pkg.repository?.directory) {
+      throw new Error(`${name} repository.directory is required for monorepo linking on npm`)
+    }
+    if (!pkg.bugs) {
+      throw new Error(`${name} bugs field is required — links npm issues to GitHub`)
+    }
+  }
+}
+
 function assertDistBuilt() {
   for (const { dir, name } of PACKAGES) {
     const distMain = join(REPO_ROOT, dir, 'dist/index.js')
@@ -151,6 +170,7 @@ Common fixes:
 }
 
 const version = assertPublishReady()
+assertRepositoryLinked()
 assertLoggedIn()
 assertOrgAccess()
 

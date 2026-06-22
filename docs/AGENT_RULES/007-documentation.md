@@ -9,9 +9,17 @@
 ## Docs site
 
 - Every adapter has a dedicated page under `/docs/adapters/[name]`
+- Custom adapters documented at `/docs/adapters/custom`
 - Every storage recipe has a dedicated page under `/docs/seen-state/[stack]`
+- Styling guide at `/docs/styling`
 - Every example on the docs site must be runnable — no pseudo-code
 - The `/docs/llms` page is a complete, prose summary of all Herald concepts
+
+## Contributor docs
+
+- `docs/PLAYGROUND.md` — consumer test app
+- `docs/SCRIPTS.md` — root script catalog
+- `docs/STYLING.md` — CSS attribute reference
 
 ## llms.txt
 

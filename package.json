@@ -1,6 +1,14 @@
 {
   "name": "herald",
   "private": true,
+  "description": "Herald — framework-agnostic update boards (monorepo)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hum2a/herald-npm.git"
+  },
+  "bugs": "https://github.com/Hum2a/herald-npm/issues",
+  "homepage": "https://heraldjs.dev",
   "packageManager": "npm@11.7.0",
   "workspaces": [
     "packages/*",
@@ -15,6 +23,9 @@
     "lint": "npm run lint --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "dev": "npm run dev -w web",
+    "dev:playground": "npm run dev -w herald-playground",
+    "playground:install": "node scripts/playground-install-packed.mjs",
+    "playground:restore": "node scripts/playground-install-packed.mjs --restore",
     "script:generate-changelog": "tsx scripts/generate-changelog.ts",
     "script:draft-update-messages": "tsx scripts/draft-update-messages.ts",
     "script:sync-agent-rules": "tsx scripts/sync-agent-rules.ts",

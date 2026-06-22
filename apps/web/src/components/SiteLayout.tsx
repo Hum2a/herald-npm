@@ -1,6 +1,6 @@
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { DOC_SECTIONS } from './nav.js'
-import { REPO_URL } from '../constants.js'
+import { REPO_URL, NPM_ORG_URL } from '../constants.js'
 
 export function SiteLayout() {
   const { pathname } = useLocation()
@@ -14,6 +14,7 @@ export function SiteLayout() {
           <Link to="/docs/getting-started" className={pathname.startsWith('/docs') ? 'active' : ''}>Docs</Link>
           <Link to="/examples" className={pathname.startsWith('/examples') ? 'active' : ''}>Examples</Link>
           <Link to="/changelog" className={pathname === '/changelog' ? 'active' : ''}>Changelog</Link>
+          <a href={NPM_ORG_URL} target="_blank" rel="noreferrer">npm</a>
           <a href={REPO_URL} target="_blank" rel="noreferrer">GitHub</a>
         </nav>
       </header>

@@ -7,10 +7,10 @@ and update boards in any JavaScript application.
 
 - `@techystuff/herald-core` — zero-dependency logic layer, all business logic lives here
 - `@techystuff/herald-react` — React hooks and components (thin wrapper over core)
-- `@techystuff/herald-vue` — Vue composables and components
-- `@techystuff/herald-svelte` — Svelte stores and components
-- `@techystuff/herald-adapters/*` — optional heavy adapters (Contentful, Sanity, Notion)
-- `apps/web` — documentation and marketing site, dogfoods Herald itself
+- `@techystuff/herald-vue` — Vue composables and components (stub)
+- `@techystuff/herald-svelte` — Svelte stores and components (stub)
+- `apps/web` — documentation and marketing site at heraldjs.dev
+- `apps/playground` — consumer test app for installed packages
 
 ## Key principles
 
@@ -23,17 +23,17 @@ and update boards in any JavaScript application.
 
 ## Monorepo tooling
 
-- **npm workspaces** + **Turborepo** for task orchestration
+- **npm workspaces** for package linking
 - **tsup** for bundling each package (ESM + CJS output)
 - **Vitest** for all testing
-- **Changesets** for versioning and publishing
+- **Changesets** + **release-tag.ts** for versioning and publishing
 - **GitHub Actions** for CI/CD
 - **Husky** for pre-commit hooks (agent rule sync)
 
 ## Commit convention
 
 `type(scope): subject` — e.g. `feat(core): add rss adapter`
-Scopes: core, react, vue, svelte, web-component, adapters, docs, web, scripts, ci, release
+Scopes: core, react, vue, svelte, web-component, adapters, docs, web, playground, scripts, ci, release
 
 
 ---
@@ -71,7 +71,7 @@ Scopes: core, react, vue, svelte, web-component, adapters, docs, web, scripts, c
 
 - Adapters: camelCase factory functions — `githubReleases()`, `jsonAdapter()`
 - Components: PascalCase — `HeraldWidget`, `HeraldProvider`
-- Hooks: `useHerald` prefix — `useHerald()`, `useHeraldEntries()`
+- Hooks: `useHerald()`, `useHeraldUi()`
 - Context: `HeraldContext`, `HeraldProviderProps`
 - Types/interfaces: PascalCase, no `I` prefix — `HeraldEntry`, not `IHeraldEntry`
 - Type aliases for unions, interfaces for object shapes
@@ -119,8 +119,8 @@ The public API is:
 - `HeraldEntry` — canonical data shape
 - `HeraldConfig` — configuration object
 - `HeraldInstance` — return type of `herald()`
-- Built-in adapters: `jsonAdapter`, `githubReleases`, `rssAdapter`
-- Built-in presets: `localStorageSeen`, `memorySeen`
+- Built-in adapters: `jsonAdapter`, `githubReleases`, `rssAdapter`, `atomAdapter`
+- Built-in presets: `localStorageSeen`, `memorySeen`, `indexedDBSeen`
 - Error classes: `HeraldAdapterError`, `HeraldConfigError`
 
 ## Adding to core
@@ -182,8 +182,9 @@ export function myAdapter(config: MyAdapterConfig): HeraldAdapter {
 
 ## React specific
 
-- `HeraldProvider` wraps the `herald()` instance in React context
+- `HeraldProvider` accepts `config: HeraldConfig` and calls `herald(config)` internally
 - `useHerald()` reads from context — must throw a clear error if used outside provider
+- `useHeraldUi()` reads panel open state inside `HeraldRoot`
 - `HeraldWidget` is the drop-in component — should work with zero props
 - Primitive components (`HeraldRoot`, `HeraldTrigger`, `HeraldPanel`, `HeraldItem`) expose composition API
 - Use `data-herald-*` attributes on DOM elements for CSS targeting by consumers
@@ -250,9 +251,17 @@ Every adapter needs these 4 minimum:
 ## Docs site
 
 - Every adapter has a dedicated page under `/docs/adapters/[name]`
+- Custom adapters documented at `/docs/adapters/custom`
 - Every storage recipe has a dedicated page under `/docs/seen-state/[stack]`
+- Styling guide at `/docs/styling`
 - Every example on the docs site must be runnable — no pseudo-code
 - The `/docs/llms` page is a complete, prose summary of all Herald concepts
+
+## Contributor docs
+
+- `docs/PLAYGROUND.md` — consumer test app
+- `docs/SCRIPTS.md` — root script catalog
+- `docs/STYLING.md` — CSS attribute reference
 
 ## llms.txt
 

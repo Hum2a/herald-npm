@@ -47,6 +47,10 @@ const unread = await h.getUnread()
 console.log(unread.length)`}</CodeBlock>
 
       <h2>3. Drop in the React widget</h2>
+      <p>
+        <span className="inline-code">seen</span> is optional — Herald defaults to{' '}
+        <span className="inline-code">localStorageSeen()</span> when omitted.
+      </p>
       <CodeBlock>{`import { HeraldProvider, HeraldWidget } from '@techystuff/herald-react'
 import { jsonAdapter, localStorageSeen } from '@techystuff/herald-core'
 

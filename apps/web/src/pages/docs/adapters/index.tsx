@@ -24,6 +24,10 @@ export default function AdaptersIndexPage() {
           <h3>atomAdapter</h3>
           <p>Any Atom syndication feed.</p>
         </Link>
+        <Link to="/docs/adapters/custom" className="card">
+          <h3>Custom adapter</h3>
+          <p>Implement HeraldAdapter for any content source.</p>
+        </Link>
       </div>
     </DocPage>
   )

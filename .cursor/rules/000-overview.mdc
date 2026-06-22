@@ -7,10 +7,10 @@ and update boards in any JavaScript application.
 
 - `@techystuff/herald-core` — zero-dependency logic layer, all business logic lives here
 - `@techystuff/herald-react` — React hooks and components (thin wrapper over core)
-- `@techystuff/herald-vue` — Vue composables and components
-- `@techystuff/herald-svelte` — Svelte stores and components
-- `@techystuff/herald-adapters/*` — optional heavy adapters (Contentful, Sanity, Notion)
-- `apps/web` — documentation and marketing site, dogfoods Herald itself
+- `@techystuff/herald-vue` — Vue composables and components (stub)
+- `@techystuff/herald-svelte` — Svelte stores and components (stub)
+- `apps/web` — documentation and marketing site at heraldjs.dev
+- `apps/playground` — consumer test app for installed packages
 
 ## Key principles
 
@@ -23,14 +23,14 @@ and update boards in any JavaScript application.
 
 ## Monorepo tooling
 
-- **npm workspaces** + **Turborepo** for task orchestration
+- **npm workspaces** for package linking
 - **tsup** for bundling each package (ESM + CJS output)
 - **Vitest** for all testing
-- **Changesets** for versioning and publishing
+- **Changesets** + **release-tag.ts** for versioning and publishing
 - **GitHub Actions** for CI/CD
 - **Husky** for pre-commit hooks (agent rule sync)
 
 ## Commit convention
 
 `type(scope): subject` — e.g. `feat(core): add rss adapter`
-Scopes: core, react, vue, svelte, web-component, adapters, docs, web, scripts, ci, release
+Scopes: core, react, vue, svelte, web-component, adapters, docs, web, playground, scripts, ci, release

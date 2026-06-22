@@ -2,12 +2,12 @@
 
 Herald is a framework-agnostic npm package for building "What's New" and update board UIs in any JavaScript application.
 
-## Packages
+Published under the `@techystuff` npm org:
 
 - @techystuff/herald-core — zero-dependency core logic
 - @techystuff/herald-react — React hooks and components
-- @techystuff/herald-vue — Vue composables and components
-- @techystuff/herald-svelte — Svelte stores and components
+- @techystuff/herald-vue — stub (types only, not yet implemented)
+- @techystuff/herald-svelte — stub (types only, not yet implemented)
 
 ## Core concepts
 
@@ -20,7 +20,9 @@ import { herald, githubReleases, localStorageSeen } from '@techystuff/herald-cor
 
 const h = herald({
   source: githubReleases({ repo: 'your-org/your-repo' }),
-  seen: localStorageSeen(),
+  seen: localStorageSeen(), // optional — defaults to localStorageSeen()
+  filter: (entry) => !entry.tags?.includes('internal'),
+  sort: (a, b) => b.date.getTime() - a.date.getTime(),
 })
 
 const unread = await h.getUnread()
@@ -51,6 +53,7 @@ Implement this to connect any content source:
 interface HeraldAdapter {
   name?: string
   fetch(): Promise<HeraldEntry[]>
+  poll?: { intervalMs: number; onUpdate: (entries: HeraldEntry[]) => void } // type only — not implemented yet
 }
 ```
 
@@ -79,7 +82,7 @@ or implement SeenAdapter against your own database.
 
 ## Built-in seen presets
 
-- localStorageSeen({ key? }) — persists in localStorage, SSR-safe
+- localStorageSeen({ key? }) — persists in localStorage, SSR-safe (default when seen omitted)
 - memorySeen() — in-memory, resets on reload, use in tests
 - indexedDBSeen({ dbName?, storeName? }) — persists in IndexedDB, SSR-safe
 
@@ -98,11 +101,22 @@ function App() {
 }
 ```
 
+HeraldProvider accepts `config: HeraldConfig` — it creates the herald instance internally.
+
 ### useHerald hook
 
 ```ts
-const { entries, unread, unreadCount, isLoading, error, markSeen, markAllSeen } = useHerald()
+const { entries, unread, unreadCount, isLoading, error, markSeen, markAllSeen, refetch } = useHerald()
 ```
+
+### Composition primitives
+
+- HeraldRoot, HeraldTrigger, HeraldPanel, HeraldItem — build custom UI
+- useHeraldUi() — read/set panel open state inside HeraldRoot
+
+### Styling
+
+Components are unstyled. Target `data-herald-*` attributes and `data-variant` with CSS.
 
 ## Seen state — storage recipes
 
@@ -110,6 +124,12 @@ const { entries, unread, unreadCount, isLoading, error, markSeen, markAllSeen } 
 ```ts
 import { localStorageSeen } from '@techystuff/herald-core'
 herald({ seen: localStorageSeen() })
+```
+
+### memory (tests)
+```ts
+import { memorySeen } from '@techystuff/herald-core'
+herald({ seen: memorySeen() })
 ```
 
 ### Next.js + Prisma

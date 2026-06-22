@@ -90,6 +90,8 @@ Publishing `@techystuff/herald-core` and `@techystuff/herald-react`. Full setup:
 
 ```bash
 npm login
+npm run playground:install       # optional — test packed tarballs
+npm run dev:playground
 npm run publish:packages:dry   # verify first
 npm run publish:packages       # test, build, publish
 ```
@@ -108,9 +110,10 @@ Optional: `ANTHROPIC_API_KEY` for AI-drafted release entry messages.
 
 1. Create `@techystuff` org on [npmjs.com](https://www.npmjs.com)
 2. `npm login` locally
-3. `npm run publish:packages:dry`
-4. `npm run publish:packages`
-5. Add `NPM_TOKEN` to GitHub Actions for automated releases
+3. `npm run playground:install && npm run dev:playground` (verify consumer install)
+4. `npm run publish:packages:dry`
+5. `npm run publish:packages`
+6. Add `NPM_TOKEN` to GitHub Actions for automated releases
 
 ## Verification checklist
 

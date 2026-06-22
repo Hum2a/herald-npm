@@ -2,6 +2,10 @@
 
 Framework-agnostic core for Herald — "What's New" and update boards for any JavaScript application.
 
+- **npm:** [@techystuff/herald-core](https://www.npmjs.com/package/@techystuff/herald-core)
+- **Source:** [github.com/Hum2a/herald-npm](https://github.com/Hum2a/herald-npm/tree/master/packages/core)
+- **Docs:** [heraldjs.dev](https://heraldjs.dev)
+
 ## Install
 
 ```bash
@@ -15,11 +19,21 @@ import { herald, githubReleases, localStorageSeen } from '@techystuff/herald-cor
 
 const h = herald({
   source: githubReleases({ repo: 'your-org/your-repo' }),
-  seen: localStorageSeen(),
+  seen: localStorageSeen(), // optional — defaults to localStorageSeen()
 })
 
 const unread = await h.getUnread()
 ```
+
+## Exports
+
+**Core:** `herald()`, `HeraldAdapterError`, `HeraldConfigError`
+
+**Types:** `HeraldEntry`, `HeraldAdapter`, `SeenAdapter`, `HeraldConfig`, `HeraldInstance`
+
+**Adapters:** `jsonAdapter`, `githubReleases`, `rssAdapter`, `atomAdapter`
+
+**Seen presets:** `localStorageSeen`, `indexedDBSeen`, `memorySeen`
 
 ## Documentation
 

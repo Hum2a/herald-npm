@@ -54,3 +54,7 @@ try {
 | `githubReleases` | `@techystuff/herald-core` | GitHub Releases API |
 | `rssAdapter` | `@techystuff/herald-core` | Any RSS feed |
 | `atomAdapter` | `@techystuff/herald-core` | Any Atom syndication feed |
+
+See the [docs site adapter pages](https://heraldjs.dev/docs/adapters) for options and examples per adapter.
+
+Custom adapters: implement `HeraldAdapter` with a `fetch()` method — see the minimal example above.

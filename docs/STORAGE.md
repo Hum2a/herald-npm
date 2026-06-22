@@ -8,8 +8,12 @@ All examples implement the `SeenAdapter` interface:
 interface SeenAdapter {
   get(id: string): Promise<boolean> | boolean
   set(id: string): Promise<void> | void
+  getAll?(): Promise<string[]> | string[]  // optional bulk read
+  clear?(): Promise<void> | void           // optional reset
 }
 ```
+
+When `seen` is omitted from `herald()`, Herald defaults to `localStorageSeen()`.
 
 ---
 
@@ -35,6 +39,18 @@ herald({ seen: indexedDBSeen() })
 
 // Custom database / store names:
 herald({ seen: indexedDBSeen({ dbName: 'my_app', storeName: 'herald_seen' }) })
+```
+
+---
+
+## memory (built-in)
+
+In-memory preset for tests and demos. Resets when the page reloads.
+
+```ts
+import { herald, memorySeen } from '@techystuff/herald-core'
+
+herald({ seen: memorySeen() })
 ```
 
 ---
