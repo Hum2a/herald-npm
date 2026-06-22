@@ -72,6 +72,8 @@ See [RELEASE.md](./docs/RELEASE.md) for version tagging.
 ```bash
 npm run deploy        # build + deploy docs site to production
 npm run deploy:only   # deploy without rebuilding
+npm run dev:playground          # consumer test app (http://localhost:5190)
+npm run playground:install        # install packed tarballs into playground
 npm run publish:packages:dry  # verify npm publish
 npm run publish:packages      # publish @techystuff/herald-core + @techystuff/herald-react
 ```
