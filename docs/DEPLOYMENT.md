@@ -84,28 +84,33 @@ SPA routing uses `apps/web/public/_redirects`:
 
 ## npm packages
 
-Publishing is handled by `.github/workflows/release.yml` via Changesets.
+Publishing `@herald/core` and `@herald/react`. Full setup: **[NPM-PUBLISH.md](./NPM-PUBLISH.md)**.
 
-### GitHub secret
+### Quick publish (local)
+
+```bash
+npm login
+npm run publish:packages:dry   # verify first
+npm run publish:packages       # test, build, publish
+```
+
+### CI publish (Changesets)
+
+Workflow: `.github/workflows/release.yml` — runs on push to `master` when changesets exist.
 
 | Secret | Purpose |
 |---|---|
-| `NPM_TOKEN` | Automation token with publish access to `@herald/core` and `@herald/react` |
+| `NPM_TOKEN` | Automation token with publish access to `@herald/*` |
 
 Optional: `ANTHROPIC_API_KEY` for AI-drafted release entry messages.
 
-### First publish
+### First publish checklist
 
-When ready to ship:
-
-```bash
-npm run release:version
-git add .
-git commit -m "chore(release): version packages for initial publish"
-git push origin master
-```
-
-> A changeset for the initial public release is in `.changeset/initial-public-release.md`. Do not run `release:version` until you are ready to bump to `0.1.0` and publish.
+1. Create `@herald` org on [npmjs.com](https://www.npmjs.com)
+2. `npm login` locally
+3. `npm run publish:packages:dry`
+4. `npm run publish:packages`
+5. Add `NPM_TOKEN` to GitHub Actions for automated releases
 
 ## Verification checklist
 

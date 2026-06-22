@@ -35,6 +35,8 @@
     "release:major": "tsx scripts/release-tag.ts --major",
     "release:package": "tsx scripts/release-tag.ts --patch --publish",
     "release:package:dry": "tsx scripts/release-tag.ts --patch --publish --dry-run",
+    "publish:packages": "node scripts/publish-packages.mjs",
+    "publish:packages:dry": "node scripts/publish-packages.mjs --dry-run",
     "deploy": "npm run build:web && npm run deploy -w web",
     "deploy:only": "npm run deploy -w web",
     "sync:agent-rules": "tsx scripts/sync-agent-rules.ts",

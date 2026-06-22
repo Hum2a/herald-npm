@@ -32,7 +32,22 @@ function replaceVersion(content, oldVer, newVer) {
   return next
 }
 
+function syncReactCoreDependency(newVer, oldVer) {
+  const path = 'packages/react/package.json'
+  if (!existsSync(path)) return false
+  const pkg = JSON.parse(readFileSync(path, 'utf-8'))
+  const next = `^${newVer}`
+  const current = pkg.dependencies?.['@herald/core']
+  if (current === next) return false
+  pkg.dependencies['@herald/core'] = next
+  writeFileSync(path, JSON.stringify(pkg, null, 2) + '\n')
+  console.log(`  updated ${path} (@herald/core → ${next})`)
+  return true
+}
+
 let updated = 0
+
+if (syncReactCoreDependency(version, fromVersion)) updated++
 
 for (const file of files) {
   if (!existsSync(file)) continue

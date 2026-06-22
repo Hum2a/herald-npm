@@ -66,13 +66,14 @@ See [CONTRIBUTING.md](./docs/CONTRIBUTING.md)
 
 See [DEPLOYMENT.md](./docs/DEPLOYMENT.md) for Cloudflare Pages and npm publish setup.
 
-See [RELEASE.md](./docs/RELEASE.md) for version tagging and npm release commands.
+See [NPM-PUBLISH.md](./docs/NPM-PUBLISH.md) for npm org, login, and publish commands.
+See [RELEASE.md](./docs/RELEASE.md) for version tagging.
 
 ```bash
 npm run deploy        # build + deploy docs site to production
 npm run deploy:only   # deploy without rebuilding
-npm run release:current
-npm run release:patch # bump, tag, push (see RELEASE.md)
+npm run publish:packages:dry  # verify npm publish
+npm run publish:packages      # publish @herald/core + @herald/react
 ```
 
 ## License

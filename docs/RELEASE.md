@@ -50,18 +50,12 @@ npm run release:tag -- --minor --name beta
 ### Publish to npm
 
 ```bash
-npm run release:package       # patch bump + tag + npm publish
-npm run release:package:dry   # preview only
+npm run publish:packages:dry   # dry run
+npm run publish:packages       # publish current versions
+npm run release:package        # patch bump + tag + publish
 ```
 
-Or tag first, then publish separately:
-
-```bash
-npm run release:patch -- --no-push
-npm run release:tag -- --publish --set-tag v0.1.0
-```
-
-Requires `npm login` and publish access to the `@herald` scope.
+See [NPM-PUBLISH.md](./NPM-PUBLISH.md) for org setup, tokens, and troubleshooting.
 
 ### Options
 

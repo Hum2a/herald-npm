@@ -34,5 +34,7 @@ Commits should follow conventional commits format for changelog generation.
 
 - All packages publish under the `@herald` scope
 - Packages are published with `--access public`
-- Local publish: `npm run release:package` or `node scripts/publish-packages.mjs`
+- Setup guide: [NPM-PUBLISH.md](../NPM-PUBLISH.md)
+- Local publish: `npm run publish:packages` or `npm run publish:packages:dry`
+- Tag + publish: `npm run release:package`
 - CI publish: `NPM_TOKEN` secret in GitHub Actions
