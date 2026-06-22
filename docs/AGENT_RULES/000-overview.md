@@ -28,7 +28,7 @@ and update boards in any JavaScript application.
 - **Vitest** for all testing
 - **Changesets** for versioning and publishing
 - **GitHub Actions** for CI/CD
-- **Husky** + **commitlint** for commit discipline
+- **Husky** for pre-commit hooks (agent rule sync)
 
 ## Commit convention
 

@@ -2,10 +2,21 @@
 
 ## Process
 
-1. All version bumps go through Changesets — never edit `package.json` versions manually
-2. Commits must follow conventional commits format (enforced by commitlint in CI)
-3. On merge to main: `generate-changelog.ts` runs, then `draft-update-messages.ts`
-4. Changesets action publishes to npm, then reports are regenerated and committed
+Two supported workflows:
+
+### Tag manager (terminal)
+
+Use `npm run release:patch|minor|major` for local releases. See [RELEASE.md](../RELEASE.md).
+
+Script: `scripts/release-tag.ts` — bumps `@herald/core` and `@herald/react`, syncs doc pins, updates changelog and release JSON, creates git tags.
+
+### Changesets (CI)
+
+1. Add a changeset for public API changes: `npm run release`
+2. On merge to `master`: GitHub Actions runs `changeset publish`
+3. `generate-changelog.ts` and `draft-update-messages.ts` run in the release workflow
+
+Commits must follow conventional commits format (enforced by commitlint in CI).
 
 ## Changesets
 
@@ -23,4 +34,5 @@
 
 - All packages publish under the `@herald` scope
 - Packages are published with `--access public`
-- The `NPM_TOKEN` secret must be set in GitHub Actions
+- Local publish: `npm run release:package` or `node scripts/publish-packages.mjs`
+- CI publish: `NPM_TOKEN` secret in GitHub Actions

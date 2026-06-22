@@ -52,7 +52,7 @@ On Windows, prefer the workspace scripts above. Turborepo may not run reliably i
 
 ## Commit messages
 
-Commits must follow [Conventional Commits](https://www.conventionalcommits.org/):
+We recommend [Conventional Commits](https://www.conventionalcommits.org/) so release and changelog scripts can categorize changes:
 
 ```
 type(scope): subject
