@@ -51,11 +51,19 @@
     "typescript": "^5.4.5"
   },
   "lint-staged": {
-    "docs/AGENT_RULES/*.md": ["npm run sync:agent-rules"],
-    "docs/AGENT_IGNORE": ["npm run sync:agent-rules"]
+    "docs/AGENT_RULES/*.md": [
+      "npm run sync:agent-rules"
+    ],
+    "docs/AGENT_IGNORE": [
+      "npm run sync:agent-rules"
+    ]
   },
   "engines": {
     "node": ">=18.0.0",
     "npm": ">=10.0.0"
+  },
+  "dependencies": {
+    "@techystuff/herald-core": "^0.0.6",
+    "@techystuff/herald-react": "^0.0.6"
   }
 }
