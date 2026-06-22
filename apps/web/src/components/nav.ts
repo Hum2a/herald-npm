@@ -14,6 +14,7 @@ export const DOC_SECTIONS: NavSection[] = [
     items: [
       { label: 'Getting started', path: '/docs/getting-started' },
       { label: 'Components', path: '/docs/components' },
+      { label: 'Styling', path: '/docs/styling' },
       { label: 'API reference', path: '/docs/api-reference' },
       { label: 'LLMs summary', path: '/docs/llms' },
     ],
@@ -26,6 +27,7 @@ export const DOC_SECTIONS: NavSection[] = [
       { label: 'githubReleases', path: '/docs/adapters/github-releases' },
       { label: 'rssAdapter', path: '/docs/adapters/rss' },
       { label: 'atomAdapter', path: '/docs/adapters/atom' },
+      { label: 'Custom adapter', path: '/docs/adapters/custom' },
     ],
   },
   {
@@ -34,6 +36,7 @@ export const DOC_SECTIONS: NavSection[] = [
       { label: 'Overview', path: '/docs/seen-state' },
       { label: 'localStorage', path: '/docs/seen-state/local-storage' },
       { label: 'IndexedDB', path: '/docs/seen-state/indexed-db' },
+      { label: 'memorySeen', path: '/docs/seen-state/memory' },
       { label: 'Next.js + Prisma', path: '/docs/seen-state/nextjs-prisma' },
       { label: 'SvelteKit + Drizzle', path: '/docs/seen-state/sveltekit-drizzle' },
       { label: 'Supabase', path: '/docs/seen-state/supabase' },

@@ -41,5 +41,4 @@ export interface HeraldItemProps {
 export interface HeraldWidgetProps {
   variant?: HeraldWidgetVariant
   trigger?: ReactNode
-  showOnce?: boolean
 }

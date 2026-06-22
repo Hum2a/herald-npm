@@ -1,6 +1,6 @@
 # Contributing to Herald
 
-Thanks for your interest in Herald. This monorepo contains the core library, framework bindings, documentation site, and release tooling.
+Thanks for your interest in Herald. This monorepo contains the core library, framework bindings, documentation site, consumer playground, and release tooling.
 
 ## Prerequisites
 
@@ -21,13 +21,14 @@ npm test
 
 | Path | Purpose |
 |---|---|
-| `packages/core` | Framework-agnostic Herald logic |
-| `packages/react` | React hooks and components |
-| `packages/vue` | Vue bindings (in progress) |
-| `packages/svelte` | Svelte bindings (in progress) |
+| `packages/core` | `@techystuff/herald-core` — framework-agnostic logic |
+| `packages/react` | `@techystuff/herald-react` — React hooks and components |
+| `packages/vue` | Vue bindings (stub) |
+| `packages/svelte` | Svelte bindings (stub) |
 | `apps/web` | Documentation site at [heraldjs.dev](https://heraldjs.dev) |
+| `apps/playground` | Consumer test app — exercises installed packages |
 | `docs/` | Source docs consumed by the site and agent rules |
-| `scripts/` | Changelog, release entries, and report generators |
+| `scripts/` | Release, publish, playground, and report generators |
 
 ## Development workflow
 
@@ -44,11 +45,27 @@ npm run test:coverage
 # Typecheck
 npm run typecheck
 
-# Docs site dev server
-npm run dev -w apps/web
+# Docs site (port 5173)
+npm run dev
+
+# Consumer test app (port 5190)
+npm run dev:playground
 ```
 
-On Windows, prefer the workspace scripts above. Turborepo may not run reliably in all environments.
+On Windows, use the workspace scripts above. Turborepo may not run persistent dev tasks reliably — root `dev` bypasses Turbo for the docs site.
+
+See [SCRIPTS.md](./SCRIPTS.md) for the full script catalog.
+
+## Testing package changes
+
+Before publishing, verify packages as a downstream consumer would:
+
+```bash
+npm run playground:install   # install from npm pack tarballs
+npm run dev:playground
+```
+
+See [PLAYGROUND.md](./PLAYGROUND.md).
 
 ## Commit messages
 
@@ -58,7 +75,7 @@ We recommend [Conventional Commits](https://www.conventionalcommits.org/) so rel
 type(scope): subject
 ```
 
-Allowed scopes: `core`, `react`, `vue`, `svelte`, `web-component`, `adapters`, `docs`, `web`, `scripts`, `ci`, `release`.
+Allowed scopes: `core`, `react`, `vue`, `svelte`, `web-component`, `adapters`, `docs`, `web`, `playground`, `scripts`, `ci`, `release`.
 
 Examples:
 
@@ -74,19 +91,42 @@ docs(web): add indexedDB seen-state page
 2. Keep changes focused — one feature or fix per PR when possible
 3. Add or update tests for behavioral changes in `packages/core` and `packages/react`
 4. Update docs in `docs/` and `apps/web` when public APIs change
-5. Ensure `npm run build`, `npm test`, and `npm run typecheck` pass locally
+5. Test in `apps/playground` when changing published package behaviour
+6. Ensure `npm run build`, `npm test`, and `npm run typecheck` pass locally
 
 ## Releases
 
-Published packages use [Changesets](https://github.com/changesets/changesets). Do not bump versions manually in PRs.
+Two supported workflows — pick one per release:
+
+### Tag manager (terminal)
+
+```bash
+npm run release:patch    # bump, changelog, tag, push
+npm run publish:packages # publish current versions
+```
+
+See [RELEASE.md](./RELEASE.md).
+
+### Changesets (CI)
 
 1. Add a changeset: `npm run release`
 2. Merge to `master`
-3. The release workflow versions packages and publishes to npm
+3. GitHub Actions versions and publishes via `.github/workflows/release.yml`
+
+Do not bump package versions manually in PRs unless using the tag manager locally.
 
 ## Adding an adapter
 
-See `docs/ADAPTERS.md` and `docs/cursor-prompts/02-implement-adapter.md` for the adapter contract and test expectations.
+See [ADAPTERS.md](./ADAPTERS.md) for the adapter contract, error handling, and test expectations.
+
+## Documentation checklist
+
+When changing public API:
+
+- [ ] `docs/llms.txt`
+- [ ] Relevant page under `apps/web/src/pages/docs/`
+- [ ] Package README if install/usage examples change
+- [ ] `npm run sync:agent-rules` if editing `docs/AGENT_RULES/`
 
 ## Questions
 

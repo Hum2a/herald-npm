@@ -22,6 +22,44 @@ Guide for publishing `@techystuff/herald-core` and `@techystuff/herald-react` to
 
 If the `@techystuff` scope is already taken, choose an alternative scope and update package names in `packages/*/package.json`.
 
+## GitHub ↔ npm linking
+
+Each publishable package includes metadata so npm links back to this repo:
+
+```json
+{
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hum2a/herald-npm.git",
+    "directory": "packages/core"
+  },
+  "bugs": "https://github.com/Hum2a/herald-npm/issues",
+  "homepage": "https://heraldjs.dev"
+}
+```
+
+After publish, npm shows **Repository → github.com/Hum2a/herald-npm** on each package page. The `directory` field points npm to the correct monorepo subfolder.
+
+Verify:
+
+```bash
+npm view @techystuff/herald-core repository
+npm view @techystuff/herald-react repository
+```
+
+### Trusted publishing (optional)
+
+For a verified **Provenance** badge linking CI to npm:
+
+1. On [npmjs.com](https://www.npmjs.com) → **@techystuff** org → **Trusted Publishers**
+2. Add **GitHub Actions** publisher:
+   - Repository: `Hum2a/herald-npm`
+   - Workflow: `release.yml`
+   - Environment: (leave empty for default)
+3. CI sets `NPM_CONFIG_PROVENANCE=true` (already configured in `.github/workflows/release.yml`)
+
+Local publishes from your machine will not show provenance — only CI publishes do.
+
 ### 2. Log in locally
 
 ```bash
@@ -104,6 +142,17 @@ Install in a fresh project:
 ```bash
 npm install @techystuff/herald-core @techystuff/herald-react
 ```
+
+### Verify with the playground app
+
+Before publishing, test the exact tarball contents a consumer receives:
+
+```bash
+npm run playground:install
+npm run dev:playground
+```
+
+See [PLAYGROUND.md](./PLAYGROUND.md).
 
 ## Troubleshooting
 

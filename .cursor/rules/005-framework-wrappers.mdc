@@ -9,8 +9,9 @@
 
 ## React specific
 
-- `HeraldProvider` wraps the `herald()` instance in React context
+- `HeraldProvider` accepts `config: HeraldConfig` and calls `herald(config)` internally
 - `useHerald()` reads from context — must throw a clear error if used outside provider
+- `useHeraldUi()` reads panel open state inside `HeraldRoot`
 - `HeraldWidget` is the drop-in component — should work with zero props
 - Primitive components (`HeraldRoot`, `HeraldTrigger`, `HeraldPanel`, `HeraldItem`) expose composition API
 - Use `data-herald-*` attributes on DOM elements for CSS targeting by consumers

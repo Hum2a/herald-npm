@@ -1,6 +1,14 @@
 {
   "name": "herald",
   "private": true,
+  "description": "Herald — framework-agnostic update boards (monorepo)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hum2a/herald-npm.git"
+  },
+  "bugs": "https://github.com/Hum2a/herald-npm/issues",
+  "homepage": "https://heraldjs.dev",
   "packageManager": "npm@11.7.0",
   "workspaces": [
     "packages/*",

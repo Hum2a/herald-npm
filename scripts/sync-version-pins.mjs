@@ -45,9 +45,28 @@ function syncReactCoreDependency(newVer, oldVer) {
   return true
 }
 
+function syncRootDependencies(newVer, oldVer) {
+  const path = 'package.json'
+  const pkg = JSON.parse(readFileSync(path, 'utf-8'))
+  let changed = false
+  for (const name of ['@techystuff/herald-core', '@techystuff/herald-react']) {
+    const next = `^${newVer}`
+    if (pkg.dependencies?.[name] && pkg.dependencies[name] !== next) {
+      pkg.dependencies[name] = next
+      changed = true
+    }
+  }
+  if (changed) {
+    writeFileSync(path, JSON.stringify(pkg, null, 2) + '\n')
+    console.log(`  updated ${path} (herald deps → ^${newVer})`)
+  }
+  return changed
+}
+
 let updated = 0
 
 if (syncReactCoreDependency(version, fromVersion)) updated++
+if (syncRootDependencies(version, fromVersion)) updated++
 
 for (const file of files) {
   if (!existsSync(file)) continue

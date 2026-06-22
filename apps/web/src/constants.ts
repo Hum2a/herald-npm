@@ -1,2 +1,5 @@
 export const REPO_URL = 'https://github.com/Hum2a/herald-npm'
 export const DOCS_URL = 'https://heraldjs.dev'
+export const NPM_ORG_URL = 'https://www.npmjs.com/org/techystuff'
+export const NPM_CORE_URL = 'https://www.npmjs.com/package/@techystuff/herald-core'
+export const NPM_REACT_URL = 'https://www.npmjs.com/package/@techystuff/herald-react'

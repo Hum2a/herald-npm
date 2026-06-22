@@ -3,6 +3,10 @@
 Framework-agnostic "What's New" and update boards for any JavaScript application.
 
 [![CI](https://github.com/Hum2a/herald-npm/actions/workflows/ci.yml/badge.svg)](https://github.com/Hum2a/herald-npm/actions/workflows/ci.yml)
+[![npm @techystuff/herald-core](https://img.shields.io/npm/v/@techystuff/herald-core?label=herald-core)](https://www.npmjs.com/package/@techystuff/herald-core)
+[![npm @techystuff/herald-react](https://img.shields.io/npm/v/@techystuff/herald-react?label=herald-react)](https://www.npmjs.com/package/@techystuff/herald-react)
+
+**Source:** [github.com/Hum2a/herald-npm](https://github.com/Hum2a/herald-npm) · **Docs:** [heraldjs.dev](https://heraldjs.dev)
 
 ## Install
 
@@ -33,20 +37,30 @@ React widget:
 
 ```tsx
 import { HeraldProvider, HeraldWidget } from '@techystuff/herald-react'
+import { githubReleases, localStorageSeen } from '@techystuff/herald-core'
 
-<HeraldProvider herald={h}>
-  <HeraldWidget />
-</HeraldProvider>
+export function App() {
+  return (
+    <HeraldProvider config={{
+      source: githubReleases({ repo: 'your-org/your-repo' }),
+      seen: localStorageSeen(),
+    }}>
+      <HeraldWidget variant="popover" />
+    </HeraldProvider>
+  )
+}
 ```
 
 ## Packages
 
-| Package | Status | Description |
+| Package | npm | Description |
 |---|---|---|
-| [`@techystuff/herald-core`](./packages/core) | Ready | Zero-dependency core logic |
-| [`@techystuff/herald-react`](./packages/react) | Ready | React hooks and components |
-| [`@techystuff/herald-vue`](./packages/vue) | Coming soon | Vue composables and components |
-| [`@techystuff/herald-svelte`](./packages/svelte) | Coming soon | Svelte stores and components |
+| [`@techystuff/herald-core`](https://www.npmjs.com/package/@techystuff/herald-core) | [packages/core](./packages/core) | Zero-dependency core logic |
+| [`@techystuff/herald-react`](https://www.npmjs.com/package/@techystuff/herald-react) | [packages/react](./packages/react) | React hooks and components |
+| `@techystuff/herald-vue` | [packages/vue](./packages/vue) | Coming soon |
+| `@techystuff/herald-svelte` | [packages/svelte](./packages/svelte) | Coming soon |
+
+Published under the [`@techystuff`](https://www.npmjs.com/org/techystuff) npm org. Each package links back to this repo on its npm page via `repository` metadata in `package.json`.
 
 ## Documentation
 
@@ -55,8 +69,20 @@ Full documentation at **[heraldjs.dev](https://heraldjs.dev)**
 - [Getting started](https://heraldjs.dev/docs/getting-started)
 - [Adapters](https://heraldjs.dev/docs/adapters)
 - [Seen state recipes](https://heraldjs.dev/docs/seen-state)
+- [Styling](https://heraldjs.dev/docs/styling)
 - [API reference](https://heraldjs.dev/docs/api-reference)
 - [Changelog](https://heraldjs.dev/changelog)
+
+Contributor guides in this repo: [CONTRIBUTING.md](./docs/CONTRIBUTING.md), [PLAYGROUND.md](./docs/PLAYGROUND.md), [SCRIPTS.md](./docs/SCRIPTS.md)
+
+## Development
+
+```bash
+npm run dev              # docs site (http://localhost:5173)
+npm run dev:playground   # consumer test app (http://localhost:5190)
+npm run build
+npm test
+```
 
 ## Contributing
 

@@ -16,8 +16,8 @@ The public API is:
 - `HeraldEntry` — canonical data shape
 - `HeraldConfig` — configuration object
 - `HeraldInstance` — return type of `herald()`
-- Built-in adapters: `jsonAdapter`, `githubReleases`, `rssAdapter`
-- Built-in presets: `localStorageSeen`, `memorySeen`
+- Built-in adapters: `jsonAdapter`, `githubReleases`, `rssAdapter`, `atomAdapter`
+- Built-in presets: `localStorageSeen`, `memorySeen`, `indexedDBSeen`
 - Error classes: `HeraldAdapterError`, `HeraldConfigError`
 
 ## Adding to core

@@ -4,7 +4,7 @@
 
 - Adapters: camelCase factory functions — `githubReleases()`, `jsonAdapter()`
 - Components: PascalCase — `HeraldWidget`, `HeraldProvider`
-- Hooks: `useHerald` prefix — `useHerald()`, `useHeraldEntries()`
+- Hooks: `useHerald()`, `useHeraldUi()`
 - Context: `HeraldContext`, `HeraldProviderProps`
 - Types/interfaces: PascalCase, no `I` prefix — `HeraldEntry`, not `IHeraldEntry`
 - Type aliases for unions, interfaces for object shapes

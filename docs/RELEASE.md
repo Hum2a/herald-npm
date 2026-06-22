@@ -50,6 +50,8 @@ npm run release:tag -- --minor --name beta
 ### Publish to npm
 
 ```bash
+npm run playground:install     # optional — test packed tarballs first
+npm run dev:playground
 npm run publish:packages:dry   # dry run
 npm run publish:packages       # publish current versions
 npm run release:package        # patch bump + tag + publish
@@ -89,6 +91,8 @@ The GitHub **Release** workflow runs `changeset publish` on push to `master`.
 - `README.md`, package READMEs
 - `apps/web/src/pages/changelog.tsx` (`/releases/X.Y.Z.json`)
 - `docs/DEPLOYMENT.md`
+- Root `package.json` herald dependency versions
+- `packages/react/package.json` → `@techystuff/herald-core` semver range
 
 Run automatically during `release:tag`, or manually:
 
