@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'fs'
 import { join } from 'path'
 
 const RULES_DIR = 'docs/AGENT_RULES'
+const IGNORE_SOURCE = 'docs/AGENT_IGNORE'
 const CURSOR_DIR = '.cursor/rules'
 
 const FLAT_TARGETS = [
@@ -9,6 +10,13 @@ const FLAT_TARGETS = [
   '.windsurfrules',
   '.aiderrules',
   'copilot-instructions.md',
+]
+
+const IGNORE_TARGETS = [
+  '.cursorignore',
+  '.aiderignore',
+  '.codeiumignore',
+  '.claudeignore',
 ]
 
 function readRulesInOrder(): string[] {
@@ -37,6 +45,15 @@ function syncFlat(contents: string[], targets: string[]) {
   }
 }
 
+function syncIgnore() {
+  const content = readFileSync(IGNORE_SOURCE, 'utf-8')
+  for (const target of IGNORE_TARGETS) {
+    writeFileSync(target, content)
+    console.log(`✅ Synced ignore → ${target}`)
+  }
+}
+
 const contents = readRulesInOrder()
 syncCursor(contents)
 syncFlat(contents, FLAT_TARGETS)
+syncIgnore()

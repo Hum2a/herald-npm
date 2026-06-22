@@ -66,6 +66,11 @@ See [CONTRIBUTING.md](./docs/CONTRIBUTING.md)
 
 See [DEPLOYMENT.md](./docs/DEPLOYMENT.md) for Cloudflare Pages and npm publish setup.
 
+```bash
+npm run deploy        # build + deploy docs site to production
+npm run deploy:only   # deploy without rebuilding
+```
+
 ## License
 
 MIT — see [LICENSE](./LICENSE)

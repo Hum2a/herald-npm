@@ -1,7 +1,76 @@
+# Dependencies
 node_modules/
+
+# Build output
 dist/
-.turbo/
-coverage/
+build/
+out/
 *.tsbuildinfo
+
+# Monorepo tooling
+.turbo/
+
+# Test & coverage
+coverage/
+.nyc_output/
+*.lcov
+
+# Environment & secrets (deploy.env is committed — account ID only)
 .env
+.env.*
 .env.local
+.env.*.local
+.dev.vars
+!.env.example
+
+# Wrangler local state
+.wrangler/
+
+# Vite / bundler cache
+.vite/
+.cache/
+.parcel-cache/
+.eslintcache
+
+# Generated web assets (copied from packages/core on prebuild)
+apps/web/public/releases/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editors & IDEs (keep shared config; ignore local overrides)
+.idea/
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+
+# Optional local tooling
+.vercel/
+.netlify/
+
+# Temporary files
+*.tmp
+*.temp
+.temp/
+
+# Husky internals (installed by prepare hook)
+.husky/_/

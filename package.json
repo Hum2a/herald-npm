@@ -9,6 +9,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
+    "build:web": "npm run build -w @herald/core -w @herald/react && npm run build -w web",
     "test": "npm run test --workspaces --if-present",
     "test:coverage": "npm run test:coverage --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
@@ -24,6 +25,8 @@
     "release": "changeset",
     "release:version": "changeset version",
     "release:publish": "changeset publish",
+    "deploy": "npm run build:web && npm run deploy -w web",
+    "deploy:only": "npm run deploy -w web",
     "sync:agent-rules": "tsx scripts/sync-agent-rules.ts",
     "prepare": "husky"
   },
@@ -38,7 +41,8 @@
     "typescript": "^5.4.5"
   },
   "lint-staged": {
-    "docs/AGENT_RULES/*.md": ["npm run sync:agent-rules"]
+    "docs/AGENT_RULES/*.md": ["npm run sync:agent-rules"],
+    "docs/AGENT_IGNORE": ["npm run sync:agent-rules"]
   },
   "engines": {
     "node": ">=18.0.0",

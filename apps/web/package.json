@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "wrangler pages deploy dist --branch master"
+    "deploy": "wrangler pages deploy dist --branch master --commit-dirty=true --project-name herald-docs --env-file deploy.env"
   },
   "dependencies": {
     "@herald/core": "*",
