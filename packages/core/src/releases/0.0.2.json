@@ -1,0 +1,232 @@
+[
+  {
+    "id": "0.0.2-scripts-add-agent-ignore-sync-and-deploy-tooling",
+    "title": "add agent ignore sync and deploy tooling",
+    "body": "add agent ignore sync and deploy tooling (scripts)",
+    "version": "0.0.2",
+    "tags": [
+      "feature"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-web-add-cloudflare-pages-wrangler-config-and-deploy-",
+    "title": "add Cloudflare Pages wrangler config and deploy script",
+    "body": "add Cloudflare Pages wrangler config and deploy script (web)",
+    "version": "0.0.2",
+    "tags": [
+      "feature"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-core-add-indexeddbseen-preset-for-persistent-seen-sta",
+    "title": "add indexedDBSeen preset for persistent seen state",
+    "body": "add indexedDBSeen preset for persistent seen state (core)",
+    "version": "0.0.2",
+    "tags": [
+      "feature"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-web-add-documentation-site-with-routing-and-live-dem",
+    "title": "add documentation site with routing and live demos",
+    "body": "add documentation site with routing and live demos (web)",
+    "version": "0.0.2",
+    "tags": [
+      "feature"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-web-link-to-repository-on-github",
+    "title": "link to repository on GitHub",
+    "body": "link to repository on GitHub (web)",
+    "version": "0.0.2",
+    "tags": [
+      "bugfix"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-docs-update-deployment-guide-with-live-cloudflare-set",
+    "title": "update deployment guide with live Cloudflare setup",
+    "body": "update deployment guide with live Cloudflare setup",
+    "version": "0.0.2",
+    "tags": [
+      "docs"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-docs-update-readme-with-install-links-and-docs-url",
+    "title": "update readme with install links and docs url",
+    "body": "update readme with install links and docs url",
+    "version": "0.0.2",
+    "tags": [
+      "docs"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-docs-add-deployment-guide-for-pages-and-npm",
+    "title": "add deployment guide for Pages and npm",
+    "body": "add deployment guide for Pages and npm",
+    "version": "0.0.2",
+    "tags": [
+      "docs"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-web-add-indexeddb-seen-state-page",
+    "title": "add indexedDB seen-state page",
+    "body": "add indexedDB seen-state page (web)",
+    "version": "0.0.2",
+    "tags": [
+      "docs"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-react-add-package-readme",
+    "title": "add package readme",
+    "body": "add package readme (react)",
+    "version": "0.0.2",
+    "tags": [
+      "docs"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-core-add-package-readme",
+    "title": "add package readme",
+    "body": "add package readme (core)",
+    "version": "0.0.2",
+    "tags": [
+      "docs"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-docs-add-contributing-guide",
+    "title": "add contributing guide",
+    "body": "add contributing guide",
+    "version": "0.0.2",
+    "tags": [
+      "docs"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-feat-sync",
+    "title": "sync",
+    "body": "sync",
+    "version": "0.0.2",
+    "tags": [
+      "feature"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-chore-release-sh-added",
+    "title": "release.sh added",
+    "body": "release.sh added",
+    "version": "0.0.2",
+    "tags": [
+      "maintenance"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-release-add-initial-public-release-changeset",
+    "title": "add initial public release changeset",
+    "body": "add initial public release changeset (release)",
+    "version": "0.0.2",
+    "tags": [
+      "maintenance"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-react-add-npm-publish-metadata",
+    "title": "add npm publish metadata",
+    "body": "add npm publish metadata (react)",
+    "version": "0.0.2",
+    "tags": [
+      "maintenance"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-core-add-npm-publish-metadata",
+    "title": "add npm publish metadata",
+    "body": "add npm publish metadata (core)",
+    "version": "0.0.2",
+    "tags": [
+      "maintenance"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-chore-add-mit-license",
+    "title": "add MIT license",
+    "body": "add MIT license",
+    "version": "0.0.2",
+    "tags": [
+      "maintenance"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-chore-update-changelog-for-version-0-0-1-add-release-e",
+    "title": "Update changelog for version 0.0.1, add release entries, and generate reports for bundle size, coverage, and lines of code. Introduce changeset configuration and update GitHub Actions workflow for report generation.",
+    "body": "Update changelog for version 0.0.1, add release entries, and generate reports for bundle size, coverage, and lines of code. Introduce changeset configuration and update GitHub Actions workflow for report generation.",
+    "version": "0.0.2",
+    "tags": [
+      "maintenance"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-docs-3",
+    "title": "3",
+    "body": "3",
+    "version": "0.0.2",
+    "tags": [
+      "docs"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-chore-phase-2",
+    "title": "phase 2",
+    "body": "phase 2",
+    "version": "0.0.2",
+    "tags": [
+      "maintenance"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-chore-init",
+    "title": "init",
+    "body": "init",
+    "version": "0.0.2",
+    "tags": [
+      "maintenance"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  },
+  {
+    "id": "0.0.2-core-add-rss-adapter-tests",
+    "title": "add rss adapter tests",
+    "body": "add rss adapter tests (core)",
+    "version": "0.0.2",
+    "tags": [
+      "test"
+    ],
+    "date": "2026-06-22T10:21:31.237Z"
+  }
+]
