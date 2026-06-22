@@ -28,7 +28,7 @@ and update boards in any JavaScript application.
 - **Vitest** for all testing
 - **Changesets** for versioning and publishing
 - **GitHub Actions** for CI/CD
-- **Husky** + **commitlint** for commit discipline
+- **Husky** for pre-commit hooks (agent rule sync)
 
 ## Commit convention
 
@@ -291,7 +291,7 @@ Script: `scripts/release-tag.ts` — bumps `@herald/core` and `@herald/react`, s
 2. On merge to `master`: GitHub Actions runs `changeset publish`
 3. `generate-changelog.ts` and `draft-update-messages.ts` run in the release workflow
 
-Commits must follow conventional commits format (enforced by commitlint in CI).
+Commits should follow conventional commits format for changelog generation.
 
 ## Changesets
 
