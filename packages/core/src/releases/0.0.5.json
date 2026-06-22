@@ -1,0 +1,22 @@
+[
+  {
+    "id": "0.0.5-refactor-standardize-package-scope-to-techystuff-in-rules",
+    "title": "standardize package scope to @techystuff in rules files",
+    "body": "standardize package scope to @techystuff in rules files",
+    "version": "0.0.5",
+    "tags": [
+      "refactor"
+    ],
+    "date": "2026-06-22T10:43:16.007Z"
+  },
+  {
+    "id": "0.0.5-refactor-update-package-scope-from-tehcystuff-to-techystu",
+    "title": "update package scope from @tehcystuff to @techystuff",
+    "body": "update package scope from @tehcystuff to @techystuff",
+    "version": "0.0.5",
+    "tags": [
+      "refactor"
+    ],
+    "date": "2026-06-22T10:43:16.007Z"
+  }
+]
