@@ -5,16 +5,16 @@ and update boards in any JavaScript application.
 
 ## Packages
 
-- `@tehcystuff/core` — zero-dependency logic layer, all business logic lives here
-- `@tehcystuff/react` — React hooks and components (thin wrapper over core)
-- `@tehcystuff/vue` — Vue composables and components
-- `@tehcystuff/svelte` — Svelte stores and components
-- `@tehcystuff/adapters/*` — optional heavy adapters (Contentful, Sanity, Notion)
+- `@techystuff/core` — zero-dependency logic layer, all business logic lives here
+- `@techystuff/react` — React hooks and components (thin wrapper over core)
+- `@techystuff/vue` — Vue composables and components
+- `@techystuff/svelte` — Svelte stores and components
+- `@techystuff/adapters/*` — optional heavy adapters (Contentful, Sanity, Notion)
 - `apps/web` — documentation and marketing site, dogfoods Herald itself
 
 ## Key principles
 
-1. `@tehcystuff/core` has zero runtime dependencies — check before adding anything
+1. `@techystuff/core` has zero runtime dependencies — check before adding anything
 2. Every content source implements the `HeraldAdapter` interface
 3. Seen/unseen state storage is always the consumer's responsibility
 4. All public API surface is fully typed with explicit return types
@@ -42,9 +42,9 @@ Scopes: core, react, vue, svelte, web-component, adapters, docs, web, scripts, c
 
 ## Dependency direction
 
-- NEVER import from a framework package (`@tehcystuff/react`, etc.) into `@tehcystuff/core`
+- NEVER import from a framework package (`@techystuff/react`, etc.) into `@techystuff/core`
 - NEVER use `document`, `window`, `localStorage`, or any browser API directly in core
-- Framework wrappers may only import from `@tehcystuff/core` — never from each other
+- Framework wrappers may only import from `@techystuff/core` — never from each other
 - All cross-package imports must use the package's public `index.ts`, never deep imports
 
 ## Core constraints
@@ -101,7 +101,7 @@ Scopes: core, react, vue, svelte, web-component, adapters, docs, web, scripts, c
 
 ---
 
-# @tehcystuff/core Rules
+# @techystuff/core Rules
 
 ## Hard constraints
 
@@ -175,7 +175,7 @@ export function myAdapter(config: MyAdapterConfig): HeraldAdapter {
 
 ## Core discipline
 
-- Wrappers are thin — all logic lives in `@tehcystuff/core`, never duplicated
+- Wrappers are thin — all logic lives in `@techystuff/core`, never duplicated
 - Hooks and composables proxy core state; they do not manage their own state machines
 - No framework-specific APIs in business logic — lifecycle hooks only for setup/teardown
 - All components must be fully typed with exported prop interfaces
@@ -283,7 +283,7 @@ Two supported workflows:
 
 Use `npm run release:patch|minor|major` for local releases. See [RELEASE.md](../RELEASE.md).
 
-Script: `scripts/release-tag.ts` — bumps `@tehcystuff/core` and `@tehcystuff/react`, syncs doc pins, updates changelog and release JSON, creates git tags.
+Script: `scripts/release-tag.ts` — bumps `@techystuff/core` and `@techystuff/react`, syncs doc pins, updates changelog and release JSON, creates git tags.
 
 ### Changesets (CI)
 
@@ -307,7 +307,7 @@ Commits should follow conventional commits format for changelog generation.
 
 ## npm publishing
 
-- All packages publish under the `@tehcystuff` scope
+- All packages publish under the `@techystuff` scope
 - Packages are published with `--access public`
 - Setup guide: [NPM-PUBLISH.md](../NPM-PUBLISH.md)
 - Local publish: `npm run publish:packages` or `npm run publish:packages:dry`
