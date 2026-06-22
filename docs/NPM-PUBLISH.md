@@ -160,7 +160,7 @@ See [PLAYGROUND.md](./PLAYGROUND.md).
 |---|---|
 | `401 Unauthorized` | Run `npm login` or check token expiry |
 | `404 Not Found` on `PUT @techystuff/herald-core` | Re-run `npm logout` then `npm login`; or use an [Automation token](https://www.npmjs.com/settings/tokens). Confirm `npm org ls techystuff` shows `owner`. Verify email on npm profile. |
-| `EOTP` / 2FA prompt | Use an [Automation token](https://www.npmjs.com/settings/tokens), or `npm run publish:packages -- --otp=123456` |
+| `EOTP` / 2FA prompt | Use a fresh code from your authenticator (not a placeholder). **PowerShell:** `$env:NPM_OTP="123789"; npm run publish:packages` or `node scripts/publish-packages.mjs --otp=123789`. Prefer an [Automation token](https://www.npmjs.com/settings/tokens) to skip OTP entirely. |
 | `Automatic provenance generation not supported` | Remove `provenance` from `publishConfig` in package.json — provenance is CI-only (see GitHub ↔ npm linking above) |
 | `dist/ missing` | Run `npm run build -w @techystuff/herald-core -w @techystuff/herald-react` |
 

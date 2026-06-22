@@ -28,12 +28,23 @@ const dryRun = process.argv.includes('--dry-run')
 const allowPrerelease = process.argv.includes('--allow-prerelease')
 const skipTests = process.argv.includes('--skip-tests')
 const skipAuthCheck = process.argv.includes('--skip-auth-check') || dryRun
-const otpArg = process.argv.find(a => a.startsWith('--otp='))
-const otp = otpArg?.slice('--otp='.length) || process.env.NPM_OTP || ''
+
+function parseOtp(argv) {
+  const inline = argv.find(a => a.startsWith('--otp='))
+  if (inline) return inline.slice('--otp='.length)
+  const idx = argv.indexOf('--otp')
+  if (idx >= 0 && argv[idx + 1] && !argv[idx + 1].startsWith('-')) return argv[idx + 1]
+  return process.env.NPM_OTP || process.env.npm_config_otp || ''
+}
+
+const otp = parseOtp(process.argv)
 const otpFlag = otp && !dryRun ? `--otp=${otp}` : ''
 
 function run(cmd, cwd = REPO_ROOT) {
-  execSync(cmd, { cwd, stdio: 'inherit' })
+  const env = otp && !dryRun
+    ? { ...process.env, NPM_CONFIG_OTP: otp }
+    : process.env
+  execSync(cmd, { cwd, stdio: 'inherit', env })
 }
 
 function readPkg(dir) {
@@ -179,6 +190,7 @@ assertLoggedIn()
 assertOrgAccess()
 
 console.log(`\nPublishing Herald packages at v${version}${dryRun ? ' (dry run)' : ''}...\n`)
+if (otp && !dryRun) console.log('Using npm 2FA OTP from --otp / NPM_OTP\n')
 
 if (!skipTests) {
   console.log('Running tests...')
