@@ -1,0 +1,22 @@
+[
+  {
+    "id": "0.0.6-refactor-update-package-names-to-herald-scope-in-rules-fi",
+    "title": "update package names to herald scope in rules files",
+    "body": "update package names to herald scope in rules files",
+    "version": "0.0.6",
+    "tags": [
+      "refactor"
+    ],
+    "date": "2026-06-22T10:48:47.918Z"
+  },
+  {
+    "id": "0.0.6-chore-added-herald-back-into-the-name",
+    "title": "added herald back into the name",
+    "body": "added herald back into the name",
+    "version": "0.0.6",
+    "tags": [
+      "maintenance"
+    ],
+    "date": "2026-06-22T10:48:47.918Z"
+  }
+]

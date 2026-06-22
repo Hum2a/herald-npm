@@ -1,6 +1,6 @@
 {
   "name": "@techystuff/herald-core",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "description": "Framework-agnostic core for Herald update boards",
   "license": "MIT",
   "author": "Hum2a",
