@@ -11,23 +11,28 @@
 
 import { execSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const ORG = 'herald'
 
 const PACKAGES = [
   { name: '@herald/core', dir: 'packages/core' },
   { name: '@herald/react', dir: 'packages/react' },
-] 
+]
 
 const dryRun = process.argv.includes('--dry-run')
 const allowPrerelease = process.argv.includes('--allow-prerelease')
 const skipTests = process.argv.includes('--skip-tests')
 const skipAuthCheck = process.argv.includes('--skip-auth-check') || dryRun
 
-function run(cmd) {
-  execSync(cmd, { stdio: 'inherit' })
+function run(cmd, cwd = REPO_ROOT) {
+  execSync(cmd, { cwd, stdio: 'inherit' })
 }
 
 function readPkg(dir) {
-  return JSON.parse(readFileSync(`${dir}/package.json`, 'utf-8'))
+  return JSON.parse(readFileSync(join(REPO_ROOT, dir, 'package.json'), 'utf-8'))
 }
 
 function assertPublishReady() {
@@ -57,25 +62,88 @@ function assertPublishReady() {
 function assertLoggedIn() {
   if (skipAuthCheck) return
   try {
-    const user = execSync('npm whoami', { encoding: 'utf-8' }).trim()
+    const user = execSync('npm whoami', { encoding: 'utf-8', cwd: REPO_ROOT }).trim()
     console.log(`npm user: ${user}`)
   } catch {
     throw new Error('Not logged in to npm. Run: npm login')
   }
 }
 
+function assertOrgAccess() {
+  if (skipAuthCheck) return
+  try {
+    const orgs = execSync(`npm org ls ${ORG}`, { encoding: 'utf-8', cwd: REPO_ROOT }).trim()
+    if (!orgs) {
+      throw new Error(`No access to @${ORG} org`)
+    }
+    console.log(`npm org @${ORG}: ${orgs.replace(/\s+/g, ' ')}`)
+  } catch {
+    throw new Error(
+      `Cannot publish to @${ORG} — create the org at https://www.npmjs.com/org/create ` +
+      `and ensure your npm user is an owner, then run npm login again.`,
+    )
+  }
+}
+
 function assertDistBuilt() {
   for (const { dir, name } of PACKAGES) {
-    const distMain = `${dir}/dist/index.js`
-    const distTypes = `${dir}/dist/index.d.ts`
+    const distMain = join(REPO_ROOT, dir, 'dist/index.js')
+    const distTypes = join(REPO_ROOT, dir, 'dist/index.d.ts')
     if (!existsSync(distMain) || !existsSync(distTypes)) {
       throw new Error(`${name} is missing built dist/ output. Run: npm run build -w ${name}`)
     }
   }
 }
 
+function publishPackage({ name, dir }, version) {
+  const pkgDir = join(REPO_ROOT, dir)
+  const publishFlag = dryRun ? '--dry-run' : ''
+  console.log(`\n→ npm publish ${name}@${version}${dryRun ? ' (dry run)' : ''}`)
+  try {
+    run(`npm publish --access public ${publishFlag}`.trim(), pkgDir)
+  } catch (err) {
+    explainPublishFailure(name, err)
+    throw err
+  }
+}
+
+function explainPublishFailure(name, err) {
+  const msg = String(err?.message ?? err)
+  if (!msg.includes('404')) return
+
+  console.error(`
+╔══════════════════════════════════════════════════════════════════╗
+║  npm returned 404 while publishing ${name.padEnd(22)}║
+╚══════════════════════════════════════════════════════════════════╝
+
+Common fixes:
+
+1. Re-authenticate (browser SSO may have expired mid-publish):
+     npm logout
+     npm login
+
+2. Use an Automation token instead of browser login:
+     https://www.npmjs.com/settings/~your-user/tokens
+     npm config set //registry.npmjs.org/:_authToken YOUR_TOKEN
+
+3. Confirm you own the @herald org:
+     npm org ls herald
+   (should show "owner" or "developer")
+
+4. Verify your npm account email:
+     https://www.npmjs.com/settings/~your-user/profile
+
+5. First publish to a scope always needs --access public (this script sets it).
+
+6. Retry from the package directory:
+     cd ${PACKAGES.find(p => p.name === name)?.dir}
+     npm publish --access public
+`)
+}
+
 const version = assertPublishReady()
 assertLoggedIn()
+assertOrgAccess()
 
 console.log(`\nPublishing Herald packages at v${version}${dryRun ? ' (dry run)' : ''}...\n`)
 
@@ -88,10 +156,8 @@ console.log('Building packages...')
 run('npm run build -w @herald/core -w @herald/react')
 assertDistBuilt()
 
-const publishFlag = dryRun ? '--dry-run' : ''
-for (const { name } of PACKAGES) {
-  console.log(`\n→ npm publish ${name}@${version}${dryRun ? ' (dry run)' : ''}`)
-  run(`npm publish -w ${name} --access public ${publishFlag}`.trim())
+for (const pkg of PACKAGES) {
+  publishPackage(pkg, version)
 }
 
 console.log(dryRun

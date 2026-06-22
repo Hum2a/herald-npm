@@ -110,10 +110,7 @@ npm install @herald/core @herald/react
 | Error | Fix |
 |---|---|
 | `401 Unauthorized` | Run `npm login` or check token expiry |
-| `404 Not Found` on `@herald/*` | Create the `@herald` org; first publish requires org access |
-| `403 Forbidden` | Your user needs publish rights on the org |
-| `402 Payment Required` | Scoped packages need `publishConfig.access: public` (already set) |
-| `Version mismatch` | Bump both packages to the same version (`npm run release:patch`) |
+| `404 Not Found` on `PUT @herald/core` | Re-run `npm logout` then `npm login`; or use an [Automation token](https://www.npmjs.com/settings/tokens). Confirm `npm org ls herald` shows `owner`. Verify email on npm profile. |
 | `EOTP` / 2FA prompt | Use an Automation token, or pass `--otp=123456` to npm publish |
 | `dist/ missing` | Run `npm run build -w @herald/core -w @herald/react` |
 
