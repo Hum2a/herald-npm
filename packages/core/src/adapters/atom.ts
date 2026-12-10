@@ -1,5 +1,6 @@
 import type { HeraldAdapter, HeraldEntry } from '../types.js'
 import { HeraldAdapterError } from '../errors.js'
+import { coerceDate } from '../dates.js'
 
 export interface AtomAdapterOptions {
   /** URL of the Atom feed */
@@ -43,7 +44,7 @@ function parseAtomEntries(xml: string): HeraldEntry[] {
       id: id ?? link ?? String(index++),
       title,
       body: extractTag(block, 'content') ?? extractTag(block, 'summary') ?? '',
-      date: new Date(dateStr ?? Date.now()),
+      date: coerceDate(dateStr, new Date()),
       ...(link ? { url: link } : {}),
     })
   }

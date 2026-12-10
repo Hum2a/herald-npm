@@ -25,7 +25,7 @@ npm run release:major    # 0.0.1 → 1.0.0
 
 Each command will:
 
-1. Bump `@techystuff/herald-core` and `@techystuff/herald-react` in `package.json`
+1. Bump every package in `scripts/publishable-packages.json` to the same version
 2. Sync version pins in docs and the changelog demo page
 3. Update `CHANGELOG.md` via `generate-changelog.ts`
 4. Generate `packages/core/src/releases/{version}.json`
@@ -82,7 +82,7 @@ npm run release:version      # consume changesets locally
 npm run release:publish      # publish to npm
 ```
 
-The GitHub **Release** workflow runs `changeset publish` on push to `master`.
+The GitHub **Release** workflow is manual (`workflow_dispatch`). It runs `scripts/publish-packages.mjs` with provenance. It does not run on push. 0.1.0 is already versioned in the repo — publish that with `npm run publish:packages` instead of bumping again.
 
 ## Version pins
 

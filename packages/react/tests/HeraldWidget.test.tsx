@@ -6,7 +6,15 @@ import { jsonAdapter, memorySeen } from '@techystuff/herald-core'
 import type { HeraldEntry } from '@techystuff/herald-core'
 
 const mockEntries: HeraldEntry[] = [
-  { id: 'entry-1', title: 'Feature A', body: 'Details', date: new Date('2024-03-01') },
+  {
+    id: 'entry-1',
+    title: 'Feature A',
+    body: 'Details',
+    date: new Date('2024-03-01'),
+    version: '1.0.0',
+    image: 'https://example.com/a.png',
+    tags: ['feature'],
+  },
 ]
 
 function renderWidget() {
@@ -44,6 +52,16 @@ describe('HeraldWidget', () => {
     )
     expect(screen.getByRole('button', { name: /what's new/i })).toBeTruthy()
     expect(document.querySelector('[data-variant="popover"]')).toBeTruthy()
+  })
+
+  it('marks an entry seen from the item and renders optional fields', async () => {
+    const user = userEvent.setup()
+    renderWidget()
+    await user.click(screen.getByRole('button', { name: /what's new/i }))
+    expect(document.querySelector('[data-herald-image]')).toBeTruthy()
+    expect(document.querySelector('[data-herald-tag]')?.textContent).toBe('feature')
+    await user.click(screen.getByText('Feature A'))
+    await screen.findByRole('button', { name: /what's new — 0 unread/i })
   })
 
   it('sets data-variant from the variant prop', () => {

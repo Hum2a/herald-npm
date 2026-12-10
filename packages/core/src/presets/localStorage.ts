@@ -1,9 +1,27 @@
 import type { SeenAdapter } from '../types.js'
 
+/**
+ * Options for {@link localStorageSeen}.
+ *
+ * @example
+ * ```ts
+ * localStorageSeen({ key: 'acme_seen' })
+ * ```
+ */
 export interface LocalStorageSeenOptions {
+  /** Storage key. Defaults to `herald_seen`. */
   key?: string
 }
 
+/**
+ * Persist seen ids in `localStorage`. SSR-safe: reads return `false` and writes
+ * no-op when `window` is unavailable.
+ *
+ * @example
+ * ```ts
+ * herald({ source, seen: localStorageSeen() })
+ * ```
+ */
 export function localStorageSeen(options: LocalStorageSeenOptions = {}): SeenAdapter {
   const key = options.key ?? 'herald_seen'
 

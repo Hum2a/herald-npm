@@ -7,8 +7,6 @@ const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const CORE_PKG = join(REPO_ROOT, 'packages/core/package.json')
 const REACT_PKG = join(REPO_ROOT, 'packages/react/package.json')
 const CHANGELOG = join(REPO_ROOT, 'CHANGELOG.md')
-const PUBLISH_PACKAGES = ['@techystuff/herald-core', '@techystuff/herald-react'] as const
-
 interface Options {
   increment: 'major' | 'minor' | 'patch' | 'set' | null
   setTag: string | null
@@ -41,9 +39,9 @@ function showHelp(): void {
   console.log(`Usage: npm run release:tag -- [OPTIONS]
 Manage release tags with semantic versioning for Herald packages.
 
-Updates @techystuff/herald-core and @techystuff/herald-react versions, syncs doc pins,
+Updates every publishable Herald package to the same version, syncs doc pins,
 updates CHANGELOG.md (stable releases), creates git tags, and optionally
-publishes to npm.
+publishes to npm. Publish order is core, adapters, then framework packages.
 
 Options:
   --major           Increment major version (vX.0.0)
@@ -53,7 +51,7 @@ Options:
   --set-tag TAG     Set specific tag (vX.Y.Z or vX.Y.Z-name)
   --current         Show current release tag and package version
   --force           Force tag on a commit that already has a tag
-  --publish         Build and publish @techystuff/herald-core + @techystuff/herald-react to npm
+  --publish         Build and publish every package in scripts/publishable-packages.json
   --dry-run         Preview without writing, committing, tagging, or publishing
   --no-push         Commit and tag locally but do not push to origin
   --help            Show this help message
@@ -129,6 +127,7 @@ function parseArgs(argv: string[]): Options {
       case '-h':
         showHelp()
         process.exit(0)
+        break
       default:
         throw new Error(`Unknown option: ${arg}`)
     }
@@ -152,8 +151,10 @@ function writePackageVersion(path: string, version: string): void {
 }
 
 function bumpPackageVersions(version: string): void {
-  writePackageVersion(CORE_PKG, version)
-  writePackageVersion(REACT_PKG, version)
+  const packages = JSON.parse(readFileSync(join(REPO_ROOT, 'scripts/publishable-packages.json'), 'utf8')) as Array<{ dir: string }>
+  for (const pkg of packages) {
+    writePackageVersion(join(REPO_ROOT, pkg.dir, 'package.json'), version)
+  }
 }
 
 function getLatestTag(): string | null {
@@ -253,6 +254,13 @@ function stageReleaseFiles(): void {
     CHANGELOG,
     CORE_PKG,
     REACT_PKG,
+    'packages/vue/package.json',
+    'packages/svelte/package.json',
+    'packages/adapters/json/package.json',
+    'packages/adapters/github-releases/package.json',
+    'packages/adapters/rss/package.json',
+    'packages/adapters/atom/package.json',
+    'package.json',
     'README.md',
     'packages/core/README.md',
     'packages/react/README.md',

@@ -1,7 +1,7 @@
 import { DocPage } from '../../components/DocPage.js'
 import { CodeBlock } from '../../components/CodeBlock.js'
 import { HeraldProvider, HeraldWidget } from '@techystuff/herald-react'
-import { herald, jsonAdapter, localStorageSeen } from '@techystuff/herald-core'
+import { jsonAdapter, localStorageSeen } from '@techystuff/herald-core'
 
 const demoSource = jsonAdapter({
   entries: [
@@ -64,6 +64,14 @@ export function App() {
     </HeraldProvider>
   )
 }`}</CodeBlock>
+
+      <h2>Vue</h2>
+      <CodeBlock>{`npm install @techystuff/herald-vue @techystuff/herald-core`}</CodeBlock>
+      <p>See the <a href="/docs/vue">Vue guide</a> for <span className="inline-code">HeraldProvider</span> and <span className="inline-code">useHerald()</span>.</p>
+
+      <h2>Svelte</h2>
+      <CodeBlock>{`npm install @techystuff/herald-svelte @techystuff/herald-core`}</CodeBlock>
+      <p>See the <a href="/docs/svelte">Svelte guide</a>. The package targets Svelte 5 and is ESM-only.</p>
 
       <h2>4. Try it live</h2>
       <div className="demo-box">

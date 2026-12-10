@@ -23,8 +23,9 @@ npm test
 |---|---|
 | `packages/core` | `@techystuff/herald-core` — framework-agnostic logic |
 | `packages/react` | `@techystuff/herald-react` — React hooks and components |
-| `packages/vue` | Vue bindings (stub) |
-| `packages/svelte` | Svelte bindings (stub) |
+| `packages/vue` | `@techystuff/herald-vue` — Vue 3 composables and components |
+| `packages/svelte` | `@techystuff/herald-svelte` — Svelte 5 stores and components |
+| `packages/adapters/*` | Optional adapter packages that re-export core adapters |
 | `apps/web` | Documentation site at [heraldjs.dev](https://heraldjs.dev) |
 | `apps/playground` | Consumer test app — exercises installed packages |
 | `docs/` | Source docs consumed by the site and agent rules |

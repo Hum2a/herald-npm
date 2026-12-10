@@ -1,0 +1,34 @@
+[
+  {
+    "id": "0.1.0-vue-svelte",
+    "title": "Vue and Svelte bindings",
+    "body": "HeraldProvider, HeraldWidget, headless state, and composition primitives for Vue 3 and Svelte 5.",
+    "version": "0.1.0",
+    "tags": ["feature"],
+    "date": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "0.1.0-adapters",
+    "title": "Adapter packages",
+    "body": "JSON, GitHub Releases, RSS, and Atom stay in core and are also published as @techystuff/herald-adapter-* packages.",
+    "version": "0.1.0",
+    "tags": ["feature"],
+    "date": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "0.1.0-poll",
+    "title": "Polling and dispose()",
+    "body": "Set source.poll to refetch on an interval. dispose() stops the timer. Framework providers call it on unmount.",
+    "version": "0.1.0",
+    "tags": ["feature"],
+    "date": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "0.1.0-packaging",
+    "title": "Release packaging",
+    "body": "ESM and CJS builds (Svelte is ESM-only), public publishConfig, and a publish script that releases core, then adapters, then the framework packages.",
+    "version": "0.1.0",
+    "tags": ["maintenance"],
+    "date": "2026-12-10T00:00:00.000Z"
+  }
+]

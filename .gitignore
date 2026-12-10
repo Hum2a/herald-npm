@@ -3,6 +3,8 @@ node_modules/
 
 # Build output
 dist/
+.svelte-kit/
+*.tgz
 build/
 out/
 *.tsbuildinfo

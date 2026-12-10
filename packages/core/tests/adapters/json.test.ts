@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { jsonAdapter, HeraldAdapterError } from '../../src/index.js'
 import type { HeraldEntry } from '../../src/index.js'
 
@@ -53,6 +53,40 @@ describe('jsonAdapter()', () => {
 
   it('throws HeraldAdapterError when neither entries nor url provided', async () => {
     const adapter = jsonAdapter({})
+    await expect(adapter.fetch()).rejects.toThrow(HeraldAdapterError)
+  })
+
+  it('keeps optional fields on inline entries', async () => {
+    const result = await jsonAdapter({
+      entries: [{
+        id: '1',
+        title: 'Test',
+        body: 'Body',
+        date: new Date('2024-01-01'),
+        version: '1.0.0',
+        tags: ['feature', 1 as never],
+        url: 'https://example.com',
+        image: 'https://example.com/a.png',
+      }],
+    }).fetch()
+    expect(result[0]).toMatchObject({
+      version: '1.0.0',
+      tags: ['feature'],
+      url: 'https://example.com',
+      image: 'https://example.com/a.png',
+    })
+  })
+
+  it('normalises inline date strings to Date objects', async () => {
+    const result = await jsonAdapter({
+      entries: [{ id: '1', title: 'Test', body: 'Body', date: '2024-01-01' }],
+    }).fetch()
+    expect(result[0]!.date).toBeInstanceOf(Date)
+    expect(result[0]!.date.toISOString()).toContain('2024-01-01')
+  })
+
+  it('throws HeraldAdapterError when an inline entry is malformed', async () => {
+    const adapter = jsonAdapter({ entries: [{ id: '', title: 'Test', date: 'nope' }] })
     await expect(adapter.fetch()).rejects.toThrow(HeraldAdapterError)
   })
 })

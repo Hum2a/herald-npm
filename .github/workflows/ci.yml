@@ -2,6 +2,8 @@ name: CI
 on:
   pull_request:
     branches: [master]
+  push:
+    branches: [master]
 
 jobs:
   lint:
@@ -44,4 +46,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: npm run pack:check
       - run: npm run report:bundle-size

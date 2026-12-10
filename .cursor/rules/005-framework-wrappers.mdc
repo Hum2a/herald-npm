@@ -25,3 +25,18 @@ Variant-specific layout is achieved via `data-variant` attribute + consumer CSS,
 
 The hook alone (`useHerald`) must be sufficient to build any custom UI. The drop-in components
 are convenience wrappers — never required.
+
+## Vue specific
+
+- Same component and composable names as React: `HeraldProvider`, `HeraldWidget`, `useHerald`, `HeraldRoot`, `HeraldTrigger`, `HeraldPanel`, `HeraldItem`, `useHeraldUi`
+- `useHerald()` returns Vue refs. It throws if called outside `HeraldProvider`
+- Create the Herald instance once inside `HeraldProvider` and call `dispose()` from `onScopeDispose`
+- Components are render functions so the package builds with tsup (ESM and CJS) and does not need an SFC compiler
+
+## Svelte specific
+
+- Same public component names as React, plus `heraldStore(config)` for use outside a component
+- `useHerald()` returns Svelte stores and throws outside `HeraldProvider`
+- `heraldStore().destroy()` calls `dispose()`
+- Components are Svelte 5 (runes). The published package is ESM-only
+- Peer dependency is `svelte` >= 5

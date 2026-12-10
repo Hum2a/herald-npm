@@ -20,7 +20,7 @@ export default function ApiReferencePage() {
       <CodeBlock>{`interface HeraldAdapter {
   name?: string
   fetch(): Promise<HeraldEntry[]>
-  poll?: {                    // reserved — not implemented yet
+  poll?: {
     intervalMs: number
     onUpdate: (entries: HeraldEntry[]) => void
   }
@@ -50,7 +50,12 @@ export default function ApiReferencePage() {
   markSeen(id: string): Promise<void>
   markAllSeen(): Promise<void>
   isSeen(id: string): Promise<boolean>
+  dispose(): void
 }`}</CodeBlock>
+      <p>
+        <span className="inline-code">dispose()</span> stops <span className="inline-code">source.poll</span>.
+        Framework providers call it on unmount.
+      </p>
 
       <h2>Errors</h2>
       <CodeBlock>{`class HeraldAdapterError extends Error

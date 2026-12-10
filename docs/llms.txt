@@ -6,8 +6,12 @@ Published under the `@techystuff` npm org:
 
 - @techystuff/herald-core — zero-dependency core logic
 - @techystuff/herald-react — React hooks and components
-- @techystuff/herald-vue — stub (types only, not yet implemented)
-- @techystuff/herald-svelte — stub (types only, not yet implemented)
+- @techystuff/herald-vue — Vue 3 components and useHerald()
+- @techystuff/herald-svelte — Svelte 5 components, useHerald(), and heraldStore()
+- @techystuff/herald-adapter-json — jsonAdapter (also exported from core)
+- @techystuff/herald-adapter-github — githubReleases (also exported from core)
+- @techystuff/herald-adapter-rss — rssAdapter (also exported from core)
+- @techystuff/herald-adapter-atom — atomAdapter (also exported from core)
 
 ## Core concepts
 
@@ -28,7 +32,10 @@ const h = herald({
 const unread = await h.getUnread()
 await h.markSeen('entry-id')
 await h.markAllSeen()
+h.dispose()
 ```
+
+`dispose()` stops `source.poll`. Polling starts when `herald()` is called and `source.poll.intervalMs` is a positive number. The callback receives the same sorted, filtered entries as `getEntries()`.
 
 ### HeraldEntry
 
@@ -53,7 +60,7 @@ Implement this to connect any content source:
 interface HeraldAdapter {
   name?: string
   fetch(): Promise<HeraldEntry[]>
-  poll?: { intervalMs: number; onUpdate: (entries: HeraldEntry[]) => void } // type only — not implemented yet
+  poll?: { intervalMs: number; onUpdate: (entries: HeraldEntry[]) => void }
 }
 ```
 
@@ -117,6 +124,40 @@ const { entries, unread, unreadCount, isLoading, error, markSeen, markAllSeen, r
 ### Styling
 
 Components are unstyled. Target `data-herald-*` attributes and `data-variant` with CSS.
+
+React, Vue, and Svelte render the same attributes: `data-herald-widget`, `data-herald-trigger`, `data-herald-badge`, `data-herald-panel`, `data-herald-panel-header`, `data-herald-list`, `data-herald-item`, `data-herald-title`, `data-herald-body`, `data-herald-date`, `data-herald-version`, `data-herald-image`, `data-herald-tag`, `data-herald-loading`, and `data-variant`.
+
+## Vue usage
+
+```vue
+<script setup>
+import { HeraldProvider, HeraldWidget, useHerald } from '@techystuff/herald-vue'
+import { githubReleases, localStorageSeen } from '@techystuff/herald-core'
+const config = { source: githubReleases({ repo: 'user/repo' }), seen: localStorageSeen() }
+</script>
+<template>
+  <HeraldProvider :config="config">
+    <HeraldWidget variant="popover" />
+  </HeraldProvider>
+</template>
+```
+
+`useHerald()` returns Vue refs (`entries`, `unread`, `unreadCount`, `isLoading`, `error`, `markSeen`, `markAllSeen`, `refetch`).
+
+## Svelte usage
+
+```svelte
+<script>
+  import { HeraldProvider, HeraldWidget, heraldStore } from '@techystuff/herald-svelte'
+  import { githubReleases, localStorageSeen } from '@techystuff/herald-core'
+  const config = { source: githubReleases({ repo: 'user/repo' }), seen: localStorageSeen() }
+</script>
+<HeraldProvider {config}>
+  <HeraldWidget variant="popover" />
+</HeraldProvider>
+```
+
+`useHerald()` returns Svelte stores. Outside a component, `heraldStore(config)` returns the same stores plus `destroy()`, which calls `dispose()`. The Svelte package is ESM-only and requires Svelte 5.
 
 ## Seen state — storage recipes
 

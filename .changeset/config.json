@@ -3,9 +3,18 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [],
-  "linked": [["@techystuff/herald-core", "@techystuff/herald-react"]],
+  "linked": [[
+    "@techystuff/herald-core",
+    "@techystuff/herald-adapter-json",
+    "@techystuff/herald-adapter-github",
+    "@techystuff/herald-adapter-rss",
+    "@techystuff/herald-adapter-atom",
+    "@techystuff/herald-react",
+    "@techystuff/herald-vue",
+    "@techystuff/herald-svelte"
+  ]],
   "access": "public",
   "baseBranch": "master",
   "updateInternalDependencies": "patch",
-  "ignore": ["web", "herald", "herald-playground", "@techystuff/herald-vue", "@techystuff/herald-svelte"]
+  "ignore": ["web", "herald", "herald-playground"]
 }

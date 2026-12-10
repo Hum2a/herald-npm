@@ -28,8 +28,8 @@ export default function LandingPage() {
           <p>localStorage, IndexedDB, Prisma, Drizzle, Supabase, Unstorage recipes.</p>
         </Link>
         <Link to="/docs/components" className="card">
-          <h3>React components</h3>
-          <p>Drop-in widget or headless <span className="inline-code">useHerald()</span> hook.</p>
+          <h3>React, Vue, and Svelte</h3>
+          <p>Drop-in widgets or a headless <span className="inline-code">useHerald()</span> API.</p>
         </Link>
         <Link to="/changelog" className="card">
           <h3>Changelog</h3>
