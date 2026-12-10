@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, existsSync } from 'node:fs'
+import { cpSync, mkdirSync, existsSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -12,5 +12,8 @@ if (!existsSync(source)) {
 }
 
 mkdirSync(target, { recursive: true })
-cpSync(source, target, { recursive: true, filter: (path) => path.endsWith('.json') })
+cpSync(source, target, {
+  recursive: true,
+  filter: (path) => statSync(path).isDirectory() || path.endsWith('.json'),
+})
 console.log('✅ Copied release JSON to public/releases/')

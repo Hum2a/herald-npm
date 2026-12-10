@@ -7,8 +7,9 @@ and update boards in any JavaScript application.
 
 - `@techystuff/herald-core` — zero-dependency logic layer, all business logic lives here
 - `@techystuff/herald-react` — React hooks and components (thin wrapper over core)
-- `@techystuff/herald-vue` — Vue composables and components (stub)
-- `@techystuff/herald-svelte` — Svelte stores and components (stub)
+- `@techystuff/herald-vue` — Vue 3 composables and components
+- `@techystuff/herald-svelte` — Svelte 5 stores and components
+- `@techystuff/herald-adapter-*` — optional republish of the core adapters (`json`, `github`, `rss`, `atom`)
 - `apps/web` — documentation and marketing site at heraldjs.dev
 - `apps/playground` — consumer test app for installed packages
 
@@ -199,6 +200,21 @@ Variant-specific layout is achieved via `data-variant` attribute + consumer CSS,
 The hook alone (`useHerald`) must be sufficient to build any custom UI. The drop-in components
 are convenience wrappers — never required.
 
+## Vue specific
+
+- Same component and composable names as React: `HeraldProvider`, `HeraldWidget`, `useHerald`, `HeraldRoot`, `HeraldTrigger`, `HeraldPanel`, `HeraldItem`, `useHeraldUi`
+- `useHerald()` returns Vue refs. It throws if called outside `HeraldProvider`
+- Create the Herald instance once inside `HeraldProvider` and call `dispose()` from `onScopeDispose`
+- Components are render functions so the package builds with tsup (ESM and CJS) and does not need an SFC compiler
+
+## Svelte specific
+
+- Same public component names as React, plus `heraldStore(config)` for use outside a component
+- `useHerald()` returns Svelte stores and throws outside `HeraldProvider`
+- `heraldStore().destroy()` calls `dispose()`
+- Components are Svelte 5 (runes). The published package is ESM-only
+- Peer dependency is `svelte` >= 5
+
 
 ---
 
@@ -292,7 +308,9 @@ Two supported workflows:
 
 Use `npm run release:patch|minor|major` for local releases. See [RELEASE.md](../RELEASE.md).
 
-Script: `scripts/release-tag.ts` — bumps `@techystuff/herald-core` and `@techystuff/herald-react`, syncs doc pins, updates changelog and release JSON, creates git tags.
+Script: `scripts/release-tag.ts` — bumps every package listed in `scripts/publishable-packages.json`, syncs doc pins, updates changelog and release JSON, creates git tags.
+
+0.1.0 is already written into those package.json files. Publish that version with `npm run publish:packages`. Do not run `release:minor` or `changeset version` first.
 
 ### Changesets (CI)
 

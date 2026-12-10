@@ -8,7 +8,9 @@ Two supported workflows:
 
 Use `npm run release:patch|minor|major` for local releases. See [RELEASE.md](../RELEASE.md).
 
-Script: `scripts/release-tag.ts` — bumps `@techystuff/herald-core` and `@techystuff/herald-react`, syncs doc pins, updates changelog and release JSON, creates git tags.
+Script: `scripts/release-tag.ts` — bumps every package listed in `scripts/publishable-packages.json`, syncs doc pins, updates changelog and release JSON, creates git tags.
+
+0.1.0 is already written into those package.json files. Publish that version with `npm run publish:packages`. Do not run `release:minor` or `changeset version` first.
 
 ### Changesets (CI)
 

@@ -1,10 +1,30 @@
 import type { HeraldAdapter, HeraldEntry } from '../types.js'
 import { HeraldAdapterError } from '../errors.js'
+import { coerceDate } from '../dates.js'
 
+/**
+ * Options for {@link rssAdapter}.
+ *
+ * @example
+ * ```ts
+ * rssAdapter({ url: 'https://example.com/feed.xml' })
+ * ```
+ */
 export interface RssAdapterOptions {
+  /** Absolute URL of an RSS 2.0 feed. */
   url: string
 }
 
+/**
+ * Fetch updates from any RSS 2.0 feed. Empty or unrecognised documents return `[]`.
+ *
+ * @example
+ * ```ts
+ * herald({
+ *   source: rssAdapter({ url: 'https://example.com/feed.xml' }),
+ * })
+ * ```
+ */
 export function rssAdapter(options: RssAdapterOptions): HeraldAdapter {
   return {
     name: 'rss',
@@ -31,7 +51,7 @@ function parseRssItems(xml: string): HeraldEntry[] {
       id: guid ?? link ?? String(index++),
       title,
       body: extractTag(block, 'description') ?? '',
-      date: new Date(extractTag(block, 'pubDate') ?? Date.now()),
+      date: coerceDate(extractTag(block, 'pubDate'), new Date()),
       ...(link ? { url: link } : {}),
     })
   }

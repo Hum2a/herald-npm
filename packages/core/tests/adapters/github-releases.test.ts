@@ -60,4 +60,28 @@ describe('githubReleases()', () => {
     global.fetch = vi.fn().mockRejectedValue(new Error('network'))
     await expect(githubReleases({ repo: 'user/repo' }).fetch()).rejects.toThrow(HeraldAdapterError)
   })
+
+  it('throws HeraldAdapterError when the payload is not an array', async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ message: 'bad' }),
+    } as Response)
+    await expect(githubReleases({ repo: 'user/repo' }).fetch()).rejects.toThrow(HeraldAdapterError)
+  })
+
+  it('throws HeraldAdapterError when repo is not owner/name', async () => {
+    await expect(githubReleases({ repo: 'not-a-repo' }).fetch()).rejects.toThrow(HeraldAdapterError)
+  })
+
+  it('skips malformed release objects', async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => [null, mockRelease],
+    } as Response)
+    const entries = await githubReleases({ repo: 'user/repo' }).fetch()
+    expect(entries).toHaveLength(1)
+    expect(entries[0]!.id).toBe('123')
+  })
 })

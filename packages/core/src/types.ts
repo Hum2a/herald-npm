@@ -1,5 +1,16 @@
 /**
- * A single changelog/update entry normalised from any source.
+ * A single changelog or update entry normalised from any source.
+ *
+ * @example
+ * ```ts
+ * const entry: HeraldEntry = {
+ *   id: 'v1.2.0',
+ *   title: 'Faster startup',
+ *   body: 'Cold start is now under 200ms.',
+ *   version: '1.2.0',
+ *   date: new Date('2026-06-01'),
+ * }
+ * ```
  */
 export interface HeraldEntry {
   /** Stable unique identifier — must not change between fetches */
@@ -23,13 +34,26 @@ export interface HeraldEntry {
 /**
  * Contract for any Herald content source adapter.
  * Implement this to connect Herald to any data source.
+ *
+ * @example
+ * ```ts
+ * const source: HeraldAdapter = {
+ *   name: 'static',
+ *   async fetch() {
+ *     return [{ id: '1', title: 'Hello', body: '', date: new Date() }]
+ *   },
+ * }
+ * ```
  */
 export interface HeraldAdapter {
   /** Human-readable adapter name, used in error messages */
   name?: string
   /** Fetch and return normalised entries */
   fetch(): Promise<HeraldEntry[]>
-  /** Optional polling configuration */
+  /**
+   * When set, `herald()` refetches on this interval and passes the sorted
+   * entries to `onUpdate`. Call `instance.dispose()` to stop the timer.
+   */
   poll?: {
     intervalMs: number
     onUpdate: (entries: HeraldEntry[]) => void
@@ -70,6 +94,14 @@ export interface SeenAdapter {
 
 /**
  * Full Herald configuration object.
+ *
+ * @example
+ * ```ts
+ * const config: HeraldConfig = {
+ *   source: jsonAdapter({ entries: [] }),
+ *   seen: memorySeen(),
+ * }
+ * ```
  */
 export interface HeraldConfig {
   /** Content source adapter */
@@ -83,7 +115,14 @@ export interface HeraldConfig {
 }
 
 /**
- * The resolved Herald instance returned by herald()
+ * The resolved Herald instance returned by `herald()`.
+ *
+ * @example
+ * ```ts
+ * const updates = herald({ source, seen: memorySeen() })
+ * const unread = await updates.getUnread()
+ * updates.dispose()
+ * ```
  */
 export interface HeraldInstance {
   getEntries(): Promise<HeraldEntry[]>
@@ -92,4 +131,6 @@ export interface HeraldInstance {
   markSeen(id: string): Promise<void>
   markAllSeen(): Promise<void>
   isSeen(id: string): Promise<boolean>
+  /** Stop adapter polling. Safe to call more than once. */
+  dispose(): void
 }

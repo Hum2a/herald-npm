@@ -45,6 +45,37 @@ function syncReactCoreDependency(newVer, oldVer) {
   return true
 }
 
+function syncHeraldRanges(pkg, newVer) {
+  const next = `^${newVer}`
+  let changed = false
+  for (const field of ['dependencies', 'devDependencies', 'peerDependencies']) {
+    const deps = pkg[field]
+    if (!deps) continue
+    for (const name of Object.keys(deps)) {
+      if (name.startsWith('@techystuff/herald-') && deps[name] !== next && deps[name] !== '*') {
+        deps[name] = next
+        changed = true
+      }
+    }
+  }
+  return changed
+}
+
+function syncPackageRanges(newVer) {
+  const list = JSON.parse(readFileSync('scripts/publishable-packages.json', 'utf-8'))
+  const paths = ['package.json', ...list.map(pkg => `${pkg.dir}/package.json`)]
+  let changed = false
+  for (const path of paths) {
+    if (!existsSync(path)) continue
+    const pkg = JSON.parse(readFileSync(path, 'utf-8'))
+    if (!syncHeraldRanges(pkg, newVer)) continue
+    writeFileSync(path, JSON.stringify(pkg, null, 2) + '\n')
+    console.log(`  updated ${path} (@techystuff/herald-* → ^${newVer})`)
+    changed = true
+  }
+  return changed
+}
+
 function syncRootDependencies(newVer, oldVer) {
   const path = 'package.json'
   const pkg = JSON.parse(readFileSync(path, 'utf-8'))
@@ -66,6 +97,7 @@ function syncRootDependencies(newVer, oldVer) {
 let updated = 0
 
 if (syncReactCoreDependency(version, fromVersion)) updated++
+if (syncPackageRanges(version)) updated++
 if (syncRootDependencies(version, fromVersion)) updated++
 
 for (const file of files) {

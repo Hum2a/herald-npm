@@ -16,6 +16,8 @@ import SupabasePage from './pages/docs/seen-state/supabase.js'
 import IndexedDBPage from './pages/docs/seen-state/indexed-db.js'
 import MemorySeenPage from './pages/docs/seen-state/memory.js'
 import ComponentsPage from './pages/docs/components.js'
+import VuePage from './pages/docs/vue.js'
+import SveltePage from './pages/docs/svelte.js'
 import StylingPage from './pages/docs/styling.js'
 import ApiReferencePage from './pages/docs/api-reference.js'
 import LlmsPage from './pages/docs/llms.js'
@@ -45,6 +47,8 @@ export default function App() {
           <Route path="docs/seen-state/supabase" element={<SupabasePage />} />
           <Route path="docs/seen-state/nuxt-nitro" element={<NuxtNitroPage />} />
           <Route path="docs/components" element={<ComponentsPage />} />
+          <Route path="docs/vue" element={<VuePage />} />
+          <Route path="docs/svelte" element={<SveltePage />} />
           <Route path="docs/styling" element={<StylingPage />} />
           <Route path="docs/api-reference" element={<ApiReferencePage />} />
           <Route path="docs/llms" element={<LlmsPage />} />

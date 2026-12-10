@@ -16,12 +16,13 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
+    "build": "turbo run build",
     "build:web": "npm run build -w @techystuff/herald-core -w @techystuff/herald-react && npm run build -w web",
-    "test": "npm run test --workspaces --if-present",
-    "test:coverage": "npm run test:coverage --workspaces --if-present",
-    "lint": "npm run lint --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "turbo run test",
+    "test:coverage": "turbo run test:coverage",
+    "lint": "eslint .",
+    "typecheck": "turbo run typecheck",
+    "pack:check": "node scripts/pack-check.mjs",
     "dev": "npm run dev -w web",
     "dev:playground": "npm run dev -w herald-playground",
     "playground:install": "node scripts/playground-install-packed.mjs",
@@ -54,12 +55,17 @@
     "prepare": "husky"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@changesets/cli": "^2.27.1",
+    "@eslint/js": "^9.16.0",
+    "eslint": "^9.16.0",
     "husky": "^9.0.11",
     "lint-staged": "^15.2.2",
+    "publint": "^0.2.12",
     "tsx": "^4.7.2",
     "turbo": "^2.0.4",
-    "typescript": "^5.4.5"
+    "typescript": "^5.4.5",
+    "typescript-eslint": "^8.18.0"
   },
   "lint-staged": {
     "docs/AGENT_RULES/*.md": [
@@ -74,7 +80,7 @@
     "npm": ">=10.0.0"
   },
   "dependencies": {
-    "@techystuff/herald-core": "^0.0.8",
-    "@techystuff/herald-react": "^0.0.8"
+    "@techystuff/herald-core": "^0.1.0",
+    "@techystuff/herald-react": "^0.1.0"
   }
 }

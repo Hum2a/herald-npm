@@ -1,12 +1,66 @@
 {
   "name": "@techystuff/herald-svelte",
-  "version": "0.0.1",
-  "description": "Svelte bindings for Herald",
+  "version": "0.1.0",
+  "description": "Svelte 5 bindings for Herald update boards",
+  "license": "MIT",
+  "author": "Hum2a",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hum2a/herald-npm.git",
+    "directory": "packages/svelte"
+  },
+  "homepage": "https://heraldjs.dev",
+  "bugs": "https://github.com/Hum2a/herald-npm/issues",
+  "keywords": [
+    "herald",
+    "svelte",
+    "whats-new",
+    "changelog",
+    "release-notes",
+    "updates"
+  ],
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "svelte": "./dist/index.js",
   "main": "./dist/index.js",
-  "module": "./dist/index.mjs",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "scripts": { "build": "tsup", "test": "vitest run", "typecheck": "tsc --noEmit" },
-  "peerDependencies": { "svelte": ">=4.0.0" },
-  "dependencies": { "@techystuff/herald-core": "*" },
-  "devDependencies": { "tsup": "^8.1.0", "typescript": "^5.4.5", "vitest": "^1.6.0" }
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "svelte-package -i src -o dist",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json --threshold error"
+  },
+  "peerDependencies": {
+    "svelte": ">=5.0.0"
+  },
+  "dependencies": {
+    "@techystuff/herald-core": "^0.1.0"
+  },
+  "devDependencies": {
+    "@sveltejs/package": "^2.3.7",
+    "@sveltejs/vite-plugin-svelte": "^4.0.4",
+    "@testing-library/svelte": "^5.2.6",
+    "@vitest/coverage-v8": "^1.6.0",
+    "jsdom": "^24.0.0",
+    "svelte": "^5.16.0",
+    "svelte-check": "^4.1.1",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  }
 }

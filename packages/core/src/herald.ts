@@ -56,5 +56,29 @@ export function herald(config: HeraldConfig): HeraldInstance {
     return seen.get(id)
   }
 
-  return { getEntries, getUnread, getUnreadCount, markSeen, markAllSeen, isSeen }
+  let disposed = false
+  let timer: ReturnType<typeof setInterval> | undefined
+  const poll = config.source.poll
+  if (poll && Number.isFinite(poll.intervalMs) && poll.intervalMs > 0) {
+    const intervalMs = poll.intervalMs
+    const onUpdate = poll.onUpdate
+    timer = setInterval(() => {
+      void getEntries()
+        .then(entries => {
+          if (!disposed) onUpdate(entries)
+        })
+        .catch(() => {
+          // The next getEntries() / getUnread() call surfaces the same failure.
+        })
+    }, intervalMs)
+    if (typeof timer === 'object' && 'unref' in timer) timer.unref()
+  }
+
+  function dispose(): void {
+    disposed = true
+    if (timer) clearInterval(timer)
+    timer = undefined
+  }
+
+  return { getEntries, getUnread, getUnreadCount, markSeen, markAllSeen, isSeen, dispose }
 }

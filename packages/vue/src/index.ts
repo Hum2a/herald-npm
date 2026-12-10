@@ -1,3 +1,15 @@
-// @techystuff/herald-vue — Vue 3 composables and components
-// TODO: implement useHerald composable, HeraldProvider, HeraldWidget
-export type { HeraldEntry, HeraldAdapter, SeenAdapter } from '@techystuff/herald-core'
+export { useHerald } from './useHerald.js'
+export { HeraldProvider } from './HeraldProvider.js'
+export { HeraldWidget } from './HeraldWidget.js'
+export { HeraldRoot, useHeraldUi } from './HeraldRoot.js'
+export { HeraldTrigger } from './HeraldTrigger.js'
+export { HeraldPanel } from './HeraldPanel.js'
+export { HeraldItem } from './HeraldItem.js'
+export type {
+  UseHeraldReturn,
+  HeraldProviderProps,
+  HeraldWidgetProps,
+  HeraldWidgetVariant,
+  HeraldRootProps,
+  HeraldItemProps,
+} from './types.js'

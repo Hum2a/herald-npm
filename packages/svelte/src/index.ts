@@ -1,3 +1,11 @@
-// @techystuff/herald-svelte — Svelte stores and components
-// TODO: implement heraldStore, HeraldWidget
-export type { HeraldEntry, HeraldAdapter, SeenAdapter } from '@techystuff/herald-core'
+export { default as HeraldProvider } from './HeraldProvider.svelte'
+export { default as HeraldWidget } from './HeraldWidget.svelte'
+export { default as HeraldRoot } from './HeraldRoot.svelte'
+export { default as HeraldTrigger } from './HeraldTrigger.svelte'
+export { default as HeraldPanel } from './HeraldPanel.svelte'
+export { default as HeraldItem } from './HeraldItem.svelte'
+export { useHerald } from './useHerald.js'
+export { useHeraldUi } from './ui.js'
+export { heraldStore } from './heraldStore.js'
+export type { HeraldStore, UseHeraldReturn, HeraldWidgetVariant } from './types.js'
+export type { HeraldUi } from './ui.js'

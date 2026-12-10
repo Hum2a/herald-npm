@@ -14,6 +14,8 @@ export const DOC_SECTIONS: NavSection[] = [
     items: [
       { label: 'Getting started', path: '/docs/getting-started' },
       { label: 'Components', path: '/docs/components' },
+      { label: 'Vue', path: '/docs/vue' },
+      { label: 'Svelte', path: '/docs/svelte' },
       { label: 'Styling', path: '/docs/styling' },
       { label: 'API reference', path: '/docs/api-reference' },
       { label: 'LLMs summary', path: '/docs/llms' },

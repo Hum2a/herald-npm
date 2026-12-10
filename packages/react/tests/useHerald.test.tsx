@@ -48,6 +48,28 @@ describe('useHerald()', () => {
     await waitFor(() => expect(result.current.unreadCount).toBe(0))
   })
 
+  it('refetches entries', async () => {
+    const { result } = renderHook(() => useHerald(), { wrapper: createWrapper() })
+    await waitFor(() => expect(result.current.isLoading).toBe(false))
+    act(() => { result.current.refetch() })
+    await waitFor(() => expect(result.current.entries).toHaveLength(2))
+  })
+
+  it('records a thrown non-Error from the adapter', async () => {
+    function Wrapper({ children }: { children: ReactNode }) {
+      return (
+        <HeraldProvider config={{
+          source: { name: 'bad', async fetch() { throw 'nope' } },
+          seen: memorySeen(),
+        }}>
+          {children}
+        </HeraldProvider>
+      )
+    }
+    const { result } = renderHook(() => useHerald(), { wrapper: Wrapper })
+    await waitFor(() => expect(result.current.error?.message).toBe('Unknown error'))
+  })
+
   it('throws when used outside HeraldProvider', () => {
     expect(() => renderHook(() => useHerald())).toThrow(
       'useHerald() must be used inside <HeraldProvider>',

@@ -1,15 +1,21 @@
 # npm publish setup
 
-Guide for publishing `@techystuff/herald-core` and `@techystuff/herald-react` to the public npm registry.
+Guide for publishing Herald to the public npm registry. Version **0.1.0** is already set in every publishable `package.json`. Do not run `changeset version` or `npm run release:minor` before this publish — either command would bump past 0.1.0.
 
 ## Packages
 
-| Package | Description |
+| Package | Role |
 |---|---|
-| [`@techystuff/herald-core`](https://www.npmjs.com/package/@techystuff/herald-core) | Framework-agnostic core |
-| [`@techystuff/herald-react`](https://www.npmjs.com/package/@techystuff/herald-react) | React hooks and components |
+| `@techystuff/herald-core` | Framework-agnostic core. Publish first |
+| `@techystuff/herald-adapter-json` | Re-export of `jsonAdapter` |
+| `@techystuff/herald-adapter-github` | Re-export of `githubReleases` |
+| `@techystuff/herald-adapter-rss` | Re-export of `rssAdapter` |
+| `@techystuff/herald-adapter-atom` | Re-export of `atomAdapter` |
+| `@techystuff/herald-react` | React hooks and components |
+| `@techystuff/herald-vue` | Vue 3 composables and components |
+| `@techystuff/herald-svelte` | Svelte 5 stores and components (ESM only) |
 
-`@techystuff/herald-vue` and `@techystuff/herald-svelte` are stubs and excluded from publishing until implemented.
+`npm run publish:packages` publishes that list in order. Adapters and framework packages depend on core, so core has to be on the registry before the rest.
 
 ## One-time setup
 
@@ -87,7 +93,7 @@ Optional: `ANTHROPIC_API_KEY` for AI-drafted release entry messages in CI.
 npm run publish:packages:dry
 ```
 
-Runs tests, builds both packages, then `npm publish --dry-run` for each. Nothing is uploaded.
+Runs tests, builds every publishable package, then `npm publish --dry-run` for each. Nothing is uploaded.
 
 ### Publish
 
@@ -97,11 +103,13 @@ npm run publish:packages
 
 This will:
 
-1. Verify `@techystuff/herald-core` and `@techystuff/herald-react` share the same version
-2. Confirm you are logged in to npm
-3. Run tests for core + react
-4. Build both packages
-5. Publish **core first**, then **react**
+1. Verify every package in `scripts/publishable-packages.json` is the same version
+2. Confirm you are logged in to npm. If the account has 2FA, `npm publish` prompts for an OTP. In a non-interactive shell, set `NPM_OTP` or pass `--otp=123456`
+3. Test each package, core first
+4. Build each package, core first
+5. Publish **core**, then the four adapter packages, then **react**, **vue**, and **svelte**
+
+Trusted publishing (provenance) is the GitHub Actions **Release** workflow, which is `workflow_dispatch` only. It sets `NPM_CONFIG_PROVENANCE=true`. Merging to `master` does not publish and does not deploy docs from that workflow. The docs workflow is separate and still deploys `apps/web` on pushes to `master`.
 
 ### Skip tests (faster)
 
@@ -134,7 +142,9 @@ Core and react are **linked** in `.changeset/config.json` — they always bump t
 ```bash
 npm view @techystuff/herald-core version
 npm view @techystuff/herald-react version
-npm view @techystuff/herald-react dependencies
+npm view @techystuff/herald-vue version
+npm view @techystuff/herald-svelte version
+npm view @techystuff/herald-adapter-github version
 ```
 
 Install in a fresh project:

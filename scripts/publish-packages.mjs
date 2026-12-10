@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Build, verify, and publish @techystuff/herald-core and @techystuff/herald-react to npm.
+ * Build, verify, and publish Herald packages to npm.
+ * Order is core, then adapter packages, then React, Vue, and Svelte.
  *
  * Usage:
  *   node scripts/publish-packages.mjs              # publish
@@ -19,10 +20,7 @@ const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const ORG = 'techystuff'
 const GITHUB_REPO = 'Hum2a/herald-npm'
 
-const PACKAGES = [
-  { name: '@techystuff/herald-core', dir: 'packages/core' },
-  { name: '@techystuff/herald-react', dir: 'packages/react' },
-]
+const PACKAGES = JSON.parse(readFileSync(join(REPO_ROOT, 'scripts/publishable-packages.json'), 'utf8'))
 
 const dryRun = process.argv.includes('--dry-run')
 const allowPrerelease = process.argv.includes('--allow-prerelease')
@@ -194,11 +192,11 @@ if (otp && !dryRun) console.log('Using npm 2FA OTP from --otp / NPM_OTP\n')
 
 if (!skipTests) {
   console.log('Running tests...')
-  run('npm run test -w @techystuff/herald-core -w @techystuff/herald-react')
+  for (const pkg of PACKAGES) run(`npm run test -w ${pkg.name}`)
 }
 
 console.log('Building packages...')
-run('npm run build -w @techystuff/herald-core -w @techystuff/herald-react')
+for (const pkg of PACKAGES) run(`npm run build -w ${pkg.name}`)
 assertDistBuilt()
 
 for (const pkg of PACKAGES) {
@@ -207,6 +205,7 @@ for (const pkg of PACKAGES) {
 
 console.log(dryRun
   ? '\n✅ Dry run complete — no packages were published'
-  : `\n✅ Published @techystuff/herald-core@${version} and @techystuff/herald-react@${version}`)
-console.log(`   https://www.npmjs.com/package/@techystuff/herald-core`)
-console.log(`   https://www.npmjs.com/package/@techystuff/herald-react`)
+  : `\n✅ Published ${PACKAGES.length} Herald packages at ${version}`)
+for (const pkg of PACKAGES) {
+  console.log(`   https://www.npmjs.com/package/${pkg.name}`)
+}

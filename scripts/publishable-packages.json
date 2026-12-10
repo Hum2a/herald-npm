@@ -1,0 +1,10 @@
+[
+  { "name": "@techystuff/herald-core", "dir": "packages/core" },
+  { "name": "@techystuff/herald-adapter-json", "dir": "packages/adapters/json" },
+  { "name": "@techystuff/herald-adapter-github", "dir": "packages/adapters/github-releases" },
+  { "name": "@techystuff/herald-adapter-rss", "dir": "packages/adapters/rss" },
+  { "name": "@techystuff/herald-adapter-atom", "dir": "packages/adapters/atom" },
+  { "name": "@techystuff/herald-react", "dir": "packages/react" },
+  { "name": "@techystuff/herald-vue", "dir": "packages/vue" },
+  { "name": "@techystuff/herald-svelte", "dir": "packages/svelte" }
+]

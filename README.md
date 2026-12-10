@@ -55,10 +55,14 @@ export function App() {
 
 | Package | npm | Description |
 |---|---|---|
-| [`@techystuff/herald-core`](https://www.npmjs.com/package/@techystuff/herald-core) | [packages/core](./packages/core) | Zero-dependency core logic |
+| [`@techystuff/herald-core`](https://www.npmjs.com/package/@techystuff/herald-core) | [packages/core](./packages/core) | Zero-dependency core, adapters, and seen presets |
 | [`@techystuff/herald-react`](https://www.npmjs.com/package/@techystuff/herald-react) | [packages/react](./packages/react) | React hooks and components |
-| `@techystuff/herald-vue` | [packages/vue](./packages/vue) | Coming soon |
-| `@techystuff/herald-svelte` | [packages/svelte](./packages/svelte) | Coming soon |
+| [`@techystuff/herald-vue`](https://www.npmjs.com/package/@techystuff/herald-vue) | [packages/vue](./packages/vue) | Vue 3 composables and components |
+| [`@techystuff/herald-svelte`](https://www.npmjs.com/package/@techystuff/herald-svelte) | [packages/svelte](./packages/svelte) | Svelte 5 stores and components |
+| [`@techystuff/herald-adapter-json`](https://www.npmjs.com/package/@techystuff/herald-adapter-json) | [packages/adapters/json](./packages/adapters/json) | `jsonAdapter` (also on core) |
+| [`@techystuff/herald-adapter-github`](https://www.npmjs.com/package/@techystuff/herald-adapter-github) | [packages/adapters/github-releases](./packages/adapters/github-releases) | `githubReleases` (also on core) |
+| [`@techystuff/herald-adapter-rss`](https://www.npmjs.com/package/@techystuff/herald-adapter-rss) | [packages/adapters/rss](./packages/adapters/rss) | `rssAdapter` (also on core) |
+| [`@techystuff/herald-adapter-atom`](https://www.npmjs.com/package/@techystuff/herald-adapter-atom) | [packages/adapters/atom](./packages/adapters/atom) | `atomAdapter` (also on core) |
 
 Published under the [`@techystuff`](https://www.npmjs.com/org/techystuff) npm org. Each package links back to this repo on its npm page via `repository` metadata in `package.json`.
 
@@ -101,7 +105,7 @@ npm run deploy:only   # deploy without rebuilding
 npm run dev:playground          # consumer test app (http://localhost:5190)
 npm run playground:install        # install packed tarballs into playground
 npm run publish:packages:dry  # verify npm publish
-npm run publish:packages      # publish @techystuff/herald-core + @techystuff/herald-react
+npm run publish:packages      # publish core, adapters, react, vue, svelte (you run this; CI does not)
 ```
 
 ## License

@@ -23,6 +23,7 @@ export function HeraldItem({ entry, unread = false, onSelect }: HeraldItemProps)
         onSelect?.(entry.id)
       }}
     >
+      {entry.image && <img data-herald-image src={entry.image} alt="" />}
       {entry.version && <span data-herald-version>{entry.version}</span>}
       <h3 data-herald-title>{entry.title}</h3>
       <p data-herald-date>{entry.date.toLocaleDateString()}</p>

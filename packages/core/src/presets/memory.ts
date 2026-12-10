@@ -1,5 +1,13 @@
 import type { SeenAdapter } from '../types.js'
 
+/**
+ * In-memory seen state. Resets when the page or process reloads. Use this in tests.
+ *
+ * @example
+ * ```ts
+ * herald({ source, seen: memorySeen() })
+ * ```
+ */
 export function memorySeen(): SeenAdapter {
   const store = new Set<string>()
   return {
