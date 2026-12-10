@@ -40,7 +40,11 @@ Project config lives in `apps/web/wrangler.jsonc` (Pages project name) and `apps
 
 Workflow: `.github/workflows/docs.yml`
 
-Runs on pushes to `master` when docs-related paths change. It builds core + react, builds the site, then uploads to Cloudflare Pages with `branch: master` (production).
+Runs on pushes to `master` when docs-related paths change. It does not run on pull requests, so there are no preview deployments. It builds core + react, builds the site, then uploads `apps/web/dist` with `cloudflare/wrangler-action@v3`:
+
+```bash
+pages deploy apps/web/dist --project-name=herald-docs --branch=master
+```
 
 ### GitHub secrets
 
@@ -51,7 +55,7 @@ Add these in **Settings → Secrets and variables → Actions**:
 | `CF_ACCOUNT_ID` | `e6d408ebc85e159e6e22ee963641d342` |
 | `CF_API_TOKEN` | Cloudflare API token with **Account → Cloudflare Pages → Edit** |
 
-Create the token at [Cloudflare API Tokens](https://dash.cloudflare.com/profile/api-tokens) → **Create Token** → use the **Edit Cloudflare Workers** template or a custom token with Pages Edit on this account.
+Create the token at [Cloudflare API Tokens](https://dash.cloudflare.com/profile/api-tokens) → **Create Custom Token**. Grant **Account → Cloudflare Pages → Edit** on account `e6d408ebc85e159e6e22ee963641d342`. The **Edit Cloudflare Workers** template does not include Pages edit.
 
 ## Custom domain (`heraldjs.dev`)
 
