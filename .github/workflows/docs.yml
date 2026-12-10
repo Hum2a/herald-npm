@@ -23,11 +23,9 @@ jobs:
       - run: npm ci
       - run: npm run build -w @techystuff/herald-core -w @techystuff/herald-react
       - run: npm run build --workspace=apps/web
-      - uses: cloudflare/pages-action@v1
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CF_API_TOKEN }}
           accountId: ${{ secrets.CF_ACCOUNT_ID }}
-          projectName: herald-docs
-          directory: apps/web/dist
-          branch: master
-
+          command: pages deploy apps/web/dist --project-name=herald-docs --branch=master
