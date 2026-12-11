@@ -1,6 +1,6 @@
 # npm publish setup
 
-Guide for publishing Herald to the public npm registry. Version **0.1.0** is already set in every publishable `package.json`. Do not run `changeset version` or `npm run release:minor` before this publish — either command would bump past 0.1.0.
+Guide for publishing Herald to the public npm registry from your machine. Version **0.1.0** is already set in every publishable `package.json`. The GitHub Actions Release workflow always bumps before it publishes; use it for the next version, and use `npm run publish:packages` when you want to publish the versions already committed. Do not run `changeset version` or `npm run release:minor` when you mean to publish the committed version — either command bumps past it.
 
 ## Packages
 
@@ -53,18 +53,20 @@ npm view @techystuff/herald-core repository
 npm view @techystuff/herald-react repository
 ```
 
-### Trusted publishing (optional)
+### Trusted publishing
 
-For a verified **Provenance** badge linking CI to npm:
+The Release workflow publishes with provenance. Configure a trusted publisher on **each** package the workflow can publish (core, react, and the json, rss, and github adapters). On npmjs.com open the package, then **Settings → Trusted publisher → GitHub Actions**:
 
-1. On [npmjs.com](https://www.npmjs.com) → **@techystuff** org → **Trusted Publishers**
-2. Add **GitHub Actions** publisher:
-   - Repository: `Hum2a/herald-npm`
-   - Workflow: `release.yml`
-   - Environment: (leave empty for default)
-3. CI sets `NPM_CONFIG_PROVENANCE=true` (already configured in `.github/workflows/release.yml`)
+| Field | Value |
+|---|---|
+| Organization or user | `Hum2a` |
+| Repository | `herald-npm` |
+| Workflow filename | `release.yml` |
+| Environment | leave empty |
 
-Local publishes from your machine will not show provenance — only CI publishes do. Provenance is enabled via `NPM_CONFIG_PROVENANCE=true` in `.github/workflows/release.yml`, not in `package.json` (local `npm publish` fails if `publishConfig.provenance` is set).
+The filename is `release.yml` only. Allow direct `npm publish`. Provenance is set in the workflow (`npm publish --provenance` and `NPM_CONFIG_PROVENANCE=true`), not in `package.json` (local `npm publish` fails if `publishConfig.provenance` is set). Local publishes from your machine do not show provenance.
+
+If the repository secret `NPM_TOKEN` is set, the workflow uses it as `NODE_AUTH_TOKEN` instead of OIDC.
 
 ### 2. Log in locally
 
@@ -75,15 +77,11 @@ npm whoami
 
 Use a user account that has **publish** access to the `@techystuff` org.
 
-### 3. GitHub Actions secret (CI publish)
+### 3. GitHub Actions
 
-For automated publishes via `.github/workflows/release.yml`:
+Trusted publishing above is the auth path for `.github/workflows/release.yml`. An `NPM_TOKEN` automation token is optional. Add it at GitHub → **Settings → Secrets → Actions** only when you want the workflow to fall back to `NODE_AUTH_TOKEN`.
 
-1. Go to [npm Access Tokens](https://www.npmjs.com/settings/~your-user/tokens)
-2. Create an **Automation** token (or Granular token with publish on `@techystuff/*`)
-3. Add it to GitHub → **Settings → Secrets → Actions** as `NPM_TOKEN`
-
-Optional: `ANTHROPIC_API_KEY` for AI-drafted release entry messages in CI.
+Optional: `ANTHROPIC_API_KEY` for AI-drafted release entry messages in the local tag manager. The Release workflow does not use it.
 
 ## Publish from your terminal
 
@@ -109,7 +107,7 @@ This will:
 4. Build each package, core first
 5. Publish **core**, then the four adapter packages, then **react**, **vue**, and **svelte**
 
-Trusted publishing (provenance) is the GitHub Actions **Release** workflow, which is `workflow_dispatch` only. It sets `NPM_CONFIG_PROVENANCE=true`. Merging to `master` does not publish and does not deploy docs from that workflow. The docs workflow is separate and still deploys `apps/web` on pushes to `master`.
+Trusted publishing (provenance) is the GitHub Actions **Release** workflow, which is `workflow_dispatch` only. It bumps the selected packages, publishes with `--provenance --access public`, and pushes the result to `master`. Merging to `master` does not publish. The docs workflow is separate and still deploys `apps/web` on pushes to `master`.
 
 ### Skip tests (faster)
 
@@ -126,16 +124,9 @@ npm run release:package       # patch bump, tag, push, publish
 
 See [RELEASE.md](./RELEASE.md) for full tagging options.
 
-## Changesets (CI alternative)
+## Changesets
 
-For PR-based releases:
-
-```bash
-npm run release              # add a changeset in .changeset/
-# merge PR → release.yml publishes via changesets/action
-```
-
-Core and react are **linked** in `.changeset/config.json` — they always bump together.
+Changesets does not drive `.github/workflows/release.yml`. Every publishable package is in one linked group in `.changeset/config.json`, so `changeset version` bumps them together. Use the Release workflow to bump one package, or the tag manager to bump the whole set.
 
 ## Verify after publish
 
@@ -178,8 +169,8 @@ See [PLAYGROUND.md](./PLAYGROUND.md).
 
 Only the `dist/` folder is included (`files: ["dist"]` in each package.json).
 
-- `@techystuff/herald-react` depends on `@techystuff/herald-core` via `^version` (updated by `sync-version-pins.mjs` on release)
+- `@techystuff/herald-react` depends on `@techystuff/herald-core` via a caret range. The Release workflow updates that range when a bump falls outside it. The local tag manager still updates pins through `sync-version-pins.mjs`.
 
-## Provenance (optional)
+## Provenance
 
-To enable [npm provenance](https://docs.npmjs.com/generating-provenance-statements) from GitHub Actions, add `--provenance` to the publish step in CI after configuring OIDC trust between npm and GitHub.
+The Release workflow runs `npm publish --provenance --access public` after each package has a trusted publisher for `release.yml`. Do not set `publishConfig.provenance` in package.json; local `npm publish` cannot generate provenance.

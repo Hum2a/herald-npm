@@ -100,15 +100,13 @@ npm run publish:packages:dry   # verify first
 npm run publish:packages       # test, build, publish
 ```
 
-### CI publish (Changesets)
+### CI publish
 
-Workflow: `.github/workflows/release.yml` — runs on push to `master` when changesets exist.
+Workflow: `.github/workflows/release.yml` — `workflow_dispatch` only. It does not run on push to `master`. See the [Releasing](../README.md#releasing) section in the README.
 
 | Secret | Purpose |
 |---|---|
-| `NPM_TOKEN` | Automation token with publish access to `@techystuff/*` |
-
-Optional: `ANTHROPIC_API_KEY` for AI-drafted release entry messages.
+| `NPM_TOKEN` | Optional. When set, the workflow passes it as `NODE_AUTH_TOKEN`. Otherwise publish uses npm trusted publishing. |
 
 ### First publish checklist
 
@@ -117,7 +115,7 @@ Optional: `ANTHROPIC_API_KEY` for AI-drafted release entry messages.
 3. `npm run playground:install && npm run dev:playground` (verify consumer install)
 4. `npm run publish:packages:dry`
 5. `npm run publish:packages`
-6. Add `NPM_TOKEN` to GitHub Actions for automated releases
+6. Add a trusted publisher on each package (README → Releasing). `NPM_TOKEN` is optional.
 
 ## Verification checklist
 

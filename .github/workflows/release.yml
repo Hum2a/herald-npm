@@ -1,34 +1,128 @@
 name: Release
-# Manual only. Merging to master does not publish. Humza runs this workflow,
-# or `npm run publish:packages` from a machine that can answer the npm OTP prompt.
+
+# Manual npm release. Merging to master does not publish.
+#
+# This workflow replaces the previous Release workflow, which published every
+# package in scripts/publishable-packages.json at the version already committed
+# and did not bump, tag, or open GitHub Releases.
+#
+# Changesets is not used. .changeset/config.json links every publishable
+# package, so `changeset version` cannot bump a single package.
+#
+# The version commit and per-package tags are pushed to master, the default
+# branch. `all` releases the five packages below, core first. Vue, Svelte, and
+# the Atom adapter stay on the local `npm run publish:packages` script.
+
 on:
   workflow_dispatch:
     inputs:
+      package:
+        description: Package to release. all releases the five packages, core first.
+        type: choice
+        default: all
+        options:
+          - all
+          - "@techystuff/herald-core"
+          - "@techystuff/herald-react"
+          - "@techystuff/herald-adapter-json"
+          - "@techystuff/herald-adapter-rss"
+          - "@techystuff/herald-adapter-github"
+      bump:
+        description: Semver bump applied to the selected package(s)
+        type: choice
+        default: patch
+        options:
+          - patch
+          - minor
+          - major
       dry_run:
-        description: Dry run (npm publish --dry-run)
+        description: Bump, check npm, build, test, and lint, but do not publish or push
         type: boolean
         default: false
 
 permissions:
-  contents: read
   id-token: write
+  contents: write
 
-concurrency: ${{ github.workflow }}-${{ github.ref }}
+concurrency:
+  group: herald-npm-release
+  cancel-in-progress: false
 
 jobs:
   release:
     name: Publish packages
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Require master
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/master" ]; then
+            echo "Run this workflow from master. The version commit is pushed to master, the default branch."
+            exit 1
+          fi
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
           registry-url: https://registry.npmjs.org
-      - run: npm ci
+          cache: npm
+
+      - name: Use npm 11.7.0
+        run: npm install -g npm@11.7.0
+
+      - name: Install
+        run: npm ci
+
+      - name: Test release script
+        run: node --test scripts/ci-release.test.mjs
+
+      - name: Bump versions and reject versions already on npm
+        env:
+          RELEASE_PACKAGE: ${{ inputs.package }}
+          RELEASE_BUMP: ${{ inputs.bump }}
+          RELEASE_PLAN: ${{ runner.temp }}/release-plan.json
+        run: node scripts/ci-release.mjs prepare
+
+      - name: Build
+        run: npm run build
+
+      - name: Test
+        run: npm test
+
+      - name: Lint
+        run: npm run lint
+
       - name: Publish
-        run: node scripts/publish-packages.mjs ${{ inputs.dry_run && '--dry-run' || '' }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: true
+          RELEASE_DRY_RUN: ${{ inputs.dry_run }}
+          RELEASE_PLAN: ${{ runner.temp }}/release-plan.json
+        run: node scripts/ci-release.mjs publish
+
+      - name: Commit and tag
+        if: inputs.dry_run == false
+        env:
+          RELEASE_PLAN: ${{ runner.temp }}/release-plan.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/ci-release.mjs commit
+
+      - name: Push version commit and tags to master
+        if: inputs.dry_run == false
+        env:
+          RELEASE_PLAN: ${{ runner.temp }}/release-plan.json
+        run: node scripts/ci-release.mjs push
+
+      - name: Create GitHub Releases
+        if: inputs.dry_run == false
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_PLAN: ${{ runner.temp }}/release-plan.json
+        run: node scripts/ci-release.mjs releases
