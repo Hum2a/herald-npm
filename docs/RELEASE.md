@@ -2,8 +2,10 @@
 
 Herald supports two release workflows:
 
-1. **Tag manager (local / manual)** — `scripts/release-tag.ts` (recommended for terminal use)
-2. **Changesets (CI)** — GitHub Actions on merge to `master`
+1. **GitHub Actions** — `.github/workflows/release.yml`, run manually from the Actions tab. Bumps the selected package (or all five), publishes in dependency order, and pushes tags such as `herald-core@0.1.1` to `master`. See the [Releasing](../README.md#releasing) section in the README.
+2. **Tag manager (local)** — `scripts/release-tag.ts`. Bumps every package in `scripts/publishable-packages.json` to the same version.
+
+Changesets is installed, and `.changeset/config.json` links every publishable package so they version together. The Actions workflow does not use Changesets, because that linked group cannot bump a single package.
 
 ## Tag manager (terminal)
 
@@ -72,9 +74,23 @@ See [NPM-PUBLISH.md](./NPM-PUBLISH.md) for org setup, tokens, and troubleshootin
 | `--dry-run` | Preview without changes |
 | `--no-push` | Commit and tag locally only |
 
-## Changesets (CI)
+## GitHub Actions
 
-For PR-based releases with automated npm publish:
+Workflow: `.github/workflows/release.yml` (`workflow_dispatch` only).
+
+| Input | Values |
+|---|---|
+| `package` | `all`, or one of `@techystuff/herald-core`, `@techystuff/herald-react`, `@techystuff/herald-adapter-json`, `@techystuff/herald-adapter-rss`, `@techystuff/herald-adapter-github` |
+| `bump` | `patch` (default), `minor`, `major` |
+| `dry_run` | `false` (default). `true` runs the bump, the npm version check, build, test, and lint, and does not publish or push |
+
+`all` is those five packages, core first. Each package is bumped from its own `package.json` version. A run fails before publish if that version is already on npm or the tag already exists. Auth is npm trusted publishing (OIDC). If the `NPM_TOKEN` secret is set, it is passed as `NODE_AUTH_TOKEN`.
+
+Vue, Svelte, and `@techystuff/herald-adapter-atom` are not in this workflow. Publish those with `npm run publish:packages` from a machine that can log in to npm.
+
+## Changesets
+
+Changesets remains a local tool. It does not publish on merge to `master`.
 
 ```bash
 npm run release              # add a changeset
@@ -82,7 +98,7 @@ npm run release:version      # consume changesets locally
 npm run release:publish      # publish to npm
 ```
 
-The GitHub **Release** workflow is manual (`workflow_dispatch`). It runs `scripts/publish-packages.mjs` with provenance. It does not run on push. 0.1.0 is already versioned in the repo — publish that with `npm run publish:packages` instead of bumping again.
+Because the publishable packages are linked in `.changeset/config.json`, `changeset version` bumps them together. Use the Actions workflow above to bump one package.
 
 ## Version pins
 

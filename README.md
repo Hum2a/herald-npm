@@ -92,6 +92,33 @@ npm test
 
 See [CONTRIBUTING.md](./docs/CONTRIBUTING.md)
 
+## Releasing
+
+Humza publishes from GitHub Actions. Open **Actions → [Release](https://github.com/Hum2a/herald-npm/actions/workflows/release.yml) → Run workflow** on `master`. Pick the package and the bump (`patch`, `minor`, or `major`; `patch` is the default). Leave **dry run** off to publish. A dry run still bumps, checks npm, builds, tests, and lints, and then stops before publish and push.
+
+`all` releases these five packages, core first. The workflow bumps only the packages you picked, updates a Herald dependency range when the new version falls outside it, publishes with provenance, pushes the version commit and tags such as `herald-core@0.1.1` to `master`, and opens a GitHub Release for each tag.
+
+### Trusted publishing
+
+Do this once on npmjs.com for **each** package below. Open the package, then **Settings → Trusted publisher → GitHub Actions**:
+
+| Field | Value |
+|---|---|
+| Organization or user | `Hum2a` |
+| Repository | `herald-npm` |
+| Workflow filename | `release.yml` |
+| Environment | leave empty |
+
+Enter `release.yml` only, not the `.github/workflows/` path. Allow direct `npm publish` (not only staged publishing).
+
+- `@techystuff/herald-core`
+- `@techystuff/herald-react`
+- `@techystuff/herald-adapter-json`
+- `@techystuff/herald-adapter-rss`
+- `@techystuff/herald-adapter-github`
+
+If the `NPM_TOKEN` repository secret exists, the workflow passes it as `NODE_AUTH_TOKEN`. When it does not, publish uses this trusted publisher (OIDC).
+
 ## Deployment
 
 See [DEPLOYMENT.md](./docs/DEPLOYMENT.md) for Cloudflare Pages and npm publish setup.
@@ -105,7 +132,7 @@ npm run deploy:only   # deploy without rebuilding
 npm run dev:playground          # consumer test app (http://localhost:5190)
 npm run playground:install        # install packed tarballs into playground
 npm run publish:packages:dry  # verify npm publish
-npm run publish:packages      # publish core, adapters, react, vue, svelte (you run this; CI does not)
+npm run publish:packages      # publish the versions already committed (local; does not bump)
 ```
 
 ## License

@@ -312,11 +312,11 @@ Script: `scripts/release-tag.ts` — bumps every package listed in `scripts/publ
 
 0.1.0 is already written into those package.json files. Publish that version with `npm run publish:packages`. Do not run `release:minor` or `changeset version` first.
 
-### Changesets (CI)
+### GitHub Actions
 
-1. Add a changeset for public API changes: `npm run release`
-2. On merge to `master`: GitHub Actions runs `changeset publish`
-3. `generate-changelog.ts` and `draft-update-messages.ts` run in the release workflow
+`.github/workflows/release.yml` is `workflow_dispatch` only. It bumps the selected package (`all` or one of core, react, adapter-json, adapter-rss, adapter-github), publishes core first, and pushes per-package tags such as `herald-core@0.1.1` to `master`. It does not run `changeset version`. The linked Changesets group cannot bump one package.
+
+Do not dispatch the workflow to publish the version already written in `package.json`. That workflow always bumps. `npm run publish:packages` publishes the committed versions.
 
 Commits should follow conventional commits format for changelog generation.
 
@@ -339,7 +339,7 @@ Commits should follow conventional commits format for changelog generation.
 - Setup guide: [NPM-PUBLISH.md](../NPM-PUBLISH.md)
 - Local publish: `npm run publish:packages` or `npm run publish:packages:dry`
 - Tag + publish: `npm run release:package`
-- CI publish: `NPM_TOKEN` secret in GitHub Actions
+- CI publish: `.github/workflows/release.yml` (trusted publishing, optional `NPM_TOKEN`)
 
 
 ---

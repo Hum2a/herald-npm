@@ -97,24 +97,11 @@ docs(web): add indexedDB seen-state page
 
 ## Releases
 
-Two supported workflows — pick one per release:
+Humza cuts npm versions from **Actions → Release** (`.github/workflows/release.yml`). Pick a package (`all` or one of the five) and a bump. The workflow publishes that selection and pushes the version commit to `master`. See the [Releasing](../README.md#releasing) section in the README for the one-time trusted-publisher setup.
 
-### Tag manager (terminal)
+The terminal tag manager (`npm run release:patch` and `npm run publish:packages`) still bumps every publishable package together and publishes the versions already in `package.json`. Changesets stays available for local notes, but the Release workflow does not run `changeset version`: the packages are linked, so Changesets cannot bump one package on its own.
 
-```bash
-npm run release:patch    # bump, changelog, tag, push
-npm run publish:packages # publish current versions
-```
-
-See [RELEASE.md](./RELEASE.md).
-
-### Changesets (CI)
-
-1. Add a changeset: `npm run release`
-2. Merge to `master`
-3. GitHub Actions versions and publishes via `.github/workflows/release.yml`
-
-Do not bump package versions manually in PRs unless using the tag manager locally.
+Do not bump package versions manually in PRs.
 
 ## Adding an adapter
 

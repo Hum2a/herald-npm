@@ -31,9 +31,10 @@ See [PLAYGROUND.md](./PLAYGROUND.md).
 | `npm run release:patch` / `:minor` / `:major` | Bump, changelog, tag, push |
 | `npm run release:patch:dry` | Preview release without writing |
 | `npm run release:package` | Patch bump + tag + publish to npm |
-| `npm run publish:packages` | Test, build, publish core then react |
+| `npm run publish:packages` | Test, build, and publish the versions already committed |
 | `npm run publish:packages:dry` | Dry-run publish |
-| `npm run release` | Add a Changeset (CI workflow) |
+| `npm run release` | Add a Changeset (local; the Release workflow does not consume it) |
+| `node scripts/ci-release.mjs` | Bump and publish helper for `.github/workflows/release.yml` |
 
 See [RELEASE.md](./RELEASE.md) and [NPM-PUBLISH.md](./NPM-PUBLISH.md).
 
