@@ -6,12 +6,13 @@ name: Release
 # package in scripts/publishable-packages.json at the version already committed
 # and did not bump, tag, or open GitHub Releases.
 #
-# Changesets is not used. .changeset/config.json links every publishable
-# package, so `changeset version` cannot bump a single package.
+# Changesets is not used. The selected versions are bumped from package.json.
+# `linked` in .changeset/config.json only aligns packages that are both in a
+# changeset; it is not what drives this workflow.
 #
 # The version commit and per-package tags are pushed to master, the default
 # branch. `all` releases the five packages below, core first. Vue, Svelte, and
-# the Atom adapter stay on the local `npm run publish:packages` script.
+# the Atom adapter are published individually with `npm publish --workspace`.
 
 on:
   workflow_dispatch:
@@ -41,23 +42,22 @@ on:
         default: false
 
 permissions:
-  id-token: write
-  contents: write
+  contents: read
 
 concurrency:
   group: herald-npm-release
   cancel-in-progress: false
 
 jobs:
-  release:
-    name: Publish packages
+  verify:
+    name: Build and test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          persist-credentials: true
+          persist-credentials: false
 
       - name: Require master
         run: |
@@ -69,9 +69,12 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           registry-url: https://registry.npmjs.org
           cache: npm
+
+      - name: Require Node 22.14 or newer
+        run: node -e "const [major,minor]=process.versions.node.split('.').map(Number); if(major<22||(major===22&&minor<14)){console.error('Node >= 22.14.0 required, found '+process.versions.node); process.exit(1)}"
 
       - name: Use npm 11.7.0
         run: npm install -g npm@11.7.0
@@ -82,7 +85,7 @@ jobs:
       - name: Test release script
         run: node --test scripts/ci-release.test.mjs
 
-      - name: Bump versions and reject versions already on npm
+      - name: Bump versions
         env:
           RELEASE_PACKAGE: ${{ inputs.package }}
           RELEASE_BUMP: ${{ inputs.bump }}
@@ -98,15 +101,59 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Dry-run publish
+        if: inputs.dry_run
+        env:
+          RELEASE_DRY_RUN: true
+          RELEASE_PLAN: ${{ runner.temp }}/release-plan.json
+        run: node scripts/ci-release.mjs publish
+
+  publish:
+    name: Publish and push
+    needs: verify
+    if: inputs.dry_run == false
+    permissions:
+      id-token: write
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+
+      - name: Require Node 22.14 or newer
+        run: node -e "const [major,minor]=process.versions.node.split('.').map(Number); if(major<22||(major===22&&minor<14)){console.error('Node >= 22.14.0 required, found '+process.versions.node); process.exit(1)}"
+
+      - name: Use npm 11.7.0
+        run: npm install -g npm@11.7.0
+
+      - name: Install
+        run: npm ci --ignore-scripts
+
+      - name: Bump versions
+        env:
+          RELEASE_PACKAGE: ${{ inputs.package }}
+          RELEASE_BUMP: ${{ inputs.bump }}
+          RELEASE_PLAN: ${{ runner.temp }}/release-plan.json
+        run: node scripts/ci-release.mjs prepare
+
       - name: Publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          RELEASE_DRY_RUN: ${{ inputs.dry_run }}
+          RELEASE_DRY_RUN: false
           RELEASE_PLAN: ${{ runner.temp }}/release-plan.json
         run: node scripts/ci-release.mjs publish
 
       - name: Commit and tag
-        if: inputs.dry_run == false
         env:
           RELEASE_PLAN: ${{ runner.temp }}/release-plan.json
         run: |
@@ -115,13 +162,12 @@ jobs:
           node scripts/ci-release.mjs commit
 
       - name: Push version commit and tags to master
-        if: inputs.dry_run == false
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           RELEASE_PLAN: ${{ runner.temp }}/release-plan.json
         run: node scripts/ci-release.mjs push
 
       - name: Create GitHub Releases
-        if: inputs.dry_run == false
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_PLAN: ${{ runner.temp }}/release-plan.json

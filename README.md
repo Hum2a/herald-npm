@@ -117,7 +117,7 @@ Enter `release.yml` only, not the `.github/workflows/` path. Allow direct `npm p
 - `@techystuff/herald-adapter-rss`
 - `@techystuff/herald-adapter-github`
 
-If the `NPM_TOKEN` repository secret exists, the workflow passes it as `NODE_AUTH_TOKEN`. When it does not, publish uses this trusted publisher (OIDC).
+If the `NPM_TOKEN` repository secret exists, the workflow passes it as `NODE_AUTH_TOKEN`. When it does not, publish uses this trusted publisher (OIDC). Trusted publishing needs Node 22.14.0 or newer and npm 11.5.1 or newer. The workflow uses Node 22 and npm 11.7.0.
 
 ## Deployment
 

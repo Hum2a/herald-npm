@@ -7,8 +7,9 @@ import test from 'node:test'
 import {
   RELEASE_PACKAGES,
   applyPlan,
-  assertReleasable,
   buildPlan,
+  classifyRelease,
+  nodeSupportsTrustedPublishing,
   bumpVersion,
   rangeForPublished,
   rangeSatisfies,
@@ -68,24 +69,58 @@ test('rangeForPublished rewrites only ranges that exclude the new version', () =
   assert.equal(rangeForPublished('*', '1.0.0'), '*')
 })
 
-test('assertReleasable fails clearly when npm or git already has the target', () => {
+test('classifyRelease skips versions already on npm so a later failure can be retried', () => {
   const plan = {
     packages: [
       { name: '@techystuff/herald-core', to: '0.1.1', tag: 'herald-core@0.1.1' },
       { name: '@techystuff/herald-react', to: '0.0.7', tag: 'herald-react@0.0.7' },
     ],
   }
-  assert.throws(
-    () => assertReleasable(plan, {
-      versionOnNpm: (name, version) => name.endsWith('core') && version === '0.1.1',
-      tagExists: tag => tag === 'herald-react@0.0.7',
-    }),
-    /already published on npm[\s\S]*git tag herald-react@0.0.7 already exists/,
-  )
-  assert.doesNotThrow(() => assertReleasable(plan, {
-    versionOnNpm: () => false,
+  const result = classifyRelease(plan, {
+    versionOnNpm: (name, version) => name.endsWith('core') && version === '0.1.1',
     tagExists: () => false,
-  }))
+  })
+  assert.equal(result.packages[0].skipPublish, true)
+  assert.equal(result.packages[0].skipTag, false)
+  assert.equal(result.packages[1].skipPublish, false)
+  assert.equal(result.packages[1].skipTag, false)
+})
+
+test('classifyRelease rejects a tag whose version is not on npm', () => {
+  const plan = {
+    packages: [
+      { name: '@techystuff/herald-react', to: '0.0.7', tag: 'herald-react@0.0.7' },
+    ],
+  }
+  assert.throws(
+    () => classifyRelease(plan, {
+      versionOnNpm: () => false,
+      tagExists: () => true,
+    }),
+    /herald-react@0.0.7 already exists/,
+  )
+})
+
+test('classifyRelease stops when every selected release is already complete', () => {
+  const plan = {
+    packages: [
+      { name: '@techystuff/herald-core', to: '0.1.1', tag: 'herald-core@0.1.1' },
+    ],
+  }
+  assert.throws(
+    () => classifyRelease(plan, {
+      versionOnNpm: () => true,
+      tagExists: () => true,
+    }),
+    /already on npm and herald-core@0.1.1 already exists/,
+  )
+})
+
+test('nodeSupportsTrustedPublishing requires Node 22.14 or newer', () => {
+  assert.equal(nodeSupportsTrustedPublishing('22.13.1'), false)
+  assert.equal(nodeSupportsTrustedPublishing('22.14.0'), true)
+  assert.equal(nodeSupportsTrustedPublishing('20.19.0'), false)
+  assert.equal(nodeSupportsTrustedPublishing('24.1.0'), true)
 })
 
 function writeJson(path, data) {
@@ -212,6 +247,10 @@ test('all patch-bumps each selected package from its own version', () => {
     ['@techystuff/herald-react', '0.0.7'],
   ])
   applyPlan(root, plan)
+  for (const pkg of plan.packages) {
+    const packageJson = JSON.parse(readFileSync(join(root, pkg.dir, 'package.json'), 'utf8'))
+    assert.equal(packageJson.version, pkg.to)
+  }
   const vue = JSON.parse(readFileSync(join(root, 'packages/vue/package.json'), 'utf8'))
   assert.equal(vue.version, '0.1.0')
   assert.equal(vue.dependencies['@techystuff/herald-core'], '^0.1.0')

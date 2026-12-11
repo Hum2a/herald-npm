@@ -14,7 +14,7 @@ Script: `scripts/release-tag.ts` — bumps every package listed in `scripts/publ
 
 ### GitHub Actions
 
-`.github/workflows/release.yml` is `workflow_dispatch` only. It bumps the selected package (`all` or one of core, react, adapter-json, adapter-rss, adapter-github), publishes core first, and pushes per-package tags such as `herald-core@0.1.1` to `master`. It does not run `changeset version`. The linked Changesets group cannot bump one package.
+`.github/workflows/release.yml` is `workflow_dispatch` only. The `package` input is `all` or one of `@techystuff/herald-core`, `@techystuff/herald-react`, `@techystuff/herald-adapter-json`, `@techystuff/herald-adapter-rss`, and `@techystuff/herald-adapter-github`. `all` publishes those five in dependency order, core first. A single-package run publishes only that package. Tags look like `herald-core@0.1.1` and are pushed to `master`. The workflow bumps each `package.json` directly and does not run `changeset version`. `linked` only aligns packages that a changeset is already releasing.
 
 Do not dispatch the workflow to publish the version already written in `package.json`. That workflow always bumps. `npm run publish:packages` publishes the committed versions.
 

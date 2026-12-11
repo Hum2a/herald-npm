@@ -7,8 +7,8 @@
  * continue when that version or tag already exists, then publishes in
  * dependency order (core first).
  *
- * Changesets is not used. .changeset/config.json links every publishable
- * package, so `changeset version` cannot bump one package on its own.
+ * Changesets is not used. This script bumps the selected package.json
+ * versions directly, including a retry that skips versions already on npm.
  *
  * Usage (GitHub Actions):
  *   RELEASE_PACKAGE=all RELEASE_BUMP=patch node scripts/ci-release.mjs prepare
@@ -180,22 +180,41 @@ export function buildPlan(root, { selection, bump }) {
   return { selection, bump, packages }
 }
 
-export function assertReleasable(plan, { versionOnNpm, tagExists }) {
+/**
+ * A version already on npm is skipped so a later package failure can be
+ * retried. A tag that exists without that npm version is a hard stop.
+ * When every selected package is already published and tagged, there is
+ * nothing left to do.
+ */
+export function classifyRelease(plan, { versionOnNpm, tagExists }) {
   const problems = []
-  for (const pkg of plan.packages) {
-    if (versionOnNpm(pkg.name, pkg.to)) {
-      problems.push(`${pkg.name}@${pkg.to} is already published on npm`)
+  const packages = plan.packages.map(pkg => {
+    const onNpm = versionOnNpm(pkg.name, pkg.to)
+    const tagged = tagExists(pkg.tag)
+    if (tagged && !onNpm) {
+      problems.push(`git tag ${pkg.tag} already exists, and ${pkg.name}@${pkg.to} is not on npm`)
     }
-    if (tagExists(pkg.tag)) {
-      problems.push(`git tag ${pkg.tag} already exists`)
-    }
+    return { ...pkg, skipPublish: onNpm, skipTag: tagged }
+  })
+  if (problems.length > 0) {
+    throw new Error(
+      'Refusing to release. A git tag is already used by a version that is not on npm:\n'
+      + problems.map(line => `- ${line}`).join('\n'),
+    )
   }
-  if (problems.length === 0) return
-  throw new Error(
-    'Refusing to release. The target version is already taken:\n'
-    + problems.map(line => `- ${line}`).join('\n')
-    + '\nNothing was published. Choose another bump, or remove the existing npm version and tag before retrying.',
-  )
+  if (packages.every(pkg => pkg.skipPublish && pkg.skipTag)) {
+    const lines = packages.map(pkg => `- ${pkg.name}@${pkg.to} is already on npm and ${pkg.tag} already exists`)
+    throw new Error(
+      'Refusing to release. Every selected package is already published and tagged:\n'
+      + lines.join('\n'),
+    )
+  }
+  return { ...plan, packages }
+}
+
+export function nodeSupportsTrustedPublishing(version) {
+  const [major = 0, minor = 0] = String(version).split('.').map(Number)
+  return major > 22 || (major === 22 && minor >= 14)
 }
 
 function listDir(dir) {
@@ -383,9 +402,8 @@ function prepare(root = REPO_ROOT) {
   const selection = process.env.RELEASE_PACKAGE || argValue('--package')
   const bump = process.env.RELEASE_BUMP || argValue('--bump') || 'patch'
   if (!selection) throw new Error('Set RELEASE_PACKAGE or pass --package.')
-  const plan = buildPlan(root, { selection, bump })
   const skipRegistry = process.argv.includes('--skip-registry')
-  assertReleasable(plan, {
+  const plan = classifyRelease(buildPlan(root, { selection, bump }), {
     versionOnNpm: skipRegistry ? () => false : versionOnNpm,
     tagExists: tag => gitTagExists(tag, root),
   })
@@ -395,7 +413,8 @@ function prepare(root = REPO_ROOT) {
   writeSummary(written)
   console.log(`Release plan written to ${path}`)
   for (const pkg of written.packages) {
-    console.log(`  ${pkg.name} ${pkg.from} -> ${pkg.to} (${pkg.tag})`)
+    const note = pkg.skipPublish ? ' (already on npm, publish will be skipped)' : ''
+    console.log(`  ${pkg.name} ${pkg.from} -> ${pkg.to} (${pkg.tag})${note}`)
   }
   if (files.length === 0) console.log('No files changed.')
   else console.log(`Updated ${files.join(', ')}`)
@@ -418,6 +437,10 @@ function configureNpmAuth() {
     return
   }
   delete process.env.NODE_AUTH_TOKEN
+  if (process.env.GITHUB_ACTIONS !== 'true') {
+    console.log('npm auth: no NODE_AUTH_TOKEN. ~/.npmrc was left unchanged.')
+    return
+  }
   const npmrc = join(homedir(), '.npmrc')
   if (existsSync(npmrc)) {
     const next = readFileSync(npmrc, 'utf8')
@@ -434,10 +457,19 @@ function publish() {
   const dryRun = isDryRun()
   assertNpmVersion()
   configureNpmAuth()
+  if (!dryRun && !process.env.NODE_AUTH_TOKEN && !nodeSupportsTrustedPublishing(process.versions.node)) {
+    throw new Error(
+      `Trusted publishing requires Node >= 22.14.0. Found ${process.versions.node}.`,
+    )
+  }
   console.log(dryRun
     ? 'dry_run: npm publish --dry-run (nothing is uploaded, nothing is pushed)'
     : 'Publishing to npm with provenance')
   for (const pkg of plan.packages) {
+    if (pkg.skipPublish) {
+      console.log(`Skipping ${pkg.name}@${pkg.to}: this version is already on npm`)
+      continue
+    }
     const args = ['publish', '--access', 'public']
     if (dryRun) args.push('--dry-run')
     else args.push('--provenance')
@@ -479,6 +511,10 @@ function commit() {
   const body = plan.packages.map(pkg => `${pkg.name} ${pkg.from} -> ${pkg.to}`).join('\n')
   execFileSync('git', ['commit', '-m', subject, '-m', body], { cwd: REPO_ROOT, stdio: 'inherit' })
   for (const pkg of plan.packages) {
+    if (pkg.skipTag) {
+      console.log(`Keeping existing tag ${pkg.tag}`)
+      continue
+    }
     execFileSync('git', ['tag', '-a', pkg.tag, '-m', pkg.tag], { cwd: REPO_ROOT, stdio: 'inherit' })
   }
 }
@@ -486,9 +522,19 @@ function commit() {
 function push() {
   assertPushAllowed()
   const plan = readPlan()
-  execFileSync('git', ['push', 'origin', 'HEAD:master'], { cwd: REPO_ROOT, stdio: 'inherit' })
-  const tagRefs = plan.packages.map(pkg => `refs/tags/${pkg.tag}`)
-  execFileSync('git', ['push', 'origin', ...tagRefs], { cwd: REPO_ROOT, stdio: 'inherit' })
+  const token = process.env.GITHUB_TOKEN
+  const repo = process.env.GITHUB_REPOSITORY
+  if (!token) throw new Error('GITHUB_TOKEN is required to push. It is not written into git config.')
+  if (!repo || !/^[\w.-]+\/[\w.-]+$/.test(repo)) {
+    throw new Error('GITHUB_REPOSITORY must be owner/name.')
+  }
+  const remote = `https://github.com/${repo}.git`
+  const args = ['-c', `http.extraheader=AUTHORIZATION: bearer ${token}`]
+  execFileSync('git', [...args, 'push', remote, 'HEAD:master'], { cwd: REPO_ROOT, stdio: 'inherit' })
+  const tagRefs = plan.packages.filter(pkg => !pkg.skipTag).map(pkg => `refs/tags/${pkg.tag}`)
+  if (tagRefs.length > 0) {
+    execFileSync('git', [...args, 'push', remote, ...tagRefs], { cwd: REPO_ROOT, stdio: 'inherit' })
+  }
 }
 
 function previousPackageTag(tag) {
@@ -507,6 +553,13 @@ function releases() {
   const repo = process.env.GITHUB_REPOSITORY
   if (!repo) throw new Error('GITHUB_REPOSITORY is not set.')
   for (const pkg of plan.packages) {
+    try {
+      execFileSync('gh', ['release', 'view', pkg.tag, '--repo', repo], { stdio: 'ignore' })
+      console.log(`GitHub Release ${pkg.tag} already exists`)
+      continue
+    } catch {
+      // create it below
+    }
     const args = [
       'release', 'create', pkg.tag,
       '--repo', repo,

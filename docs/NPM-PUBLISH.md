@@ -126,7 +126,7 @@ See [RELEASE.md](./RELEASE.md) for full tagging options.
 
 ## Changesets
 
-Changesets does not drive `.github/workflows/release.yml`. Every publishable package is in one linked group in `.changeset/config.json`, so `changeset version` bumps them together. Use the Release workflow to bump one package, or the tag manager to bump the whole set.
+Changesets does not drive `.github/workflows/release.yml`. `linked` only aligns packages that are both included in a changeset. Use the Release workflow to bump one selected package, or the tag manager to bump the whole set to one version.
 
 ## Verify after publish
 

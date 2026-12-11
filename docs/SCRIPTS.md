@@ -34,7 +34,7 @@ See [PLAYGROUND.md](./PLAYGROUND.md).
 | `npm run publish:packages` | Test, build, and publish the versions already committed |
 | `npm run publish:packages:dry` | Dry-run publish |
 | `npm run release` | Add a Changeset (local; the Release workflow does not consume it) |
-| `node scripts/ci-release.mjs` | Bump and publish helper for `.github/workflows/release.yml` |
+| `node scripts/ci-release.mjs <prepare\|publish\|commit\|push\|releases>` | Release helper. `.github/workflows/release.yml` runs these subcommands in that order |
 
 See [RELEASE.md](./RELEASE.md) and [NPM-PUBLISH.md](./NPM-PUBLISH.md).
 

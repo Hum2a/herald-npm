@@ -5,7 +5,7 @@ Herald supports two release workflows:
 1. **GitHub Actions** — `.github/workflows/release.yml`, run manually from the Actions tab. Bumps the selected package (or all five), publishes in dependency order, and pushes tags such as `herald-core@0.1.1` to `master`. See the [Releasing](../README.md#releasing) section in the README.
 2. **Tag manager (local)** — `scripts/release-tag.ts`. Bumps every package in `scripts/publishable-packages.json` to the same version.
 
-Changesets is installed, and `.changeset/config.json` links every publishable package so they version together. The Actions workflow does not use Changesets, because that linked group cannot bump a single package.
+Changesets is installed. `linked` in `.changeset/config.json` aligns the bump only for linked packages that a changeset is already releasing. A changeset for one package bumps that package. The Actions workflow does not use Changesets; it bumps the selected `package.json` versions directly.
 
 ## Tag manager (terminal)
 
@@ -84,9 +84,15 @@ Workflow: `.github/workflows/release.yml` (`workflow_dispatch` only).
 | `bump` | `patch` (default), `minor`, `major` |
 | `dry_run` | `false` (default). `true` runs the bump, the npm version check, build, test, and lint, and does not publish or push |
 
-`all` is those five packages, core first. Each package is bumped from its own `package.json` version. A run fails before publish if that version is already on npm or the tag already exists. Auth is npm trusted publishing (OIDC). If the `NPM_TOKEN` secret is set, it is passed as `NODE_AUTH_TOKEN`.
+`all` publishes those five packages, core first. A single-package run publishes only that package. Each package is bumped from its own `package.json` version. A version that is already on npm is skipped, so a later failure in the same run can be retried. The run stops when every selected package is already published and tagged, and when a tag exists for a version that is not on npm. Auth is npm trusted publishing (OIDC) on Node 22.14 or newer. If the `NPM_TOKEN` secret is set, it is passed as `NODE_AUTH_TOKEN`.
 
-Vue, Svelte, and `@techystuff/herald-adapter-atom` are not in this workflow. Publish those with `npm run publish:packages` from a machine that can log in to npm.
+Vue, Svelte, and `@techystuff/herald-adapter-atom` are not in this workflow. `npm run publish:packages` requires every package in `scripts/publishable-packages.json` to share one version, then publishes all of them, so it cannot publish only these three after a single-package release. From a logged-in machine:
+
+```bash
+npm publish --access public --workspace @techystuff/herald-vue
+npm publish --access public --workspace @techystuff/herald-svelte
+npm publish --access public --workspace @techystuff/herald-adapter-atom
+```
 
 ## Changesets
 
@@ -98,7 +104,7 @@ npm run release:version      # consume changesets locally
 npm run release:publish      # publish to npm
 ```
 
-Because the publishable packages are linked in `.changeset/config.json`, `changeset version` bumps them together. Use the Actions workflow above to bump one package.
+`linked` does not add untouched packages to a release. Use the Actions workflow above when you want a bump without writing a changeset. The tag manager still bumps every publishable package to one shared version.
 
 ## Version pins
 
