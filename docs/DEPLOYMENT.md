@@ -1,6 +1,6 @@
 # Deployment
 
-This guide covers the Herald documentation site on Cloudflare Pages and the `heraldjs.dev` custom domain.
+This guide covers the Herald documentation site on Cloudflare Pages and the `heraldjs.humza-butt.space` custom domain.
 
 ## Current status
 
@@ -10,7 +10,7 @@ This guide covers the Herald documentation site on Cloudflare Pages and the `her
 | Cloudflare account ID | `e6d408ebc85e159e6e22ee963641d342` |
 | Production URL | [herald-docs.pages.dev](https://herald-docs.pages.dev) |
 | Production branch | `master` |
-| Custom domains | `heraldjs.dev`, `www.heraldjs.dev` (pending DNS) |
+| Custom domains | `heraldjs.humza-butt.space` (production docs domain since 13 Dec 2026). The old `heraldjs.dev` and `www.heraldjs.dev` bindings are still attached but deactivated. |
 
 The site uses **Direct Upload** (GitHub Actions builds and uploads `apps/web/dist`). There is no staging or preview environment — every deploy targets production on `master`.
 
@@ -57,26 +57,22 @@ Add these in **Settings → Secrets and variables → Actions**:
 
 Create the token at [Cloudflare API Tokens](https://dash.cloudflare.com/profile/api-tokens) → **Create Custom Token**. Grant **Account → Cloudflare Pages → Edit** on account `e6d408ebc85e159e6e22ee963641d342`. The **Edit Cloudflare Workers** template does not include Pages edit.
 
-## Custom domain (`heraldjs.dev`)
+## Custom domain (`heraldjs.humza-butt.space`)
 
-Custom domains are already attached to the `herald-docs` Pages project. They remain **pending** until DNS exists for `heraldjs.dev`.
+On 13 Dec 2026 the docs moved from `heraldjs.dev` (which never had DNS) to `heraldjs.humza-butt.space`, a subdomain of the `humza-butt.space` zone on the same Cloudflare account.
 
-### If you register the domain on Cloudflare
+Setup, already done:
 
-1. Register or transfer `heraldjs.dev` to your Cloudflare account
-2. In **Workers & Pages → herald-docs → Custom domains**, confirm `heraldjs.dev` and `www.heraldjs.dev` show as active
-3. Cloudflare configures DNS automatically when the zone is on the same account
+1. Add `heraldjs.humza-butt.space` as a custom domain on **Workers & Pages → herald-docs → Custom domains**.
+2. Add a proxied **CNAME** record `heraldjs` → `herald-docs.pages.dev` in the `humza-butt.space` zone (Pages reported "CNAME record not set" until this record existed).
+3. Wait for the domain to become active and the certificate to be issued.
 
-### If the domain is registered elsewhere
-
-1. Add a **CNAME** record for `www` → `herald-docs.pages.dev`
-2. For the apex (`heraldjs.dev`), use your registrar's **ALIAS/ANAME** to `herald-docs.pages.dev`, or move DNS to Cloudflare
-3. Wait for SSL provisioning (usually a few minutes)
+The old `heraldjs.dev` and `www.heraldjs.dev` custom domains are left attached (deactivated); they are not the docs address any more.
 
 Verify with:
 
 ```bash
-curl -I https://heraldjs.dev
+curl -I https://heraldjs.humza-butt.space
 curl -I https://herald-docs.pages.dev/docs/getting-started
 ```
 
@@ -120,7 +116,7 @@ Workflow: `.github/workflows/release.yml` — `workflow_dispatch` only. It does 
 ## Verification checklist
 
 - [x] `https://herald-docs.pages.dev` loads the docs site
-- [ ] `https://heraldjs.dev` loads after DNS is configured
+- [x] `https://heraldjs.humza-butt.space` loads the docs site (checked 13 Dec 2026)
 - [ ] `/docs/getting-started` and `/changelog` routes work on the custom domain
 - [ ] GitHub Actions **Docs** workflow succeeds after secrets are added
 - [ ] `npm view @techystuff/herald-core` returns package metadata after publish

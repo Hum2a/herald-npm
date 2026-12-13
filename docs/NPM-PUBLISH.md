@@ -40,7 +40,7 @@ Each publishable package includes metadata so npm links back to this repo:
     "directory": "packages/core"
   },
   "bugs": "https://github.com/Hum2a/herald-npm/issues",
-  "homepage": "https://heraldjs.dev"
+  "homepage": "https://heraldjs.humza-butt.space"
 }
 ```
 

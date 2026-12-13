@@ -4,7 +4,7 @@ Svelte 5 stores and components for Herald update boards.
 
 - **npm:** [@techystuff/herald-svelte](https://www.npmjs.com/package/@techystuff/herald-svelte)
 - **Source:** [github.com/Hum2a/herald-npm](https://github.com/Hum2a/herald-npm/tree/master/packages/svelte)
-- **Docs:** [heraldjs.dev/docs/svelte](https://heraldjs.dev/docs/svelte)
+- **Docs:** [heraldjs.humza-butt.space/docs/svelte](https://heraldjs.humza-butt.space/docs/svelte)
 
 This package is ESM-only. Svelte components compile to ESM, so there is no `require()` entry. Use it from Vite or SvelteKit. Node's native loader does not import `.svelte` files.
 

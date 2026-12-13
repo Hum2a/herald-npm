@@ -9,7 +9,7 @@
     "url": "git+https://github.com/Hum2a/herald-npm.git",
     "directory": "packages/svelte"
   },
-  "homepage": "https://heraldjs.dev",
+  "homepage": "https://heraldjs.humza-butt.space",
   "bugs": "https://github.com/Hum2a/herald-npm/issues",
   "keywords": [
     "herald",

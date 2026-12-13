@@ -1,6 +1,6 @@
 # Herald docs site
 
-Documentation and marketing site for Herald, deployed to [heraldjs.dev](https://heraldjs.dev) via Cloudflare Pages.
+Documentation and marketing site for Herald, deployed to [heraldjs.humza-butt.space](https://heraldjs.humza-butt.space) via Cloudflare Pages.
 
 ## Local development
 
