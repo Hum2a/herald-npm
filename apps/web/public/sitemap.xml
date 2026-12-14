@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://heraldjs.humza-butt.space/</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/getting-started</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/adapters</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/adapters/json</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/adapters/github-releases</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/adapters/rss</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/adapters/atom</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/adapters/custom</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/seen-state</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/seen-state/local-storage</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/seen-state/indexed-db</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/seen-state/memory</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/seen-state/nextjs-prisma</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/seen-state/sveltekit-drizzle</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/seen-state/supabase</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/seen-state/nuxt-nitro</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/components</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/vue</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/svelte</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/styling</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/api-reference</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/docs/llms</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/examples</loc></url>
+  <url><loc>https://heraldjs.humza-butt.space/changelog</loc></url>
+</urlset>
