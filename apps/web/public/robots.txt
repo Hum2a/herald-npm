@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://heraldjs.humza-butt.space/sitemap.xml
