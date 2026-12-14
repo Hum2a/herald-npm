@@ -4,7 +4,7 @@ React hooks and components for Herald update boards.
 
 - **npm:** [@techystuff/herald-react](https://www.npmjs.com/package/@techystuff/herald-react)
 - **Source:** [github.com/Hum2a/herald-npm](https://github.com/Hum2a/herald-npm/tree/master/packages/react)
-- **Docs:** [heraldjs.dev](https://heraldjs.dev)
+- **Docs:** [heraldjs.humza-butt.space](https://heraldjs.humza-butt.space)
 
 ## Install
 
@@ -42,7 +42,7 @@ export function App() {
 
 ## Documentation
 
-Full docs: [heraldjs.dev](https://heraldjs.dev)
+Full docs: [heraldjs.humza-butt.space](https://heraldjs.humza-butt.space)
 
 ## License
 

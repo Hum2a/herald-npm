@@ -4,7 +4,7 @@ Vue 3 composables and components for Herald update boards.
 
 - **npm:** [@techystuff/herald-vue](https://www.npmjs.com/package/@techystuff/herald-vue)
 - **Source:** [github.com/Hum2a/herald-npm](https://github.com/Hum2a/herald-npm/tree/master/packages/vue)
-- **Docs:** [heraldjs.dev/docs/vue](https://heraldjs.dev/docs/vue)
+- **Docs:** [heraldjs.humza-butt.space/docs/vue](https://heraldjs.humza-butt.space/docs/vue)
 
 ## Install
 

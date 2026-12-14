@@ -8,7 +8,7 @@
     "url": "git+https://github.com/Hum2a/herald-npm.git"
   },
   "bugs": "https://github.com/Hum2a/herald-npm/issues",
-  "homepage": "https://heraldjs.dev",
+  "homepage": "https://heraldjs.humza-butt.space",
   "packageManager": "npm@11.7.0",
   "workspaces": [
     "packages/*",

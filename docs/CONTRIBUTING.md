@@ -26,7 +26,7 @@ npm test
 | `packages/vue` | `@techystuff/herald-vue` — Vue 3 composables and components |
 | `packages/svelte` | `@techystuff/herald-svelte` — Svelte 5 stores and components |
 | `packages/adapters/*` | Optional adapter packages that re-export core adapters |
-| `apps/web` | Documentation site at [heraldjs.dev](https://heraldjs.dev) |
+| `apps/web` | Documentation site at [heraldjs.humza-butt.space](https://heraldjs.humza-butt.space) |
 | `apps/playground` | Consumer test app — exercises installed packages |
 | `docs/` | Source docs consumed by the site and agent rules |
 | `scripts/` | Release, publish, playground, and report generators |

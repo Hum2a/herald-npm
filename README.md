@@ -6,7 +6,7 @@ Framework-agnostic "What's New" and update boards for any JavaScript application
 [![npm @techystuff/herald-core](https://img.shields.io/npm/v/@techystuff/herald-core?label=herald-core)](https://www.npmjs.com/package/@techystuff/herald-core)
 [![npm @techystuff/herald-react](https://img.shields.io/npm/v/@techystuff/herald-react?label=herald-react)](https://www.npmjs.com/package/@techystuff/herald-react)
 
-**Source:** [github.com/Hum2a/herald-npm](https://github.com/Hum2a/herald-npm) · **Docs:** [heraldjs.dev](https://heraldjs.dev)
+**Source:** [github.com/Hum2a/herald-npm](https://github.com/Hum2a/herald-npm) · **Docs:** [heraldjs.humza-butt.space](https://heraldjs.humza-butt.space)
 
 ## Install
 
@@ -68,14 +68,14 @@ Published under the [`@techystuff`](https://www.npmjs.com/org/techystuff) npm or
 
 ## Documentation
 
-Full documentation at **[heraldjs.dev](https://heraldjs.dev)**
+Full documentation at **[heraldjs.humza-butt.space](https://heraldjs.humza-butt.space)**
 
-- [Getting started](https://heraldjs.dev/docs/getting-started)
-- [Adapters](https://heraldjs.dev/docs/adapters)
-- [Seen state recipes](https://heraldjs.dev/docs/seen-state)
-- [Styling](https://heraldjs.dev/docs/styling)
-- [API reference](https://heraldjs.dev/docs/api-reference)
-- [Changelog](https://heraldjs.dev/changelog)
+- [Getting started](https://heraldjs.humza-butt.space/docs/getting-started)
+- [Adapters](https://heraldjs.humza-butt.space/docs/adapters)
+- [Seen state recipes](https://heraldjs.humza-butt.space/docs/seen-state)
+- [Styling](https://heraldjs.humza-butt.space/docs/styling)
+- [API reference](https://heraldjs.humza-butt.space/docs/api-reference)
+- [Changelog](https://heraldjs.humza-butt.space/changelog)
 
 Contributor guides in this repo: [CONTRIBUTING.md](./docs/CONTRIBUTING.md), [PLAYGROUND.md](./docs/PLAYGROUND.md), [SCRIPTS.md](./docs/SCRIPTS.md)
 

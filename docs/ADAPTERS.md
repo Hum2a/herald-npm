@@ -55,6 +55,6 @@ try {
 | `rssAdapter` | `@techystuff/herald-core` | Any RSS feed |
 | `atomAdapter` | `@techystuff/herald-core` | Any Atom syndication feed |
 
-See the [docs site adapter pages](https://heraldjs.dev/docs/adapters) for options and examples per adapter.
+See the [docs site adapter pages](https://heraldjs.humza-butt.space/docs/adapters) for options and examples per adapter.
 
 Custom adapters: implement `HeraldAdapter` with a `fetch()` method — see the minimal example above.

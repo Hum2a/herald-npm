@@ -4,7 +4,7 @@ Framework-agnostic core for Herald — "What's New" and update boards for any Ja
 
 - **npm:** [@techystuff/herald-core](https://www.npmjs.com/package/@techystuff/herald-core)
 - **Source:** [github.com/Hum2a/herald-npm](https://github.com/Hum2a/herald-npm/tree/master/packages/core)
-- **Docs:** [heraldjs.dev](https://heraldjs.dev)
+- **Docs:** [heraldjs.humza-butt.space](https://heraldjs.humza-butt.space)
 
 ## Install
 
@@ -37,7 +37,7 @@ const unread = await h.getUnread()
 
 ## Documentation
 
-Full docs: [heraldjs.dev](https://heraldjs.dev)
+Full docs: [heraldjs.humza-butt.space](https://heraldjs.humza-butt.space)
 
 ## License
 

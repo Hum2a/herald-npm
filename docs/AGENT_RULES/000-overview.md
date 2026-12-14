@@ -10,7 +10,7 @@ and update boards in any JavaScript application.
 - `@techystuff/herald-vue` — Vue 3 composables and components
 - `@techystuff/herald-svelte` — Svelte 5 stores and components
 - `@techystuff/herald-adapter-*` — optional republish of the core adapters (`json`, `github`, `rss`, `atom`)
-- `apps/web` — documentation and marketing site at heraldjs.dev
+- `apps/web` — documentation and marketing site at heraldjs.humza-butt.space
 - `apps/playground` — consumer test app for installed packages
 
 ## Key principles
